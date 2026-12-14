@@ -318,6 +318,21 @@
       border-radius: 10px;
     }
 
+    .btn-guide {
+      flex: 0 0 auto;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 10px;
+    }
+
     @media (prefers-color-scheme: dark) {
       .btn-go {
         background: var(--navy-2);
@@ -563,6 +578,7 @@
               <button class="btn-check ${done ? "checked" : ""}" onclick="toggleDone('${ev.id}')">
                 ${done ? "✓ 완료" : "완료 체크"}
               </button>
+              <a class="btn-guide" href="posts/${ev.id}.html">가이드</a>
               <a class="btn-go" href="${ev.url}" target="_blank" rel="noopener">바로 응모 →</a>
             </div>
           </article>
