@@ -310,6 +310,86 @@
       border-radius: 6px;
     }
 
+    .btn-ai-copy {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--tag-text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-ai-copy:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .ai-banner {
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ai-banner-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .ai-banner-text span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-ai-batch {
+      background: var(--ink);
+      color: #ffffff;
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(17, 17, 17, 0.94);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     .empty {
       text-align: center;
       padding: 40px 16px;
@@ -362,6 +442,13 @@
         <span>진행 중 <strong id="stat-total">0</strong>건</span>
         <span>오늘 마감 <strong id="stat-urgent">0</strong>건</span>
         <span>참여 완료 <strong id="stat-done">0</strong>건</span>
+      </div>
+      <div class="ai-banner">
+        <div class="ai-banner-text">
+          <strong>🤖 AI 비서(피클·챗GPT)에게 대신 응모 시키기</strong>
+          <span>프롬프트를 복사해 AI에게 붙여넣으면 끝까지 대신 응모해 줍니다.</span>
+        </div>
+        <button class="btn-ai-batch" onclick="copyBatchPrompt()">오늘 마감 전체 AI 복사</button>
       </div>
     </section>
 
@@ -539,6 +626,7 @@
               </button>
               <div class="row-links">
                 <a class="link-guide" href="posts/${ev.id}.html">가이드</a>
+                <button class="btn-ai-copy" onclick="copySinglePrompt('${ev.id}')">AI 복사</button>
                 <a class="link-go" href="${ev.url}" target="_blank" rel="noopener">바로 응모</a>
               </div>
             </div>
@@ -564,6 +652,57 @@
         render();
       });
     });
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    }
+
+    function showToast(msg) {
+      let toast = document.getElementById("toast");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "toast";
+        toast.className = "toast";
+        document.body.appendChild(toast);
+      }
+      toast.textContent = msg || "✓ 복사되었습니다!";
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function copySinglePrompt(id) {
+      const ev = EVENTS.find(e => e.id === id);
+      if (!ev) return;
+      const prompt = `이 무료 이벤트 대신 응모해 줘:\n- 이벤트: ${ev.title}\n- 링크: ${ev.url}\n- 마감: ${ev.deadline} (${ev.dday})\n- 경품: ${ev.prize}\n내 기본 정보(이름, 연락처)로 제출해 주고, 마케팅 선택 동의는 제외해 줘.`;
+      copyText(prompt, "✓ AI 프롬프트 복사 완료! 피클이나 챗GPT에 붙여넣으세요.");
+    }
+
+    function copyBatchPrompt() {
+      const urgentEvents = EVENTS.filter(e => e.urgent);
+      if (urgentEvents.length === 0) {
+        showToast("오늘 마감인 이벤트가 없습니다.");
+        return;
+      }
+      const listText = urgentEvents.map((e, idx) => `${idx + 1}. ${e.title} (${e.dday} / ${e.prize})\n${e.url}`).join("\n\n");
+      const prompt = `오늘 마감인 공공기관 무료 기프티콘 이벤트 대신 응모해 줘. 내 정보(이름, 연락처)로 입력하고 마케팅 선택 동의는 빼 줘.\n\n${listText}`;
+      copyText(prompt, `✓ 오늘 마감 ${urgentEvents.length}건 AI 프롬프트 복사 완료! 피클이나 챗GPT에 붙여넣으세요.`);
+    }
 
     render();
   </script>
