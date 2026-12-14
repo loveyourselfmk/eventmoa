@@ -372,11 +372,6 @@
       <button class="filter-btn" data-filter="todo">미완료만</button>
     </div>
 
-    <div class="ad-slot">
-      <strong>AD</strong>
-      상단 배너 광고 영역 (Google AdSense 승인 후 표시)
-    </div>
-
     <div class="list" id="event-list"></div>
 
     <div class="ad-slot">
@@ -523,9 +518,9 @@
         return;
       }
 
-      listEl.innerHTML = filtered.map(ev => {
+      listEl.innerHTML = filtered.map((ev, index) => {
         const done = isDone(ev.id);
-        return `
+        const itemHtml = `
           <article class="row ${done ? "is-done" : ""}">
             <div class="row-top">
               <div class="badges">
@@ -549,6 +544,15 @@
             </div>
           </article>
         `;
+        if (index === 2) {
+          return itemHtml + `
+            <div class="ad-slot" style="margin: 12px 0;">
+              <strong>AD</strong>
+              인피드 광고 영역 (피드 3번째 아래 자동 노출)
+            </div>
+          `;
+        }
+        return itemHtml;
       }).join("");
     }
 
