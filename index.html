@@ -446,9 +446,12 @@
       <div class="ai-banner">
         <div class="ai-banner-text">
           <strong>🤖 AI 비서(피클·챗GPT)에게 대신 응모 시키기</strong>
-          <span>프롬프트를 복사해 AI에게 붙여넣으면 끝까지 대신 응모해 줍니다.</span>
+          <span>버튼을 누르면 프롬프트가 복사되어 AI에게 붙여넣기만 하면 끝납니다.</span>
         </div>
-        <button class="btn-ai-batch" onclick="copyBatchPrompt()">오늘 마감 전체 AI 복사</button>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-ai-batch" onclick="copyBatchPrompt('all')">전체 이벤트 한 번에 복사 (8건)</button>
+          <button class="btn-ai-batch" style="background: var(--tag-bg); color: var(--ink); border: 1px solid var(--line);" onclick="copyBatchPrompt('urgent')">오늘 마감만 복사 (2건)</button>
+        </div>
       </div>
     </section>
 
@@ -664,11 +667,18 @@
     function fallbackCopy(text, successMsg) {
       const ta = document.createElement("textarea");
       ta.value = text;
+      ta.setAttribute("readonly", "");
       ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "0";
       ta.style.opacity = "0";
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
-      document.execCommand("copy");
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+      } catch (err) {}
       document.body.removeChild(ta);
       showToast(successMsg);
     }
@@ -693,15 +703,16 @@
       copyText(prompt, "✓ AI 프롬프트 복사 완료! 피클이나 챗GPT에 붙여넣으세요.");
     }
 
-    function copyBatchPrompt() {
-      const urgentEvents = EVENTS.filter(e => e.urgent);
-      if (urgentEvents.length === 0) {
-        showToast("오늘 마감인 이벤트가 없습니다.");
+    function copyBatchPrompt(mode) {
+      const targetEvents = mode === "urgent" ? EVENTS.filter(e => e.urgent) : EVENTS;
+      if (targetEvents.length === 0) {
+        showToast("해당하는 이벤트가 없습니다.");
         return;
       }
-      const listText = urgentEvents.map((e, idx) => `${idx + 1}. ${e.title} (${e.dday} / ${e.prize})\n${e.url}`).join("\n\n");
-      const prompt = `오늘 마감인 공공기관 무료 기프티콘 이벤트 대신 응모해 줘. 내 정보(이름, 연락처)로 입력하고 마케팅 선택 동의는 빼 줘.\n\n${listText}`;
-      copyText(prompt, `✓ 오늘 마감 ${urgentEvents.length}건 AI 프롬프트 복사 완료! 피클이나 챗GPT에 붙여넣으세요.`);
+      const label = mode === "urgent" ? "오늘 마감" : "전체";
+      const listText = targetEvents.map((e, idx) => `${idx + 1}. ${e.title} (${e.dday} / ${e.prize})\n${e.url}`).join("\n\n");
+      const prompt = `공공기관 무료 기프티콘 이벤트 대신 응모해 줘. 내 정보(이름, 연락처)로 입력하고 마케팅 선택 동의는 빼 줘.\n\n${listText}`;
+      copyText(prompt, `✓ ${label} ${targetEvents.length}건 AI 프롬프트 복사 완료! 피클이나 챗GPT에 붙여넣으세요.`);
     }
 
     render();
