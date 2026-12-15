@@ -59,6 +59,7 @@
     }
 
     .brand {
+      flex: 0 0 auto;
       font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.03em;
@@ -89,6 +90,17 @@
 
     .top-nav a:hover {
       color: var(--ink);
+    }
+
+    @media (max-width: 420px) {
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+
+      .top-nav {
+        gap: 10px;
+        font-size: 12px;
+      }
     }
 
     .container {
