@@ -72,6 +72,14 @@
       gap: 16px;
       font-size: 13px;
       font-weight: 500;
+      min-width: 0;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .top-nav::-webkit-scrollbar {
+      display: none;
     }
 
     .top-nav a {
@@ -348,6 +356,7 @@
     <div class="topbar-inner">
       <a class="brand" href="/">이벤트모아</a>
       <nav class="top-nav">
+        <a href="tools/rent-tax-refund.html">월세 환급 계산기</a>
         <a href="about.html">소개</a>
         <a href="privacy.html">개인정보처리방침</a>
       </nav>
