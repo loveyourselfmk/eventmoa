@@ -699,10 +699,6 @@
       return man.toLocaleString("ko-KR") + "만 " + rest.toLocaleString("ko-KR") + "원";
     }
 
-    function manText(value) {
-      return Math.round(value).toLocaleString("ko-KR") + "만 원";
-    }
-
     function row(label, value) {
       return '<div class="result-row"><dt>' + label + "</dt><dd>" + value + "</dd></div>";
     }
@@ -746,7 +742,7 @@
       const withLocal = credit * 1.1;
 
       const targetText = annualRent > CAP
-        ? manText(CAP) + " (연 한도 적용)"
+        ? wonText(CAP) + " (연 한도 적용)"
         : wonText(taxable);
 
       resultEl.innerHTML =
