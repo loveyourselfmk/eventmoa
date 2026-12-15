@@ -16,12 +16,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://eventmoa.pe.kr/posts/20261214_anseong.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://eventmoa.pe.kr/posts/20261214_saemaul.html</loc>
+    <loc>https://eventmoa.pe.kr/posts/20261216_kspo.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -32,6 +27,11 @@
   </url>
   <url>
     <loc>https://eventmoa.pe.kr/posts/20261216_tp.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eventmoa.pe.kr/posts/20261218_seoulnews.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -51,7 +51,22 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://eventmoa.pe.kr/posts/20261221_mediastat.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eventmoa.pe.kr/posts/20261221_namwon.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://eventmoa.pe.kr/posts/20261225_nps.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eventmoa.pe.kr/posts/20261231_kric.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
