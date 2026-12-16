@@ -567,7 +567,7 @@
       ok(/\.rx-stamp \{[^}]*color: var\(--stamp-ink\)/.test(cssSrc), 'CSS 도장 한자 인주색');
       ok(canvasSrc.indexOf("var STAMP_INK = '#B8332A';") !== -1, 'PNG 인주색 상수');
       ok(/function drawStamp[\s\S]*ctx\.strokeStyle = STAMP_INK;/.test(canvasSrc), 'PNG 도장 테두리 인주색');
-      ok(/function drawStamp[\s\S]*txtCentered\(chars\[i\], gx, gy \+ 1, '700 18px ' \+ SERIF, STAMP_INK\)/.test(canvasSrc), 'PNG 도장 한자 인주색');
+      ok(/function drawStamp[\s\S]*txtCentered\(chars\[i\], gx, gy \+ 1, '700 19px ' \+ SERIF, STAMP_INK\)/.test(canvasSrc), 'PNG 도장 한자 인주색');
       // `처방 발행` 글자는 진회색 유지
       ok(canvasSrc.indexOf("txt('처방 발행', x1 - STAMP_SIZE - 18, stampCy - 10, f(600, 15), FAINT, 'right')") !== -1, '처방 발행 진회색 유지');
       // 开運處方 외의 `처방` 박스·헤더 마크는 검정 유지
@@ -627,7 +627,7 @@
       ok(canvasSrc.indexOf('var footInkTop = footY + 3;') !== -1, '푸터 잉크 상단 기준');
       ok(canvasSrc.indexOf('var stampCy = Math.min((y + footInkTop) / 2, footInkTop - 34 - STAMP_SIZE / 2 - 3);') !== -1, '도장 세로 좌표 — 점선/푸터 중앙 + 주소 줄 최소 여백');
       ok(canvasSrc.indexOf('drawStamp(x1 - STAMP_SIZE / 2, stampCy)') !== -1, '도장 중심');
-      ok(canvasSrc.indexOf('var STAMP_SIZE = 52;') !== -1, '도장 한 변 52px');
+      ok(canvasSrc.indexOf('var STAMP_SIZE = 58;') !== -1, '도장 한 변 58px');
       ok(canvasSrc.indexOf('var ROW_H = 42;') !== -1 && canvasSrc.indexOf('var ITEM_ROW_H = 70;') !== -1, '처방 표 행 높이 — 점선 아래 여백 확보');
       ok(canvasSrc.indexOf('var TABLE_GAP = 16;') !== -1, '표 위아래 공백 16px');
     });

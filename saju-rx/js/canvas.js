@@ -30,7 +30,7 @@
   // 인주색 — 開運處方 도장 테두리·한자만. `처방 발행` 글자는 기존 회색(FAINT) 유지
   var STAMP_INK = '#B8332A';
   // 하단 서명란 도장 한 변 — 푸터 주소 줄과 충분히 떨어지도록 66 → 52
-  var STAMP_SIZE = 52;
+  var STAMP_SIZE = 58;
   var LW = 2;
 
   var STACK = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
@@ -305,7 +305,7 @@
       for (var i = 0; i < 4; i++) {
         var gx = -size / 2 + (i % 2) * cell + cell / 2;
         var gy = -size / 2 + Math.floor(i / 2) * cell + cell / 2;
-        txtCentered(chars[i], gx, gy + 1, '700 18px ' + SERIF, STAMP_INK);
+        txtCentered(chars[i], gx, gy + 1, '700 19px ' + SERIF, STAMP_INK);
       }
       ctx.restore();
     }
