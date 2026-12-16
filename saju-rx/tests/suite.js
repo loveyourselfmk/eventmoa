@@ -258,7 +258,7 @@
       '\n' +
       '결핍 기운: 목(木) / 처방 컬러: ' + rx1.color.name + ' / 처방 개운템: ' + rx1.luckyItem + '\n' +
       '\n' +
-      '오늘 내 사주 개운 처방전 받아보기 👇 ' + url);
+      '오늘 내 사주 개운 처방전 받아보기 👇\n' + url);
     ok(txt.indexOf('2026년 12월 16일') === 0);
     ok(txt.indexOf(url) !== -1);
     var body = Rx.shareBody(rx1);
@@ -352,7 +352,7 @@
       '\n' +
       '올해의 한마디: ' + yr.keyword + ' / 한 줄 요약: ' + yr.structure + '\n' +
       '\n' +
-      '2027 내 신년사주 보기 👇 ' + url);
+      '2027 내 신년사주 보기 👇\n' + url);
     ok(body.indexOf(url) === -1, 'body has no url');
     ok(txt.indexOf('1990') === -1, 'no birth year');
     ok(txt.indexOf('테스트') === -1, 'no name');
@@ -501,6 +501,8 @@
       ok((appSrc.match(/https:\/\/x\.com\/intent\/tweet/g) || []).length >= 2, '오늘·2027 공유 모두 x.com');
       ok(appSrc.indexOf('function isMobileBrowser') !== -1 && appSrc.indexOf('window.location.href = url') !== -1, '모바일 직접 이동');
       ok(appSrc.indexOf('openXIntent(url') !== -1, 'X 열기 헬퍼를 클릭 핸들러에서 호출');
+      ok(appSrc.indexOf('encodeURIComponent(shareFullText(currentModel.rx))') !== -1 && appSrc.indexOf('encodeURIComponent(Year.shareText(currentYearReport, SITE_URL))') !== -1, 'X 인텐트 본문에 URL까지 줄바꿈 포함');
+      ok(appSrc.indexOf('&url=') === -1, 'X 인텐트 url 파라미터 미사용(공백 없이 줄바꿈)');
       ok(appSrc.indexOf('SHARE_TITLE') === -1, '공유 시트 제목(title) 상수 제거');
       ok(appSrc.indexOf('navigator.share({ text: text })') !== -1, '텍스트 공유 폴백은 제목 없이 text만 전달');
     });

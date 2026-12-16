@@ -592,7 +592,7 @@
   }
 
   function shareText(rx, url) {
-    return shareBody(rx) + ' ' + url;
+    return shareBody(rx) + '\n' + url;
   }
 
   var api = {

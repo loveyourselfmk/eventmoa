@@ -553,7 +553,7 @@
   }
 
   function shareText(report, url) {
-    return shareBody(report) + ' ' + url;
+    return shareBody(report) + '\n' + url;
   }
 
   var api = {

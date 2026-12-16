@@ -504,8 +504,7 @@
   function onXClick() {
     if (!currentModel) return;
     var url = 'https://x.com/intent/tweet?text=' +
-      encodeURIComponent(shareBody(currentModel.rx)) +
-      '&url=' + encodeURIComponent(SITE_URL);
+      encodeURIComponent(shareFullText(currentModel.rx));
     openXIntent(url, setStatus, 'X 공유 창을 열었어요.');
   }
 
@@ -744,8 +743,7 @@
   function onYearXClick() {
     if (!currentYearReport) return;
     var url = 'https://x.com/intent/tweet?text=' +
-      encodeURIComponent(Year.shareBody(currentYearReport)) +
-      '&url=' + encodeURIComponent(SITE_URL);
+      encodeURIComponent(Year.shareText(currentYearReport, SITE_URL));
     openXIntent(url, setYearStatus, 'X 공유 창을 열었어요.');
   }
 
