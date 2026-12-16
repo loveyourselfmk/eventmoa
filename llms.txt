@@ -1,17 +1,17 @@
 # 이벤트모아 (Eventmoa)
 
-> 이벤트모아는 공공기관·지방자치단체·공식 채널이 진행하는 무료 설문조사·퀴즈·경품 이벤트 가운데 회원가입이나 로그인 없이 1~3분 안에 참여할 수 있는 것만 골라 매일 정리하는 한국어 큐레이션 사이트입니다. 사이트 주소는 https://eventmoa.pe.kr 이고, 이 파일은 2026년 12월 16일 기준 진행 중인 이벤트 16건과 연말정산·예적금 계산기 3종을 정리한 것입니다.
+> 이벤트모아는 공공기관·지방자치단체·공식 채널이 진행하는 무료 설문조사·퀴즈·경품 이벤트 가운데 회원가입이나 로그인 없이 1~3분 안에 참여할 수 있는 것만 골라 매일 정리하는 한국어 큐레이션 사이트입니다. 사이트 주소는 https://eventmoa.pe.kr 이고, 이 파일은 2026년 12월 17일 기준 진행 중인 이벤트 12건과 연말정산·예적금 계산기 3종을 정리한 것입니다.
 
-Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, no-login survey and quiz prize events run by Korean public institutions. It is updated daily at 12:30 KST and lists 16 open events plus three tax/savings calculators as of 16 December 2026.
+Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, no-login survey and quiz prize events run by Korean public institutions. It is updated daily at 12:30 KST and lists 12 open events plus three tax/savings calculators as of 17 December 2026.
 
 ## 사이트 정보
 
 - 운영 형태: 개인이 운영하는 큐레이션 보드입니다. 이벤트를 직접 주최하지 않으며, 각 이벤트의 운영·추첨·경품 발송은 주최 기관의 책임으로 진행됩니다.
 - 수록 기준: (1) 회원가입·로그인이 필요 없는 공개 설문·퀴즈, (2) 1~3분 안에 끝나는 짧은 참여, (3) 주최 기관의 공식 페이지나 검증된 응모 링크로 연결되는 것.
-- 업데이트: 매일 12:30(한국 표준시)에 목록을 갱신하고, 마감일이 지난 이벤트는 목록에서 뺍니다. 따라서 이 파일의 이벤트는 2026-12-16 기준 스냅샷이며, 그 이후의 최신 목록은 https://eventmoa.pe.kr/ 에서 확인해야 합니다.
+- 업데이트: 매일 12:30(한국 표준시)에 목록을 갱신하고, 마감일이 지난 이벤트는 목록에서 뺍니다. 따라서 이 파일의 이벤트는 2026-12-17 기준 스냅샷이며, 그 이후의 최신 목록은 https://eventmoa.pe.kr/ 에서 확인해야 합니다.
 - 참여자 개인정보: 사이트는 이용자의 개인정보를 서버에 저장하지 않습니다. 참여 완료 체크 표시는 이용자 브라우저(localStorage)에만 남습니다. 개인정보는 각 이벤트의 주최 기관 페이지에서 해당 기관 방침에 따라 수집됩니다.
-- 사이트 구조: 홈(index)은 이벤트 목록을 JavaScript로 그리므로 정적 HTML에는 이벤트 행이 없습니다. 이벤트별 사실관계(주최, 경품, 마감, 참여 방법)는 아래의 개별 상세 페이지에 HTML로 들어 있습니다.
-- 문의·제보: GitHub 저장소 https://github.com/loveyourselfmk/eventmoa 의 이슈.
+- 사이트 구조: 홈(index)은 이벤트 목록·진행 중 건수·기준 날짜를 정적 HTML에도 직접 넣어 두어 JavaScript를 실행하지 않는 크롤러도 목록을 읽을 수 있고, 브라우저에서는 스크립트가 필터·완료 체크·D-day를 다시 그립니다. 이벤트별 사실관계(주최, 경품, 마감, 참여 방법)는 아래의 개별 상세 페이지에 HTML로 들어 있습니다.
+- 문의·제보: 문의 페이지 https://eventmoa.pe.kr/contact.html · 운영자 이메일 alsrud7664@gmail.com · GitHub 저장소 https://github.com/loveyourselfmk/eventmoa 의 이슈.
 
 ## 계산기 (로그인 없이 무료)
 
@@ -19,12 +19,8 @@ Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, n
 - [2026 연말정산 신용카드·체크카드 소득공제 계산기](https://eventmoa.pe.kr/tools/card-tax-deduction.html): 총급여와 신용카드·체크카드·현금영수증·대중교통·전통시장 사용액, 자녀 수, 12월 남은 지출을 넣으면 2026년 귀속 예상 소득공제액과 12월에 어느 카드로 쓰는 게 유리한지를 계산합니다. 총급여 25% 문턱, 공제율 신용카드 15%·체크카드/현금영수증 30%·전통시장/대중교통 40%·문화체육 30%(총급여 7,000만원 이하), 기본 한도 300만원(총급여 7,000만원 초과 250만원, 자녀 1명 350만원·2명 이상 400만원) 기준입니다. 세액공제가 아닌 소득공제이므로 실제 절세액은 공제액에 본인 세율을 곱한 금액이라는 점을 함께 설명합니다.
 - [예·적금 세후 수령액 계산기](https://eventmoa.pe.kr/tools/savings-interest.html): 맡길 금액, 기간, 연이율, 과세 방식을 넣으면 예금·적금의 세전 이자와 세금, 세후 실수령액을 계산합니다. 일반과세 15.4%(소득세 14%+지방소득세 1.4%), 세금우대 9.5%(2014년 말 이전 가입 계약만), 조합 예탁금 1.4%(농협·수협·신협·산림조합 조합원, 3,000만원 한도), 비과세 0%(비과세종합저축, 원금 5,000만원 한도)를 비교합니다. 단리·월초 납입 기준이며, 같은 금리·같은 총액이면 적금 이자가 예금의 절반쯤이라는 차이를 예시로 설명합니다.
 
-## 진행 중인 무료 이벤트 (2026-12-16 기준, 마감 임박 순)
+## 진행 중인 무료 이벤트 (2026-12-17 기준, 마감 임박 순)
 
-- [KSPO 경영가치체계 진단 2차 국민설문](https://eventmoa.pe.kr/posts/20261216_kspo.html): 주최 서울올림픽기념국민체육진흥공단. 경품 커피쿠폰 5천 원 상당 200명 추첨. 마감 2026-12-16(오늘). 약 3분·로그인 불필요. 참여 링크 https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?qustnr_id=19a743dfccbb4e379b49ee225d36f56a
-- [사학연금 2026년도 홍보성과측정 종합 설문조사](https://eventmoa.pe.kr/posts/20261216_tp.html): 주최 사립학교교직원연금공단. 경품 투썸플레이스 아이스 아메리카노 R 300명 추첨. 마감 2026-12-16(오늘). 약 2분·로그인 불필요. 참여 링크 https://forms.gle/q7399PDVAKc5PD7v6
-- [2026 산업연구원 홈페이지 제2차 만족도 조사](https://eventmoa.pe.kr/posts/20261216_kiet.html): 주최 산업연구원(KIET). 경품 음료권 모바일쿠폰 50명 추첨. 마감 2026-12-16(오늘). 약 2분·로그인 불필요. 참여 링크 https://docs.google.com/forms/d/e/1FAIpQLSepWVP2pp28ewURFFATHQcGavi7hbooYWSwwS_U29jJQtJbAQ/viewform
-- [가톨릭신문 12월 설문조사(가톨릭 POLL)](https://eventmoa.pe.kr/posts/20261216_catholicpoll.html): 주최 가톨릭신문(가톨릭굿뉴스 공동기획). 12월 주제 ‘연말, 누구에게 따뜻한 마음을 전하고 싶으신가요?’ 8문항 네이버 폼. 경품 커피 쿠폰 추첨. 마감 2026-12-16(오늘). 약 1~2분·로그인 불필요. 참여 링크 https://naver.me/IIDkqt6b
 - [2026 서울시 10대 뉴스 시민투표](https://eventmoa.pe.kr/posts/20261218_seoulnews.html): 주최 서울특별시·다음 공익캠페인. 경품 치킨 기프티콘 50명·커피 기프티콘 300명 추첨. 마감 2026-12-18. 약 1분·회원가입과 로그인 불필요. 참여 링크 https://campaign.daum-kg.net/2026seoulnews/
 - [한국잡월드 2026년 누리집 이용 만족도 조사](https://eventmoa.pe.kr/posts/20261220_jobworld.html): 주최 한국잡월드. 경품 올리브영 모바일상품권 2만 원권 30명 추첨. 마감 2026-12-20. 약 5분·로그인 불필요. 참여 링크 https://www.koreajobworld.or.kr/boardView.do?bid=1&idx=56310&mid=42
 - [성평등가족부 대표 누리집 이용 만족도 조사](https://eventmoa.pe.kr/posts/20261220_mogef.html): 주최 성평등가족부. 경품 커피·제과 상품권 1만 원권 300명 추첨. 마감 2026-12-20. 약 2~3분·로그인 불필요. 참여 링크 https://forms.gle/qBqAYrDdLrEm7ANK9
@@ -42,6 +38,7 @@ Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, n
 
 - [소개](https://eventmoa.pe.kr/about.html): 사이트 성격, 다루는 정보, 주최 기관 책임과 조기 마감 가능성 안내.
 - [개인정보처리방침](https://eventmoa.pe.kr/privacy.html): 서버에 개인정보를 저장하지 않는다는 방침, Google AdSense 쿠키와 맞춤형 광고 거부 방법, 외부 링크 처리. 시행일 2026-12-14.
+- [문의](https://eventmoa.pe.kr/contact.html): 운영 문의와 링크 제보. 운영자 이메일 alsrud7664@gmail.com, GitHub 저장소 이슈.
 - [사이트맵](https://eventmoa.pe.kr/sitemap.xml): 수록된 모든 페이지의 URL 목록.
 - [robots.txt](https://eventmoa.pe.kr/robots.txt): 모든 크롤러에 전체 접근을 허용(Allow: /)하고 있습니다.
 
