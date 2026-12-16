@@ -432,14 +432,40 @@
       .catch(function () { setStatus('복사에 실패했어요. 공유 멘트를 길게 눌러 직접 복사해 주세요.'); });
   }
 
+  function isMobileBrowser() {
+    var ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+    if (/Android|iPhone|iPad|iPod|Windows Phone|IEMobile|Opera Mini|Mobile/i.test(ua)) return true;
+    // iPadOS 13+ 데스크톱 UA
+    return /Macintosh/i.test(ua) && typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1;
+  }
+
+  /*
+   * X 공유 인텐트 열기.
+   * - x.com 도메인을 써야 모바일에서 X 앱 App Link(Universal Link)가 매칭된다.
+   * - 모바일은 사용자 클릭 핸들러 안에서 같은 창으로 바로 이동한다 (팝업 차단 없음, 앱 링크 유지).
+   * - 데스크톱은 새 창으로 연다.
+   */
+  function openXIntent(url, setStatusFn, okMessage) {
+    if (isMobileBrowser()) {
+      setStatusFn('X 앱으로 여는 중…');
+      window.location.href = url;
+      return;
+    }
+    var win = window.open(url, '_blank');
+    if (win) {
+      try { win.opener = null; } catch (e) {}
+      setStatusFn(okMessage);
+    } else {
+      window.location.href = url;
+    }
+  }
+
   function onXClick() {
     if (!currentModel) return;
-    var url = 'https://twitter.com/intent/tweet?text=' +
+    var url = 'https://x.com/intent/tweet?text=' +
       encodeURIComponent(shareBody(currentModel.rx)) +
       '&url=' + encodeURIComponent(SITE_URL);
-    var win = window.open(url, '_blank', 'noopener,noreferrer');
-    if (win) setStatus('X 공유 창을 열었어요.');
-    else window.location.href = url;
+    openXIntent(url, setStatus, 'X 공유 창을 열었어요.');
   }
 
   function onCopyClick() {
@@ -676,12 +702,10 @@
 
   function onYearXClick() {
     if (!currentYearReport) return;
-    var url = 'https://twitter.com/intent/tweet?text=' +
+    var url = 'https://x.com/intent/tweet?text=' +
       encodeURIComponent(Year.shareBody(currentYearReport)) +
       '&url=' + encodeURIComponent(SITE_URL);
-    var win = window.open(url, '_blank', 'noopener,noreferrer');
-    if (win) setYearStatus('X 공유 창을 열었어요.');
-    else window.location.href = url;
+    openXIntent(url, setYearStatus, 'X 공유 창을 열었어요.');
   }
 
   function pushYearHistory() {

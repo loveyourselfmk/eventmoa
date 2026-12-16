@@ -489,6 +489,12 @@
       ok(canvasSrc.indexOf('elColor(natal.lacking)') !== -1, 'PNG 부족 오행 강조');
       ok(cssSrc.indexOf('linear-gradient') === -1, '그라데이션 금지');
     });
+    test('X 공유 — x.com 인텐트 + 모바일 클릭 핸들러에서 직접 이동', function () {
+      ok(appSrc.indexOf('twitter.com') === -1, 'app.js 에 twitter.com 잔존');
+      ok((appSrc.match(/https:\/\/x\.com\/intent\/tweet/g) || []).length >= 2, '오늘·2027 공유 모두 x.com');
+      ok(appSrc.indexOf('function isMobileBrowser') !== -1 && appSrc.indexOf('window.location.href = url') !== -1, '모바일 직접 이동');
+      ok(appSrc.indexOf('openXIntent(url') !== -1, 'X 열기 헬퍼를 클릭 핸들러에서 호출');
+    });
   }
 
   console.log('\n=== 결과: ' + passed + '개 통과, ' + failed + '개 실패 ===');

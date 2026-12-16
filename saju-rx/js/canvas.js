@@ -193,6 +193,40 @@
       ctx.restore();
     }
 
+    /*
+     * 글자의 잉크(실제로 그려지는 획) 세로 범위.
+     * em 상자(textBaseline 'top'/'middle')가 아니라 실제 획의 위·아래를 재서
+     * 행 안에서 위 여백과 아래 여백이 정확히 같아지도록 중앙 정렬할 때 쓴다.
+     */
+    function inkMetrics(s, font) {
+      ctx.save();
+      ctx.font = font;
+      ctx.textBaseline = 'alphabetic';
+      var m = ctx.measureText(s);
+      ctx.restore();
+      var asc = m.actualBoundingBoxAscent;
+      var desc = m.actualBoundingBoxDescent;
+      if (typeof asc === 'number' && typeof desc === 'number' && isFinite(asc) && isFinite(desc) && (asc + desc) > 0) {
+        return { asc: asc, desc: desc, h: asc + desc };
+      }
+      // 아주 오래된 브라우저 폴백: 글자 크기 기준 근사
+      var mm = String(font).match(/([0-9.]+)px/);
+      var size = mm ? parseFloat(mm[1]) : 16;
+      return { asc: size * 0.8, desc: size * 0.2, h: size };
+    }
+
+    /* 글자의 잉크 위아래 중앙이 cy에 오도록 그린다 (위 여백 == 아래 여백) */
+    function txtMid(s, x, cy, font, color, align) {
+      var ink = inkMetrics(s, font);
+      ctx.save();
+      ctx.font = font;
+      ctx.fillStyle = color || INK;
+      ctx.textAlign = align || 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(s, x, cy + (ink.asc - ink.desc) / 2);
+      ctx.restore();
+    }
+
     function drawBarcode(pat, bx, by, h) {
       ctx.fillStyle = INK;
       for (var i = 0; i < pat.bars.length; i++) {
@@ -446,8 +480,12 @@
     y += 24;
 
     /* 6. 오늘의 처방 5 — 라벨 칸 회색 바탕의 처방전 표 */
-    txt('오늘의 처방 5', x0, y, f(800, 30), INK, 'left');
-    y += 44;
+    var TITLE_FONT = f(800, 30);
+    var titleInk = inkMetrics('오늘의 처방 5', TITLE_FONT);
+    // 제목 잉크 하단~표 상단, 표 하단~절취 점선 사이 공백을 같은 값으로 맞춘다
+    var TABLE_GAP = 18;
+    // y는 제목 잉크의 상단 기준 — 잉크 중앙이 y + h/2에 오게 그린다
+    txtMid('오늘의 처방 5', x0, y + titleInk.h / 2, TITLE_FONT, INK, 'left');
 
     var TABLE_BG = '#F4F4F6';
     var TABLE_LINE = '#D4D4D8';
@@ -474,7 +512,8 @@
 
     var ROW_H = 48;
     var ITEM_ROW_H = 78;
-    var tableTop = y;
+    var ITEM_LINE_GAP = 8;   // 05 행 제목 잉크와 설명 잉크 사이 간격
+    var tableTop = y + titleInk.h + TABLE_GAP;
     var rowHeights = [];
     var tableH = 0;
     for (var thi = 0; thi < rx.prescriptions.length; thi++) {
@@ -508,32 +547,48 @@
     ctx.stroke();
     ctx.strokeRect(x0 + LW / 2, tableTop + LW / 2, cw - LW, tableH - LW);
 
-    // 행 내용
+    // 행 내용 — 번호·라벨·값 모두 잉크 기준 세로 중앙 정렬 (위 여백 == 아래 여백)
     var rowTop = tableTop;
+    var NO_FONT = f(500, 18).replace(STACK, MONO);
+    var LABEL_FONT = f(600, 19);
+    var VALUE_FONT = f(700, 24);
+    var WHY_FONT = f(400, 19);
     for (var ri = 0; ri < rx.prescriptions.length; ri++) {
       var p = rx.prescriptions[ri];
-      txt(p.no, x0 + CELL_PAD_L, rowTop + 15, f(500, 18).replace(STACK, MONO), FAINT, 'left');
-      txt(p.label, labelTextX, rowTop + 14, f(600, 19), MUTED, 'left');
+      var rowH = rowHeights[ri];
+      var rowMid = rowTop + rowH / 2;
+
+      txtMid(p.no, x0 + CELL_PAD_L, rowMid, NO_FONT, FAINT, 'left');
+      txtMid(p.label, labelTextX, rowMid, LABEL_FONT, MUTED, 'left');
 
       if (p.swatch) {
-        box(valueX, rowTop + 12, 24, 24, p.swatch, INK);
-        txt(p.main + '  ' + p.sub, valueX + 36, rowTop + 12, f(700, 24), INK, 'left');
+        // 스와치 네모의 세로 중앙 = 옆 텍스트 잉크의 세로 중앙
+        box(valueX, rowMid - 12, 24, 24, p.swatch, INK);
+        txtMid(p.main + '  ' + p.sub, valueX + 36, rowMid, VALUE_FONT, INK, 'left');
       } else if (p.key === 'item') {
-        ctx.font = f(700, 24);
+        ctx.font = VALUE_FONT;
         var mainLines = wrapLines(ctx, p.main, valueW, 1);
-        txt(mainLines[0] || '', valueX, rowTop + 12, f(700, 24), INK, 'left');
-        ctx.font = f(400, 19);
+        ctx.font = WHY_FONT;
         var whyLines = wrapLines(ctx, p.why, valueW, 1);
-        txt(whyLines[0] || '', valueX, rowTop + 44, f(400, 19), MUTED, 'left');
+        var itemMain = mainLines[0] || '';
+        var itemWhy = whyLines[0] || '';
+        var mainInk = inkMetrics(itemMain, VALUE_FONT);
+        var whyInk = inkMetrics(itemWhy, WHY_FONT);
+        // 제목+설명 묶음 전체의 높이를 재서 행 세로 중앙에 놓는다
+        var blockH = mainInk.h + ITEM_LINE_GAP + whyInk.h;
+        var blockTop = rowTop + (rowH - blockH) / 2;
+        txtMid(itemMain, valueX, blockTop + mainInk.h / 2, VALUE_FONT, INK, 'left');
+        txtMid(itemWhy, valueX, blockTop + mainInk.h + ITEM_LINE_GAP + whyInk.h / 2, WHY_FONT, MUTED, 'left');
       } else {
-        ctx.font = f(700, 24);
+        ctx.font = VALUE_FONT;
         var lines = wrapLines(ctx, p.main, valueW, 1);
-        txt(lines[0] || '', valueX, rowTop + 12, f(700, 24), INK, 'left');
+        txtMid(lines[0] || '', valueX, rowMid, VALUE_FONT, INK, 'left');
       }
-      rowTop += rowHeights[ri];
+      rowTop += rowH;
     }
 
-    y = tableBottom + 18;
+    // 표 테두리 바깥 하단 ~ 절취 점선 위 사이 공백도 TABLE_GAP과 같게 (점선 LW/2 보정)
+    y = tableBottom + TABLE_GAP + LW / 2;
     tear(y);
 
     // 2027 정미년 한 줄 (아래 서명란이나 도장을 침범하지 않을 만큼만, 넘치면 한 줄로 자른다)
