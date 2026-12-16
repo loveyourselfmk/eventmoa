@@ -274,13 +274,11 @@
     txt('오늘의 사주 개운 처방전', x0 + markW + 14, y + 6, f(600, 21), INK, 'left');
 
     var noFont = f(500, 22).replace(STACK, MONO);
-    ctx.font = noFont;
-    var noW = ctx.measureText(rx.rxNo).width;
     var pat = barcodePattern(rx.rxNo);
     var barH = 22;
-    var barX = x1 - noW - 16 - pat.total;
+    var barX = x1 - pat.total;
     drawBarcode(pat, barX, y, barH);
-    txt(rx.rxNo, x1, y + 1, noFont, SOFT, 'right');
+    txt(rx.rxNo, barX - 16, y + 1, noFont, SOFT, 'right');
     y += 46;
     hr(y);
     y += 30;
