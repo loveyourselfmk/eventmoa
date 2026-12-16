@@ -348,10 +348,10 @@
         '<section class="natal" aria-label="원국 임상 소견">' +
           '<div class="section-head">' +
             '<h2 class="h2">원국 임상 소견</h2>' +
-            '<p class="h2-meta">일주 ' + natal.dayPillarHanja + ' · 일간 ' + natal.dayMaster.label + '</p>' +
+            '<p class="h2-meta">일주 ' + natal.dayPillarHanja + ' · 나를 나타내는 기운 ' + natal.dayMaster.label + '</p>' +
           '</div>' +
           elementsHtml(natal, rx.lackEl) +
-          '<p class="lack-line">원국 내 가장 결핍된 오행은 <strong data-el="' + rx.lackEl + '">' + esc(rx.lackText) + '</strong> (' + natal.counts[rx.lackEl] + '/' + natal.total + '글자, ' + natal.percents[rx.lackEl] + '%). ' + esc(rx.elementInfo.lackNote) + ' 오늘의 처방은 이 기운을 보충하도록 배합했습니다.</p>' +
+          '<p class="lack-line">내 사주에서 가장 부족한 기운은 <strong data-el="' + rx.lackEl + '">' + esc(rx.lackText) + '</strong> (' + natal.counts[rx.lackEl] + '/' + natal.total + '글자, ' + natal.percents[rx.lackEl] + '%)이에요. ' + esc(rx.elementInfo.lackNote) + ' 오늘의 처방은 이 기운을 채우도록 맞췄어요.</p>' +
         '</section>' +
 
         '<section class="rx-five" aria-label="오늘의 처방 다섯 가지">' +
@@ -593,7 +593,7 @@
             '</div>' +
             '<div class="rx-state">' +
               '<span class="rx-state-label">' + esc(report.structure) + '</span>' +
-              '<span class="rx-state-tag">일주 ' + natal.dayPillarHanja + ' · 일간 ' + natal.dayMaster.label + '</span>' +
+              '<span class="rx-state-tag">일주 ' + natal.dayPillarHanja + ' · 나를 나타내는 기운 ' + natal.dayMaster.label + '</span>' +
             '</div>' +
           '</div>' +
         '</header>' +
@@ -604,9 +604,9 @@
           '<p class="yr-oneline">' + esc(report.oneLine) + '</p>' +
           '<p class="yr-relation">' + esc(r.text) + '</p>' +
           '<div class="yr-facts">' +
-            '<div class="yr-fact"><span class="yr-fact-k">丁(火) 십성</span><span class="yr-fact-v">' + esc(r.stemGod) + '</span><span class="yr-fact-s">' + esc(r.stemMeaning) + '</span></div>' +
-            '<div class="yr-fact"><span class="yr-fact-k">未(土) 십성</span><span class="yr-fact-v">' + esc(r.branchGod) + '</span><span class="yr-fact-s">' + esc(r.branchMeaning) + '</span></div>' +
-            '<div class="yr-fact" data-el="' + lackEl + '"><span class="yr-fact-k">원국 결핍 오행</span><span class="yr-fact-v"><i class="dot" data-el="' + lackEl + '" aria-hidden="true"></i>' + esc(lackLabel) + ' ' + natal.counts[lackEl] + '/' + natal.total + '</span><span class="yr-fact-s">2027년 보충 최우선</span></div>' +
+            '<div class="yr-fact"><span class="yr-fact-k">2027 하늘 기운 (丁·불)</span><span class="yr-fact-v">' + esc(r.stemMeaning) + '</span><span class="yr-fact-s">올해 새로 들어오는 기운이에요</span></div>' +
+            '<div class="yr-fact"><span class="yr-fact-k">2027 땅 기운 (未·흙)</span><span class="yr-fact-v">' + esc(r.branchMeaning) + '</span><span class="yr-fact-s">올해 새로 들어오는 기운이에요</span></div>' +
+            '<div class="yr-fact" data-el="' + lackEl + '"><span class="yr-fact-k">내 사주에 부족한 기운</span><span class="yr-fact-v"><i class="dot" data-el="' + lackEl + '" aria-hidden="true"></i>' + esc(lackLabel) + ' ' + natal.counts[lackEl] + '/' + natal.total + '</span><span class="yr-fact-s">2027년에 가장 먼저 채울 기운</span></div>' +
           '</div>' +
           elementsHtml(natal, lackEl, 'elements--yr') +
         '</section>' +

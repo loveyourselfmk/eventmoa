@@ -324,7 +324,7 @@
     y += 38;
 
     // 사주 기운 요약 — 일주·일간·부족 오행만 (년·월·시주 나열 금지)
-    var sumPrefix = '일주 ' + (natal.dayPillarHanja || '') + '  ·  일간 ' + natal.dayMaster.label + '  ·  부족 ';
+    var sumPrefix = '일주 ' + (natal.dayPillarHanja || '') + '  ·  기본 기운 ' + natal.dayMaster.label + '  ·  부족 ';
     txt(sumPrefix, x0, y, f(500, 19), FAINT, 'left');
     ctx.font = f(500, 19);
     txt(rx.lackText, x0 + ctx.measureText(sumPrefix).width, y, f(700, 19), elColor(natal.lacking), 'left');

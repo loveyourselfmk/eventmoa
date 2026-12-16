@@ -182,8 +182,9 @@
     ok(rx1.signals.clashPillars.indexOf('year') !== -1, 'year clash expected');
     ok(rx1.signals.clashPillars.indexOf('hour') !== -1, 'hour clash expected');
     eq(rx1.signals.clashDay, false);
-    ok(rx1.flowLine.indexOf('충(沖)') !== -1, rx1.flowLine);
-    // 흐름 문장에 원국 년·월·시주 글자가 새어 나오지 않는다
+    ok(rx1.flowLine.indexOf('부딪히는 곳') !== -1, rx1.flowLine);
+    // 흐름 문장은 쉬운 말로 풀어 쓰고, 원국 년·월·시주 글자가 새어 나오지 않는다
+    ok(rx1.flowLine.indexOf('충(沖)') === -1 && rx1.flowLine.indexOf('일간') === -1, rx1.flowLine);
     ok(rx1.flowLine.indexOf('년주') === -1 && rx1.flowLine.indexOf('월주') === -1 && rx1.flowLine.indexOf('시주') === -1, rx1.flowLine);
     ok(rx1.flowLine.indexOf('오(午)') === -1, rx1.flowLine);
     ok(rx1.flowLine.indexOf('undefined') === -1, rx1.flowLine);
@@ -284,17 +285,21 @@
     eq(rx1.prescriptions[3].label, '복약 지도 (개운 습관)');
     eq(rx1.prescriptions[4].label, '처방 개운템');
   });
-  test('임상 소견·복약 지도 문장에 소견/권장/금기 톤', function () {
-    ok(/소견|권장|처방|투여|복용|보류|용법|감량|금기/.test(rx1.condition), rx1.condition);
-    ok(rx1.flowLine.indexOf('소견') !== -1, rx1.flowLine);
+  test('임상 소견·복약 지도 문장이 쉬운 처방 말투', function () {
+    ok(/해요|보세요|좋아요/.test(rx1.condition), rx1.condition);
+    ok(/해요/.test(rx1.flowLine), rx1.flowLine);
     ok(rx1.luckyItemSub.indexOf('처방') !== -1, rx1.luckyItemSub);
-    ok(rx1.prescriptions[0].why.indexOf('권장') !== -1, rx1.prescriptions[0].why);
+    ok(rx1.prescriptions[0].why.indexOf('채워 주는 색') !== -1, rx1.prescriptions[0].why);
     ok(rx1.avoid.some(function (x) { return x.indexOf('금기') !== -1; }), rx1.avoid.join(','));
     ok(rx1.push.some(function (x) { return /1건|1통|발송|제출|작성|기록|복용|이행|유지|확인/.test(x); }), rx1.push.join(','));
   });
-  test('오늘 처방 문장에 캐주얼 말투(해요/돼요/있어요) 잔존 없음', function () {
-    var all = [rx1.condition, rx1.flowLine].concat(rx1.avoid, rx1.push).join(' ');
-    ok(!/해요|돼요|있어요|좋아요/.test(all), all);
+  test('오늘 처방 문장에 어려운 명리 용어 잔존 없음', function () {
+    var all = [rx1.condition, rx1.flowLine, rx1.luckyItemSub]
+      .concat(rx1.prescriptions.map(function (p) { return p.why; }))
+      .concat([rx1.year2027.tag, rx1.year2027.summary, rx1.year2027.text])
+      .join(' ');
+    ok(!/생\(生\)|극\(克\)|충\(沖\)|합\(合\)|수리|십성|일간|원국|기력|유지 용법/.test(all), all);
+    ok(all.indexOf('undefined') === -1, all);
   });
 
   console.log('\n[10] 2027 정미년 신년사주');
@@ -303,7 +308,7 @@
   var yr = Y.build(natal);
   test('기본 구성 — 총운·3영역·상하반기·월운·연간 처방', function () {
     ok(yr.keyword.length > 3);
-    ok(yr.oneLine.indexOf('소견') !== -1);
+    ok(yr.oneLine.length > 20);
     eq(yr.areas.length, 3);
     deepEq(yr.areas.map(function (a) { return a.key; }), ['money', 'work', 'relation']);
     eq(yr.halves.length, 2);
@@ -315,10 +320,10 @@
   test('丁未 × 경금 일간 — 천간 정관 · 지지 정인', function () {
     eq(yr.relation.stemGod, '정관');
     eq(yr.relation.branchGod, '정인');
-    ok(yr.oneLine.indexOf('관성') !== -1, yr.oneLine);
+    ok(yr.oneLine.indexOf('책임') !== -1, yr.oneLine);
   });
-  test('원국 지지 午 → 未와 합 플래그, 원국 지지 글자 비노출', function () {
-    ok(yr.relation.flags.join(' ').indexOf('합(合)') !== -1, yr.relation.flags.join(' '));
+  test('원국 지지 午 → 未와 잘 어울리는 플래그, 원국 지지 글자 비노출', function () {
+    ok(yr.relation.flags.join(' ').indexOf('잘 어울') !== -1, yr.relation.flags.join(' '));
     ok(yr.relation.text.indexOf('午') === -1, '원국 지지 글자 노출');
   });
   test('오행 결핍·원국 과열 계산', function () {
@@ -353,10 +358,18 @@
     ok(blob.indexOf('undefined') === -1 && blob.indexOf('NaN') === -1);
     ok(blob.indexOf('은(는)') === -1, '조사 미치환');
   });
-  test('신년사주 라벨·톤 — 임상 소견·처방·복약 지도', function () {
-    ok(yr.areas[0].diagnosis.indexOf('소견') !== -1);
+  test('신년사주 문구 — 쉬운 처방 말투, 어려운 명리 용어 없음', function () {
+    ok(yr.areas[0].diagnosis.indexOf('올해') !== -1);
     ok(yr.areas[0].prescription.length > 5);
-    ok(!/해요|돼요|있어요|좋아요/.test(JSON.stringify(yr)), '캐주얼 말투 잔존');
+    var visible = [yr.keyword, yr.structure, yr.oneLine, yr.relation.text, yr.relation.stemMeaning, yr.relation.branchMeaning]
+      .concat(yr.areas.map(function (a) { return a.diagnosis + ' ' + a.prescription; }))
+      .concat(yr.halves.map(function (h) { return h.text; }))
+      .concat(yr.months.map(function (m) { return m.title + ' ' + m.text; }))
+      .concat(yr.guide.prescriptions.map(function (p) { return p.why; }))
+      .join(' ');
+    ok(/해요|보세요|좋아요/.test(visible), visible);
+    ok(!/생\(生\)|극\(克\)|충\(沖\)|합\(合\)|수리|십성|일간|원국|기력|관인상생|식상생재|재관/.test(visible), visible);
+    ok(visible.indexOf('undefined') === -1 && visible.indexOf('NaN') === -1, visible);
   });
   test('10개 일간 모두 리포트 생성 — 오류·undefined 없음', function () {
     for (var i = 0; i < 10; i++) {
