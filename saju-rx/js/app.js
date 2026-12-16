@@ -364,7 +364,6 @@
           '<p class="label">2027 정미년(丁未) 연간 소견서 예고</p>' +
           '<p class="y2027-title">' + esc(rx.year2027.title) + ' — ' + esc(rx.year2027.tag) + '</p>' +
           '<p class="y2027-text">' + esc(rx.year2027.text) + '</p>' +
-          '<p class="y2027-sum">' + esc(rx.year2027.summary) + '</p>' +
         '</section>' +
 
         '<div class="rx-sign">' +

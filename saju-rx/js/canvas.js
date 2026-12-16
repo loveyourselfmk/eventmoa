@@ -29,6 +29,8 @@
   var FAINT = '#8a8a8a';
   // 인주색 — 開運處方 도장 테두리·한자만. `처방 발행` 글자는 기존 회색(FAINT) 유지
   var STAMP_INK = '#B8332A';
+  // 하단 서명란 도장 한 변 — 푸터 주소 줄과 충분히 떨어지도록 66 → 56
+  var STAMP_SIZE = 56;
   var LW = 2;
 
   var STACK = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
@@ -289,7 +291,7 @@
 
     /* 하단 서명란 도장 — 작은 사각 도장 開運處方 */
     function drawStamp(cx, cy) {
-      var size = 66;
+      var size = STAMP_SIZE;
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(-4 * Math.PI / 180);
@@ -303,7 +305,7 @@
       for (var i = 0; i < 4; i++) {
         var gx = -size / 2 + (i % 2) * cell + cell / 2;
         var gy = -size / 2 + Math.floor(i / 2) * cell + cell / 2;
-        txtCentered(chars[i], gx, gy + 1, '700 22px ' + SERIF, STAMP_INK);
+        txtCentered(chars[i], gx, gy + 1, '700 20px ' + SERIF, STAMP_INK);
       }
       ctx.restore();
     }
@@ -488,7 +490,7 @@
     var TITLE_FONT = f(800, 30);
     var titleInk = inkMetrics('오늘의 처방 5', TITLE_FONT);
     // 제목 잉크 하단~표 상단, 표 하단~절취 점선 사이 공백을 같은 값으로 맞춘다
-    var TABLE_GAP = 18;
+    var TABLE_GAP = 16;
     // y는 제목 잉크의 상단 기준 — 잉크 중앙이 y + h/2에 오게 그린다
     txtMid('오늘의 처방 5', x0, y + titleInk.h / 2, TITLE_FONT, INK, 'left');
 
@@ -515,8 +517,8 @@
     var valueX = colX + VAL_PAD_L;
     var valueW = x1 - VAL_PAD_R - valueX;
 
-    var ROW_H = 48;
-    var ITEM_ROW_H = 78;
+    var ROW_H = 45;
+    var ITEM_ROW_H = 74;
     var ITEM_LINE_GAP = 8;   // 05 행 제목 잉크와 설명 잉크 사이 간격
     var tableTop = y + titleInk.h + TABLE_GAP;
     var rowHeights = [];
@@ -596,20 +598,23 @@
     y = tableBottom + TABLE_GAP + LW / 2;
     tear(y);
 
-    // 2027 정미년 한 줄 (아래 서명란이나 도장을 침범하지 않을 만큼만, 넘치면 한 줄로 자른다)
+    // 2027 정미년 한 줄 — 핵심 한 줄만 (오행 개수·비율 같은 계산 문구는 넣지 않는다)
     if (y + 64 < H - PAD - 30) {
       txt('2027 정미년(丁未) 연간 소견서 예고', x0, y + 22, f(600, 15), FAINT, 'left');
       ctx.font = f(500, 19);
-      var yrLine = wrapLines(ctx, rx.year2027.tag + ' · ' + rx.year2027.summary, 800, 1);
+      var yrLine = wrapLines(ctx, rx.year2027.tag, 800, 1);
       txt(yrLine[0] || '', x0, y + 45, f(500, 19), SOFT, 'left');
     }
 
     /* 7. 푸터 (아래 고정) + 하단 서명란 도장(開運處方) */
-    // 푸터 잉크 하단이 안쪽 프레임 위로 16px, 도장은 절취 점선 아래~푸터 위 사이에 놓는다
+    // 푸터·도장 모두 카드 아래 기준 고정 좌표 — 본문 길이와 상관없이 서로 겹치지 않는다.
+    // 푸터 글자 잉크 상단에서 STAMP_GAP(46px)만큼 띄운 위에 도장을 놓는다 (회전 여유 4px 포함).
+    var STAMP_GAP = 46;
     var footY = H - PAD - 13;
-    var stampCy = H - PAD - 73;
-    drawStamp(x1 - 33, stampCy);
-    txt('처방 발행', x1 - 66 - 18, stampCy - 10, f(600, 15), FAINT, 'right');
+    var footInkTop = footY + 3;                        // 17px 모노 글자의 실제 잉크 시작
+    var stampCy = footInkTop - STAMP_GAP - STAMP_SIZE / 2 - 4;
+    drawStamp(x1 - STAMP_SIZE / 2, stampCy);
+    txt('처방 발행', x1 - STAMP_SIZE - 18, stampCy - 10, f(600, 15), FAINT, 'right');
     var footText = '재미·참고용 명리학 풀이';
     txt(footText, x0, footY, f(500, 18), MUTED, 'left');
     txt('eventmoa.pe.kr/saju-rx', x1, footY + 1, f(500, 17).replace(STACK, MONO), FAINT, 'right');

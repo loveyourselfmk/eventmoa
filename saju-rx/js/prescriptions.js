@@ -462,15 +462,11 @@
   function year2027(natal) {
     var lack = natal.lacking;
     var info = ELEMENT_INFO[lack];
-    var counts = natal.counts;
-    var total = natal.total;
-    var fe = counts['火'] + counts['土'];
-    var feHalf = fe * 2 >= total;
     return {
       title: '2027 정미년(丁未) · 불과 흙이 강한 해',
+      // 예고 한 줄 — 오행 개수·비율 같은 계산 문구는 빼고 핵심만 남긴다
       tag: info.balanceTag,
-      text: info.balance2027,
-      summary: '불·흙 기운 ' + fe + '/' + total + '글자 · ' + (feHalf ? '절반 이상' : '절반 이하')
+      text: info.balance2027
     };
   }
 

@@ -299,7 +299,7 @@
   test('오늘 처방 문장에 어려운 명리 용어 잔존 없음', function () {
     var all = [rx1.condition, rx1.flowLine, rx1.luckyItemSub]
       .concat(rx1.prescriptions.map(function (p) { return p.why; }))
-      .concat([rx1.year2027.tag, rx1.year2027.summary, rx1.year2027.text])
+      .concat([rx1.year2027.tag, rx1.year2027.text])
       .join(' ');
     ok(!/생\(生\)|극\(克\)|충\(沖\)|합\(合\)|수리|십성|일간|원국|기력|유지 용법/.test(all), all);
     ok(all.indexOf('undefined') === -1, all);
@@ -567,9 +567,9 @@
       ok(/\.rx-stamp \{[^}]*color: var\(--stamp-ink\)/.test(cssSrc), 'CSS 도장 한자 인주색');
       ok(canvasSrc.indexOf("var STAMP_INK = '#B8332A';") !== -1, 'PNG 인주색 상수');
       ok(/function drawStamp[\s\S]*ctx\.strokeStyle = STAMP_INK;/.test(canvasSrc), 'PNG 도장 테두리 인주색');
-      ok(/function drawStamp[\s\S]*txtCentered\(chars\[i\], gx, gy \+ 1, '700 22px ' \+ SERIF, STAMP_INK\)/.test(canvasSrc), 'PNG 도장 한자 인주색');
+      ok(/function drawStamp[\s\S]*txtCentered\(chars\[i\], gx, gy \+ 1, '700 20px ' \+ SERIF, STAMP_INK\)/.test(canvasSrc), 'PNG 도장 한자 인주색');
       // `처방 발행` 글자는 진회색 유지
-      ok(canvasSrc.indexOf("txt('처방 발행', x1 - 66 - 18, stampCy - 10, f(600, 15), FAINT, 'right')") !== -1, '처방 발행 진회색 유지');
+      ok(canvasSrc.indexOf("txt('처방 발행', x1 - STAMP_SIZE - 18, stampCy - 10, f(600, 15), FAINT, 'right')") !== -1, '처방 발행 진회색 유지');
       // 开運處方 외의 `처방` 박스·헤더 마크는 검정 유지
       ok(canvasSrc.indexOf("txtCentered('처방', x0 + markW / 2") !== -1, '헤더 처방 박스 유지');
     });
@@ -623,8 +623,22 @@
     });
     test('PNG 하단 여백 — 절취 점선·도장·푸터 간격', function () {
       ok(canvasSrc.indexOf('var footY = H - PAD - 13;') !== -1, '푸터를 안쪽 프레임 16px 위로');
-      ok(canvasSrc.indexOf('var stampCy = H - PAD - 73;') !== -1, '도장을 점선·푸터 사이 중앙에');
-      ok(canvasSrc.indexOf('drawStamp(x1 - 33, stampCy)') !== -1, '도장 중심');
+      // 도장은 푸터 주소 줄에서 STAMP_GAP만큼 떨어진 고정 좌표 — 본문 길이와 무관하게 겹치지 않는다
+      ok(canvasSrc.indexOf('var STAMP_GAP = 46;') !== -1, '도장·푸터 최소 간격 46px');
+      ok(canvasSrc.indexOf('var footInkTop = footY + 3;') !== -1, '푸터 잉크 상단 기준');
+      ok(canvasSrc.indexOf('var stampCy = footInkTop - STAMP_GAP - STAMP_SIZE / 2 - 4;') !== -1, '도장 세로 좌표 = 푸터 잉크 상단 − 간격 − 반높이 − 회전 여유');
+      ok(canvasSrc.indexOf('drawStamp(x1 - STAMP_SIZE / 2, stampCy)') !== -1, '도장 중심');
+      ok(canvasSrc.indexOf('var STAMP_SIZE = 56;') !== -1, '도장 한 변 56px');
+      ok(canvasSrc.indexOf('var ROW_H = 45;') !== -1 && canvasSrc.indexOf('var ITEM_ROW_H = 74;') !== -1, '처방 표 행 높이 — 점선 아래 여백 확보');
+      ok(canvasSrc.indexOf('var TABLE_GAP = 16;') !== -1, '표 위아래 공백 16px');
+    });
+    test('2027 예고 한 줄 — 오행 개수·비율 문구 없음', function () {
+      ok(canvasSrc.indexOf("wrapLines(ctx, rx.year2027.tag, 800, 1)") !== -1, 'PNG 예고는 핵심 한 줄만');
+      ok(canvasSrc.indexOf('rx.year2027.summary') === -1, 'PNG 에 summary 잔존');
+      ok(appSrc.indexOf('y2027-sum') === -1, '웹 예고에 비율 줄 없음');
+      ok(appSrc.indexOf('rx.year2027.summary') === -1, '웹에 summary 잔존');
+      ok(rxSrc.indexOf('summary:') === -1, 'prescriptions.js 예고 summary 제거');
+      eq(rx1.year2027.summary, undefined, 'year2027.summary 는 없음');
     });
     test('OG 이미지·메타태그 — X/카톡 링크 미리보기', function () {
       ok(htmlSrc.indexOf('property="og:image" content="https://eventmoa.pe.kr/saju-rx/assets/og-card.png"') !== -1, 'og:image');
