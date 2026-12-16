@@ -626,8 +626,8 @@
     var YR_TAG_FONT = f(700, 19);
     var YR_TEXT_FONT = f(400, 17);
     var YR_LABEL_TOP = y + 17;
-    var yrGapLabel = 20;   // 라벨 → 요약 줄
-    var yrGapText = 25;    // 요약 줄 → 설명 첫 줄
+    var yrGapLabel = 23;   // 라벨 → 요약 줄
+    var yrGapText = 31;    // 요약 줄 → 설명 첫 줄
     var yrLineH = 22;
     // `처방 발행`(x1 - STAMP_SIZE - 18 오른쪽 정렬)과 도장 왼쪽을 침범하지 않는 폭
     var yrW = x1 - STAMP_SIZE - 120 - x0;
