@@ -754,7 +754,7 @@
     test('2027 예고 — 라벨·요약·설명 전문, 오행 개수·비율 문구 없음', function () {
       // PNG 절취선 아래: 라벨 + 굵은 요약 한 줄 + 원래 예고 설명 전문
       ok(canvasSrc.indexOf("txt('2027 정미년(丁未) 연간 소견서 예고', x0, YR_LABEL_TOP, YR_LABEL_FONT, FAINT, 'left')") !== -1, 'PNG 예고 라벨');
-      ok(canvasSrc.indexOf("txt(yrTagLine, x0, YR_TAG_TOP, YR_TAG_FONT, INK, 'left')") !== -1, 'PNG 예고 요약 굵은 한 줄');
+      ok(canvasSrc.indexOf("txt(yrTagLine, x0, yrTagTop, YR_TAG_FONT, INK, 'left')") !== -1, 'PNG 예고 요약 굵은 한 줄');
       ok(canvasSrc.indexOf('sentenceLines(ctx, rx.year2027.text, yrW)') !== -1, 'PNG 예고 설명 전문');
       ok(/var YR_TAG_FONT = f\(700, 19\)/.test(canvasSrc), 'PNG 예고 요약 700 굵기');
       ok(canvasSrc.indexOf('rx.year2027.summary') === -1, 'PNG 에 summary 잔존');

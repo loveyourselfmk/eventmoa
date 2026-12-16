@@ -626,8 +626,8 @@
     var YR_TAG_FONT = f(700, 19);
     var YR_TEXT_FONT = f(400, 17);
     var YR_LABEL_TOP = y + 17;
-    var YR_TAG_TOP = YR_LABEL_TOP + 17;
-    var YR_TEXT_TOP = YR_TAG_TOP + 21;
+    var yrGapLabel = 20;   // 라벨 → 요약 줄
+    var yrGapText = 25;    // 요약 줄 → 설명 첫 줄
     var yrLineH = 22;
     // `처방 발행`(x1 - STAMP_SIZE - 18 오른쪽 정렬)과 도장 왼쪽을 침범하지 않는 폭
     var yrW = x1 - STAMP_SIZE - 120 - x0;
@@ -636,15 +636,27 @@
     var yrTagLine = (wrapLines(ctx, rx.year2027.tag, yrW, 1)[0]) || '';
     ctx.font = YR_TEXT_FONT;
     var yrLines = sentenceLines(ctx, rx.year2027.text, yrW);
-    // 아주 긴 날에도 푸터 주소 줄과 겹치지 않도록 행간만 한 단계씩 줄인다 (글자·문장은 그대로)
-    while (yrLineH > 18 && YR_TEXT_TOP + (yrLines.length - 1) * yrLineH + 18 > footInkTop - 8) {
-      yrLineH -= 2;
+
+    // 세로 여백 — 기본은 넉넉하게, 임상 소견 2줄·흐름 2줄인 긴 날에만 간격을 조인다.
+    // (문장과 글자 크기는 그대로 두고 여백·행간만 줄여 푸터 주소 줄과 겹치지 않게 한다)
+    function yrNeed(gapLabel, gapText, lineH) {
+      return gapLabel + gapText + (yrLines.length - 1) * lineH + 17;
+    }
+    if (YR_LABEL_TOP + yrNeed(yrGapLabel, yrGapText, yrLineH) > footInkTop - 12) {
+      yrGapLabel = 17;
+      yrGapText = 21;
+      yrLineH = 21;
+    }
+    while (yrLineH > 18 && YR_LABEL_TOP + yrNeed(yrGapLabel, yrGapText, yrLineH) > footInkTop - 8) {
+      yrLineH -= 1;
     }
 
+    var yrTagTop = YR_LABEL_TOP + yrGapLabel;
+    var yrTextTop = yrTagTop + yrGapText;
     txt('2027 정미년(丁未) 연간 소견서 예고', x0, YR_LABEL_TOP, YR_LABEL_FONT, FAINT, 'left');
-    txt(yrTagLine, x0, YR_TAG_TOP, YR_TAG_FONT, INK, 'left');
+    txt(yrTagLine, x0, yrTagTop, YR_TAG_FONT, INK, 'left');
     for (var yi = 0; yi < yrLines.length; yi++) {
-      txt(yrLines[yi], x0, YR_TEXT_TOP + yi * yrLineH, YR_TEXT_FONT, SOFT, 'left');
+      txt(yrLines[yi], x0, yrTextTop + yi * yrLineH, YR_TEXT_FONT, SOFT, 'left');
     }
 
     /* 7. 하단 서명란 도장(開運處方) + 푸터 */
