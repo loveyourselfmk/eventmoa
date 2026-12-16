@@ -381,7 +381,6 @@
           '<button type="button" class="btn btn-primary btn-year2027" id="btn-year2027">2027 정미년 신년사주 보러 가기 →</button>' +
           '<button type="button" class="btn btn-primary" id="btn-save">처방전 이미지 저장 (인스타 스토리·피드용)</button>' +
           '<button type="button" class="btn btn-outline" id="btn-share">공유하기 (X · 카톡 · 인스타)</button>' +
-          '<button type="button" class="btn btn-outline" id="btn-copy">공유 멘트 복사</button>' +
           '<button type="button" class="btn btn-outline" id="btn-again">다시 처방받기</button>' +
       '</div>' +
       '<p class="rx-disclaimer">이 처방전은 재미·참고를 위한 명리학 풀이이며 의학적·재정적 진단이 아닙니다. 생년월일·출생 시간·년/월/시주는 화면과 저장 이미지에 표시하지 않으며, 이 브라우저에만 저장됩니다. 사주는 양력 생일·입춘 기준 연주·24절기 근사 월주·1900-01-01 甲戌일 기준 일주로 계산합니다.</p>';
@@ -390,12 +389,10 @@
 
     var btnSave = document.getElementById('btn-save');
     var btnShare = document.getElementById('btn-share');
-    var btnCopy = document.getElementById('btn-copy');
     var btnAgain = document.getElementById('btn-again');
     var btnYear = document.getElementById('btn-year2027');
     if (btnSave) btnSave.addEventListener('click', onSaveClick);
     if (btnShare) btnShare.addEventListener('click', onShareClick);
-    if (btnCopy) btnCopy.addEventListener('click', onCopyClick);
     if (btnAgain) btnAgain.addEventListener('click', showForm);
     if (btnYear) btnYear.addEventListener('click', function () { showYear2027(true); });
   }
@@ -423,7 +420,7 @@
               if (isAbortError(err)) return;
               copyText(text)
                 .then(function () { status('공유 창을 열 수 없어 멘트와 링크를 복사했어요.'); })
-                .catch(function () { status('공유를 열지 못했어요. 공유 멘트 복사를 눌러 주세요.'); });
+                .catch(function () { status('공유를 열지 못했어요. 잠시 뒤 다시 눌러 주세요.'); });
             });
         }
         return;
@@ -431,7 +428,7 @@
     }
     copyText(text)
       .then(function () { status('이 브라우저는 공유 시트를 지원하지 않아 멘트와 링크를 복사했어요. 카톡·인스타·X에 붙여넣어 주세요.'); })
-      .catch(function () { status('복사에 실패했어요. 공유 멘트를 길게 눌러 직접 복사해 주세요.'); });
+      .catch(function () { status('복사에 실패했어요. 브라우저 설정에서 클립보드를 허용해 주세요.'); });
   }
 
   function onShareClick() {
@@ -469,13 +466,6 @@
       .catch(function () {
         shareTextFallback(text, setStatus);
       });
-  }
-
-  function onCopyClick() {
-    if (!currentModel) return;
-    copyText(shareFullText(currentModel.rx))
-      .then(function () { setStatus('공유 멘트와 링크를 복사했어요. 카톡·인스타·스레드에 붙여넣어 주세요.'); })
-      .catch(function () { setStatus('복사에 실패했어요. 브라우저 설정에서 클립보드를 허용해 주세요.'); });
   }
 
   function onSaveClick(e) {
@@ -665,7 +655,6 @@
       '<p class="rx-status" id="yr-status" role="status" aria-live="polite"></p>' +
       '<div class="rx-actions">' +
         '<button type="button" class="btn btn-outline" id="btn-yr-share">공유하기 (X · 카톡 · 인스타)</button>' +
-        '<button type="button" class="btn btn-outline" id="btn-yr-copy">공유 멘트 복사</button>' +
         '<button type="button" class="btn btn-outline" id="btn-yr-back2">오늘의 처방전으로 돌아가기</button>' +
       '</div>' +
       '<p class="rx-disclaimer">2027 정미년 연간 소견서는 재미·참고를 위한 명리학 풀이이며 의학적·재정적 진단이 아닙니다. 생년월일·출생 시간·년/월/시주는 표시하지 않으며, 이름과 일주·기본 기운만 보여 줍니다. 월운은 절기월 기준이고 2027 정미년의 기운과 내 사주의 오행 관계를 근사 계산했습니다.</p>';
@@ -675,11 +664,9 @@
 
     var btnBack = document.getElementById('btn-yr-back');
     var btnBack2 = document.getElementById('btn-yr-back2');
-    var btnCopy = document.getElementById('btn-yr-copy');
     var btnShare = document.getElementById('btn-yr-share');
     if (btnBack) btnBack.addEventListener('click', onYearBack);
     if (btnBack2) btnBack2.addEventListener('click', onYearBack);
-    if (btnCopy) btnCopy.addEventListener('click', onYearCopyClick);
     if (btnShare) btnShare.addEventListener('click', onYearShareClick);
   }
 
@@ -694,13 +681,6 @@
       return;
     }
     showResult(true);
-  }
-
-  function onYearCopyClick() {
-    if (!currentYearReport) return;
-    copyText(Year.shareText(currentYearReport, SITE_URL))
-      .then(function () { setYearStatus('신년사주 공유 멘트와 링크를 복사했어요. 카톡·인스타·X에 붙여넣어 주세요.'); })
-      .catch(function () { setYearStatus('복사에 실패했어요. 브라우저 설정에서 클립보드를 허용해 주세요.'); });
   }
 
   function onYearShareClick() {
