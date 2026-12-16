@@ -1,8 +1,8 @@
 # 이벤트모아 (Eventmoa)
 
-> 이벤트모아는 공공기관·지방자치단체·공식 채널이 진행하는 무료 설문조사·퀴즈·경품 이벤트 가운데 회원가입이나 로그인 없이 1~3분 안에 참여할 수 있는 것만 골라 매일 정리하는 한국어 큐레이션 사이트입니다. 사이트 주소는 https://eventmoa.pe.kr 이고, 이 파일은 2026년 12월 16일 기준 진행 중인 이벤트 14건과 연말정산·예적금 계산기 3종을 정리한 것입니다.
+> 이벤트모아는 공공기관·지방자치단체·공식 채널이 진행하는 무료 설문조사·퀴즈·경품 이벤트 가운데 회원가입이나 로그인 없이 1~3분 안에 참여할 수 있는 것만 골라 매일 정리하는 한국어 큐레이션 사이트입니다. 사이트 주소는 https://eventmoa.pe.kr 이고, 이 파일은 2026년 12월 16일 기준 진행 중인 이벤트 16건과 연말정산·예적금 계산기 3종을 정리한 것입니다.
 
-Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, no-login survey and quiz prize events run by Korean public institutions. It is updated daily at 12:30 KST and lists 14 open events plus three tax/savings calculators as of 16 December 2026.
+Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, no-login survey and quiz prize events run by Korean public institutions. It is updated daily at 12:30 KST and lists 16 open events plus three tax/savings calculators as of 16 December 2026.
 
 ## 사이트 정보
 
@@ -24,6 +24,7 @@ Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, n
 - [KSPO 경영가치체계 진단 2차 국민설문](https://eventmoa.pe.kr/posts/20261216_kspo.html): 주최 서울올림픽기념국민체육진흥공단. 경품 커피쿠폰 5천 원 상당 200명 추첨. 마감 2026-12-16(오늘). 약 3분·로그인 불필요. 참여 링크 https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?qustnr_id=19a743dfccbb4e379b49ee225d36f56a
 - [사학연금 2026년도 홍보성과측정 종합 설문조사](https://eventmoa.pe.kr/posts/20261216_tp.html): 주최 사립학교교직원연금공단. 경품 투썸플레이스 아이스 아메리카노 R 300명 추첨. 마감 2026-12-16(오늘). 약 2분·로그인 불필요. 참여 링크 https://forms.gle/q7399PDVAKc5PD7v6
 - [2026 산업연구원 홈페이지 제2차 만족도 조사](https://eventmoa.pe.kr/posts/20261216_kiet.html): 주최 산업연구원(KIET). 경품 음료권 모바일쿠폰 50명 추첨. 마감 2026-12-16(오늘). 약 2분·로그인 불필요. 참여 링크 https://docs.google.com/forms/d/e/1FAIpQLSepWVP2pp28ewURFFATHQcGavi7hbooYWSwwS_U29jJQtJbAQ/viewform
+- [가톨릭신문 12월 설문조사(가톨릭 POLL)](https://eventmoa.pe.kr/posts/20261216_catholicpoll.html): 주최 가톨릭신문(가톨릭굿뉴스 공동기획). 12월 주제 ‘연말, 누구에게 따뜻한 마음을 전하고 싶으신가요?’ 8문항 네이버 폼. 경품 커피 쿠폰 추첨. 마감 2026-12-16(오늘). 약 1~2분·로그인 불필요. 참여 링크 https://naver.me/IIDkqt6b
 - [2026 서울시 10대 뉴스 시민투표](https://eventmoa.pe.kr/posts/20261218_seoulnews.html): 주최 서울특별시·다음 공익캠페인. 경품 치킨 기프티콘 50명·커피 기프티콘 300명 추첨. 마감 2026-12-18. 약 1분·회원가입과 로그인 불필요. 참여 링크 https://campaign.daum-kg.net/2026seoulnews/
 - [한국잡월드 2026년 누리집 이용 만족도 조사](https://eventmoa.pe.kr/posts/20261220_jobworld.html): 주최 한국잡월드. 경품 올리브영 모바일상품권 2만 원권 30명 추첨. 마감 2026-12-20. 약 5분·로그인 불필요. 참여 링크 https://www.koreajobworld.or.kr/boardView.do?bid=1&idx=56310&mid=42
 - [성평등가족부 대표 누리집 이용 만족도 조사](https://eventmoa.pe.kr/posts/20261220_mogef.html): 주최 성평등가족부. 경품 커피·제과 상품권 1만 원권 300명 추첨. 마감 2026-12-20. 약 2~3분·로그인 불필요. 참여 링크 https://forms.gle/qBqAYrDdLrEm7ANK9
@@ -31,6 +32,7 @@ Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, n
 - [행정안전부×다음 사회연대경제 공익캠페인](https://eventmoa.pe.kr/posts/20261220_daum_sse.html): 주최 행정안전부×다음(Daum). 경품 치킨·피자·커피 기프티콘 총 420명 추첨. 마감 2026-12-20. 약 2분·로그인 불필요. 참여 링크 https://campaign.daum-kg.net/2026sse/
 - [방송통계포털 12월 OX 퀴즈](https://eventmoa.pe.kr/posts/20261221_mediastat.html): 주최 방송미디어통신위원회·정보통신정책연구원. 경품 커피 200명·치킨 3명·온라인 상품권 3만 원 1명, 총 204명 추첨. 마감 2026-12-21. 약 1분·로그인 불필요. 참여 링크 https://www.mediastat.or.kr/kor/event/EventPage.html
 - [2026 남원 IC 명칭 변경 시민 의견 수렴](https://eventmoa.pe.kr/posts/20261221_namwon.html): 주최 전북특별자치도 남원시. 경품 다이소 모바일 금액권 5천 원권 55명·메가커피 HOT 아메리카노 100명 추첨. 마감 2026-12-21. 약 1분·로그인 불필요. 참여 링크 https://forms.gle/YytLufREVg8Ksws5A
+- [국토안전관리원 '건축물 생애이력 헬프톡' 12월 만족도 조사](https://eventmoa.pe.kr/posts/20261223_blcm.html): 주최 국토안전관리원(건축물 생애이력 관리 시스템). 카카오톡 채널 '건축물 생애이력 헬프톡' 챗봇 만족도 조사. 경품 커피쿠폰 5천 원 상당 40명 추첨, 당첨자는 2026-12-25 채널 공지. 기간 2026-12-10~23. 약 1~2분·로그인 불필요. 참여 링크 https://walla.my/survey/0Oo1YJmHrqwjWBlUd3dE
 - [국민연금 웹진 206호 OX·초성 퀴즈](https://eventmoa.pe.kr/posts/20261225_nps.html): 주최 국민연금공단. 경품 편의점 1만 원권 15명·커피 기프티콘 15명 추첨. 마감 2026-12-25. 약 1분·로그인 불필요. 참여 링크 https://www.npswebzine.kr/html/vol206/event-03.php
 - [원-윈도우 국가통합데이터플랫폼 만족도 설문](https://eventmoa.pe.kr/posts/20261227_data1window.html): 주최 한국지능정보사회진흥원(NIA). 경품 모바일 상품권 5천 원 상당 100명 추첨. 마감 2026-12-27. 약 3~5분·로그인 불필요. 참여 링크 https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=ccebaa36cd5f4636a2c7e82a4d7f9714
 - [국가철도공단 웹진 「철길로 미래로」 11+12월호 OX 퀴즈](https://eventmoa.pe.kr/posts/20261231_kric.html): 주최 국가철도공단. 경품 네이버페이 2만 원권 10명 추첨. 마감 2026-12-31. 약 2~3분·로그인 불필요, 5문항. 참여 링크 https://kr.enewsstory.com/131/sub3_7.html
