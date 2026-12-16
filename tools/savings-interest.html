@@ -849,16 +849,12 @@
       const annualYield = principal > 0 ? (interestAfter / principal) * (12 / months) * 100 : 0;
 
       const kindText = kind === "deposit" ? "예금" : "적금";
-      const amountText = kind === "deposit"
-        ? wonText(principal) + " · " + months + "개월"
-        : "월 " + wonText(monthly) + " × " + months + "개월";
 
       let rows = "";
       rows += row("원금 합계", wonText(principal));
       rows += row("세전 이자", wonText(interestBefore));
       rows += row("이자소득세 (" + pctText(taxRate) + ")", "-" + wonText(tax));
       rows += row("세후 이자", wonText(interestAfter));
-      rows += row("실수령액", wonText(totalAfter));
       rows += row("세후 연 수익률", annualYield.toFixed(2) + "%");
       if (taxRate < 0.154) {
         rows += row("일반과세 대비 아낀 세금", "+" + wonText(saved));
@@ -869,8 +865,10 @@
         : "적금 단리 · 매달 같은 금액을 넣는 기준입니다. 월복리 상품은 이자가 조금 더 나옵니다.";
 
       let easy = '<div class="result-easy"><span class="tag">쉬운 말</span>';
-      easy += months + "개월 " + kindText + "에 " + amountText + "을 넣으면, " + wonText(interestBefore) + "의 이자가 붙어요. "
-        + "여기서 세금 " + wonText(tax) + "(" + pctText(taxRate) + ")을 떼고 " + wonText(interestAfter) + "을 받고, 원금 " + wonText(principal) + "까지 더해 <strong>" + wonText(totalAfter) + "</strong>이 통장에 들어옵니다.";
+      easy += kind === "deposit"
+        ? months + "개월 정기예금에 " + wonText(principal) + "을 맡기면 " + wonText(interestBefore) + "의 이자가 붙어요. "
+        : "매달 " + wonText(monthly) + "씩 " + months + "개월 적금에 넣으면 " + wonText(interestBefore) + "의 이자가 붙어요. ";
+      easy += "여기서 세금 " + wonText(tax) + "(" + pctText(taxRate) + ")을 떼고 " + wonText(interestAfter) + "을 받고, 원금 " + wonText(principal) + "까지 더해 <strong>" + wonText(totalAfter) + "</strong>이 통장에 들어옵니다.";
       if (kind === "savings") {
         easy += " 적금은 마지막에 넣은 돈이 은행에 하루밖에 없어서, 같은 금리의 예금보다 이자가 적어요.";
       }
