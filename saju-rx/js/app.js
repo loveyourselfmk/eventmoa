@@ -491,7 +491,7 @@
     if (viewYear) viewYear.hidden = true;
     viewResult.hidden = false;
     btnEdit.hidden = false;
-    setYearHash(false);
+    clearYearHash();
     if (todayStamp) todayStamp.textContent = today.dateDot + ' 기준';
     if (scrollTop) window.scrollTo(0, 0);
   }
@@ -660,6 +660,10 @@
   }
 
   function onYearBack() {
+    if (window.history && window.history.state && window.history.state.view === 'year2027' && window.history.back) {
+      window.history.back();
+      return;
+    }
     showResult(true);
   }
 
@@ -680,17 +684,25 @@
     else window.location.href = url;
   }
 
-  function setYearHash(on) {
+  function pushYearHistory() {
     try {
-      if (on) {
-        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#year2027');
-      } else if (window.location.hash === '#year2027' && window.history && window.history.replaceState) {
+      if (window.history && window.history.pushState) {
+        window.history.pushState({ view: 'year2027' }, '', '#year2027');
+      } else {
+        window.location.hash = '#year2027';
+      }
+    } catch (e) { /* 해시 변경 실패는 무시 */ }
+  }
+
+  function clearYearHash() {
+    try {
+      if (window.location.hash === '#year2027' && window.history && window.history.replaceState) {
         window.history.replaceState(null, '', window.location.pathname + window.location.search);
       }
     } catch (e) { /* 해시 변경 실패는 무시 */ }
   }
 
-  function showYear2027(scrollTop) {
+  function showYear2027(scrollTop, fromHistory) {
     if (!profile) { showForm(); return; }
     var natal;
     try {
@@ -709,9 +721,21 @@
     viewYear.hidden = false;
     btnEdit.hidden = true;
     if (todayStamp) todayStamp.textContent = '2027 정미년 연간 소견서';
-    setYearHash(true);
+    if (!fromHistory) pushYearHistory();
     if (scrollTop) window.scrollTo(0, 0);
   }
+
+  // 뒤로가기(안드로이드 제스처·브라우저 버튼)나 해시 변화에 맞춰 화면을 되돌립니다.
+  function onYearHistoryChange() {
+    if (!profile) return;
+    if (window.location.hash === '#year2027') {
+      if (viewYear && viewYear.hidden) showYear2027(false, true);
+    } else if (viewYear && !viewYear.hidden) {
+      showResult(false);
+    }
+  }
+  window.addEventListener('popstate', onYearHistoryChange);
+  window.addEventListener('hashchange', onYearHistoryChange);
 
   var lastModelForSave = null;
 
@@ -736,7 +760,7 @@
   (function init() {
     if (profile) {
       setGender(profile.gender);
-      if (window.location.hash === '#year2027') showYear2027(false);
+      if (window.location.hash === '#year2027') showYear2027(false, true);
       else showResult(false);
     } else {
       showForm();
