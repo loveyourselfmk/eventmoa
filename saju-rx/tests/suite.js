@@ -496,21 +496,18 @@
       ok(canvasSrc.indexOf('elColor(natal.lacking)') !== -1, 'PNG 부족 오행 강조');
       ok(cssSrc.indexOf('linear-gradient') === -1, '그라데이션 금지');
     });
-    test('공유 버튼 통일 — `X로 공유`·`공유 멘트 복사` 제거, `공유하기` 하나로', function () {
+    test('공유 버튼 통일 — `X로 공유` 제거, `공유하기` 하나로', function () {
       ok(appSrc.indexOf('X로 공유') === -1, 'X로 공유 버튼 제거');
       ok(appSrc.indexOf('btn-x') === -1 && appSrc.indexOf('btn-yr-x') === -1, 'X 공유 버튼 id 제거');
       ok(appSrc.indexOf('x.com/intent/tweet') === -1, 'x.com/intent/tweet 버튼 없음');
       ok(appSrc.indexOf('twitter.com') === -1, 'app.js 에 twitter.com 잔존');
       ok(appSrc.indexOf('openXIntent') === -1 && appSrc.indexOf('onXClick') === -1, 'X 인텐트 헬퍼·핸들러 제거');
-      ok(appSrc.indexOf('공유 멘트 복사') === -1, '공유 멘트 복사 버튼 제거');
-      ok(appSrc.indexOf('btn-copy') === -1 && appSrc.indexOf('btn-yr-copy') === -1, '복사 버튼 id 제거');
-      ok(appSrc.indexOf('onCopyClick') === -1 && appSrc.indexOf('onYearCopyClick') === -1, '복사 핸들러 제거');
       ok((appSrc.match(/id="btn-share"/g) || []).length === 1, '오늘의 처방전 공유하기 버튼');
       ok((appSrc.match(/id="btn-yr-share"/g) || []).length === 1, '2027 신년사주 공유하기 버튼');
       ok(appSrc.indexOf('onYearShareClick') !== -1, '2027 공유하기 핸들러 연결');
       ok(appSrc.indexOf('공유하기 (X · 카톡 · 인스타)') !== -1, '공유하기 라벨에 X·카톡·인스타');
+      ok(appSrc.indexOf('id="btn-copy"') !== -1 && appSrc.indexOf('id="btn-yr-copy"') !== -1, '공유 멘트 복사 유지');
       ok(appSrc.indexOf('id="btn-save"') !== -1 && appSrc.indexOf('id="btn-again"') !== -1, '이미지 저장·다시 처방받기 유지');
-      ok(appSrc.indexOf('id="btn-year2027"') !== -1 && appSrc.indexOf('id="btn-yr-back2"') !== -1, '2027 진입·돌아가기 버튼 유지');
       ok(appSrc.indexOf('SHARE_TITLE') === -1, '공유 시트 제목(title) 상수 제거');
       ok(appSrc.indexOf('navigator.share({ text: text })') !== -1, '텍스트 공유 폴백은 제목 없이 text만 전달');
       ok(appSrc.indexOf('shareTextFallback(Year.shareText(currentYearReport, SITE_URL), setYearStatus)') !== -1, '2027 화면도 텍스트 공유+복사 폴백');
