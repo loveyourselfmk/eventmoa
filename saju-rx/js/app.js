@@ -345,9 +345,9 @@
           '</div>' +
         '</section>' +
 
-        '<section class="natal" aria-label="원국 임상 소견">' +
+        '<section class="natal" aria-label="내 사주 임상 소견">' +
           '<div class="section-head">' +
-            '<h2 class="h2">원국 임상 소견</h2>' +
+            '<h2 class="h2">내 사주 임상 소견</h2>' +
             '<p class="h2-meta">일주 ' + natal.dayPillarHanja + ' · 나를 나타내는 기운 ' + natal.dayMaster.label + '</p>' +
           '</div>' +
           elementsHtml(natal, rx.lackEl) +
@@ -639,7 +639,7 @@
         '<button type="button" class="btn btn-outline" id="btn-yr-x">X로 공유</button>' +
         '<button type="button" class="btn btn-outline" id="btn-yr-back2">오늘의 처방전으로 돌아가기</button>' +
       '</div>' +
-      '<p class="rx-disclaimer">2027 정미년 연간 소견서는 재미·참고를 위한 명리학 풀이이며 의학적·재정적 진단이 아닙니다. 생년월일·출생 시간·년/월/시주는 표시하지 않으며, 이름·일주·일간만 보여 줍니다. 월운은 절기월 기준이고 2027 丁未년 천간·지지와 원국의 십성·오행·합충을 근사 계산했습니다.</p>';
+      '<p class="rx-disclaimer">2027 정미년 연간 소견서는 재미·참고를 위한 명리학 풀이이며 의학적·재정적 진단이 아닙니다. 생년월일·출생 시간·년/월/시주는 표시하지 않으며, 이름과 일주·기본 기운만 보여 줍니다. 월운은 절기월 기준이고 2027 정미년의 기운과 내 사주의 오행 관계를 근사 계산했습니다.</p>';
 
     if (!viewYear) return;
     viewYear.innerHTML = html;
