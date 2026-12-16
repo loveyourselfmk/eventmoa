@@ -479,10 +479,12 @@
     y += 12;
     tear(y);
 
-    // 2027 정미년 한 줄
-    if (y + 70 < H - PAD - 60) {
+    // 2027 정미년 한 줄 (아래 서명란이나 도장을 침범하지 않을 만큼만, 넘치면 한 줄로 자른다)
+    if (y + 64 < H - PAD - 30) {
       txt('2027 정미년(丁未) 연간 소견서 예고', x0, y + 22, f(600, 15), FAINT, 'left');
-      txt(rx.year2027.tag + ' · ' + rx.year2027.summary, x0, y + 45, f(500, 19), SOFT, 'left');
+      ctx.font = f(500, 19);
+      var yrLine = wrapLines(ctx, rx.year2027.tag + ' · ' + rx.year2027.summary, 800, 1);
+      txt(yrLine[0] || '', x0, y + 45, f(500, 19), SOFT, 'left');
     }
 
     /* 7. 푸터 (아래 고정) + 하단 서명란 도장(開運處方) */
