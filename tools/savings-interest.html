@@ -541,7 +541,7 @@
             "name": "비과세종합저축은 누가 가입할 수 있나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "장애인, 독립유공자와 유족, 국가유공 상이자, 기초생활수급자, 고엽제후유의증환자, 5·18민주화운동부상자, 그리고 2026년부터는 65세 이상이면서 기초연금 수급 대상인 사람입니다. 전 금융기관 합쳐 원금 5,000만원까지 이자가 비과세됩니다."
+              "text": "장애인, 독립유공자와 유족, 국가유공 상이자, 기초생활수급자, 고엽제후유의증환자, 5·18민주화운동부상자, 그리고 65세 이상인 사람입니다(2026년부터 65세 이상은 기초연금 수급 요건이 함께 적용된다는 안내가 있습니다). 전 금융기관 합쳐 원금 5,000만원까지 이자가 비과세됩니다."
             }
           },
           {
@@ -681,7 +681,7 @@
         <tr>
           <th>비과세</th>
           <td><em>0%</em>. 비과세종합저축 대상자는 전 금융기관 합쳐 원금 5,000만원까지 이자가 비과세입니다.
-            <span class="easy"><span class="tag">쉬운 말</span>65세 이상이면서 기초연금을 받거나, 장애인·국가유공자·기초생활수급자라면 세금 없이 이자를 다 받아요.</span>
+            <span class="easy"><span class="tag">쉬운 말</span>65세 이상이거나, 장애인·국가유공자·기초생활수급자라면 세금 없이 이자를 다 받아요.</span>
           </td>
         </tr>
         <tr>
@@ -725,7 +725,7 @@
     </div>
     <div class="faq-item">
       <h3>비과세종합저축은 누가 가입할 수 있나요?</h3>
-      <p>장애인, 독립유공자와 유족, 국가유공 상이자, 기초생활수급자, 고엽제후유의증환자, 5·18민주화운동부상자, 그리고 2026년부터는 65세 이상이면서 기초연금 수급 대상인 사람입니다. 전 금융기관 합쳐 원금 5,000만원까지 이자가 비과세됩니다.
+      <p>장애인, 독립유공자와 유족, 국가유공 상이자, 기초생활수급자, 고엽제후유의증환자, 5·18민주화운동부상자, 그리고 65세 이상인 사람입니다. 2026년부터 65세 이상은 기초연금 수급 요건이 함께 적용된다는 안내가 있으니 가입 전 금융사에 확인하세요. 전 금융기관 합쳐 원금 5,000만원까지 이자가 비과세됩니다.
       </p>
     </div>
     <div class="faq-item">
@@ -848,12 +848,10 @@
       const saved = generalTax - tax;
       const annualYield = principal > 0 ? (interestAfter / principal) * (12 / months) * 100 : 0;
 
-      const kindText = kind === "deposit" ? "예금" : "적금";
-
       let rows = "";
       rows += row("원금 합계", wonText(principal));
       rows += row("세전 이자", wonText(interestBefore));
-      rows += row("이자소득세 (" + pctText(taxRate) + ")", "-" + wonText(tax));
+      rows += row("이자소득세 (" + pctText(taxRate) + ")", tax === 0 ? "0원 (비과세)" : "-" + wonText(tax));
       rows += row("세후 이자", wonText(interestAfter));
       rows += row("세후 연 수익률", annualYield.toFixed(2) + "%");
       if (taxRate < 0.154) {
@@ -868,9 +866,12 @@
       easy += kind === "deposit"
         ? months + "개월 정기예금에 " + wonText(principal) + "을 맡기면 " + wonText(interestBefore) + "의 이자가 붙어요. "
         : "매달 " + wonText(monthly) + "씩 " + months + "개월 적금에 넣으면 " + wonText(interestBefore) + "의 이자가 붙어요. ";
-      easy += "여기서 세금 " + wonText(tax) + "(" + pctText(taxRate) + ")을 떼고 " + wonText(interestAfter) + "을 받고, 원금 " + wonText(principal) + "까지 더해 <strong>" + wonText(totalAfter) + "</strong>이 통장에 들어옵니다.";
+      easy += (tax === 0
+        ? "이자는 세금 없이 그대로 " + wonText(interestAfter) + "이 되고, "
+        : "여기서 세금 " + wonText(tax) + "(" + pctText(taxRate) + ")을 떼고 " + wonText(interestAfter) + "을 받고, ");
+      easy += "원금 " + wonText(principal) + "까지 더해 <strong>" + wonText(totalAfter) + "</strong>이 통장에 들어옵니다.";
       if (kind === "savings") {
-        easy += " 적금은 마지막에 넣은 돈이 은행에 하루밖에 없어서, 같은 금리의 예금보다 이자가 적어요.";
+        easy += " 적금은 마지막에 넣은 돈이 한 달치 이자만 붙어서, 같은 금액을 예금에 맡겼을 때보다 이자가 적어요.";
       }
       easy += "</div>";
 
