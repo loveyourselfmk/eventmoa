@@ -39,6 +39,14 @@
 
   var ELEMENT_ORDER = ['木', '火', '土', '金', '水'];
   var ELEMENT_KO = { 木: '목', 火: '화', 土: '토', 金: '금', 水: '수' };
+  // 오행 5색 포인트 — 흰 배경에서 대비가 서는 차분한 톤다운 5색 (웹 CSS·PNG 공통 기준값)
+  var ELEMENT_COLOR = {
+    木: '#2E6F40', // 딥 그린
+    火: '#C84B31', // 테라코타 레드
+    土: '#B88228', // 차분한 황토·오커
+    金: '#6E737B', // 슬레이트 실버 그레이
+    水: '#1D4E89'  // 딥 네이비 블루
+  };
   // 상생: 木→火→土→金→水→木
   var GENERATES = { 木: '火', 火: '土', 土: '金', 金: '水', 水: '木' };
   // 상극: 木克土 土克水 水克火 火克金 金克木
@@ -368,6 +376,7 @@
     JI: JI,
     ELEMENT_ORDER: ELEMENT_ORDER,
     ELEMENT_KO: ELEMENT_KO,
+    ELEMENT_COLOR: ELEMENT_COLOR,
     GENERATES: GENERATES,
     CONTROLS: CONTROLS,
     HOUR_SLOTS: HOUR_SLOTS,

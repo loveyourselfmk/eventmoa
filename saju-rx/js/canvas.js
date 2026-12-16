@@ -7,6 +7,13 @@
 (function (root) {
   'use strict';
 
+  var Man = root.SajuRx && root.SajuRx.Man;
+  var ELEMENT_ORDER = (Man && Man.ELEMENT_ORDER) || ['木', '火', '土', '金', '水'];
+  // 오행 5색 포인트 — 웹 CSS와 같은 값 (manseryeok.js ELEMENT_COLOR 기준, 없으면 아래 기본값)
+  var ELEMENT_COLOR = (Man && Man.ELEMENT_COLOR) || {
+    木: '#2E6F40', 火: '#C84B31', 土: '#B88228', 金: '#6E737B', 水: '#1D4E89'
+  };
+
   var W = 1080;
   var H = 1350;
   var PAD = 72;
@@ -24,6 +31,10 @@
 
   function f(weight, size) {
     return weight + ' ' + size + 'px ' + STACK;
+  }
+
+  function elColor(el) {
+    return ELEMENT_COLOR[el] || INK;
   }
 
   /*
@@ -281,7 +292,7 @@
     txt(rx.rxNo, barX - 16, y + 1, noFont, SOFT, 'right');
     y += 46;
     hr(y);
-    y += 30;
+    y += 26;
 
     /* 2. 히어로 — 오늘의 일진 */
     var dayBig = today.day.ko + '(' + today.day.hanja + ')일';
@@ -306,13 +317,51 @@
 
     // 날짜 + 이름 (이름 미입력 시 '익명') — 생년월일·출생 시각은 표시하지 않는다
     txt(rx.dateDot + ' ' + rx.weekdayKo + '  ·  이름 ' + (name || '익명'), x0, y, f(500, 26), SOFT, 'left');
-    y += 40;
+    y += 38;
 
     // 사주 기운 요약 — 일주·일간·부족 오행만 (년·월·시주 나열 금지)
-    txt('일주 ' + (natal.dayPillarHanja || '') + '  ·  일간 ' + natal.dayMaster.label + '  ·  부족 ' + rx.lackText, x0, y, f(500, 19), FAINT, 'left');
-    y += 36;
-    tear(y);
+    var sumPrefix = '일주 ' + (natal.dayPillarHanja || '') + '  ·  일간 ' + natal.dayMaster.label + '  ·  부족 ';
+    txt(sumPrefix, x0, y, f(500, 19), FAINT, 'left');
+    ctx.font = f(500, 19);
+    txt(rx.lackText, x0 + ctx.measureText(sumPrefix).width, y, f(700, 19), elColor(natal.lacking), 'left');
     y += 28;
+
+    /* 오행 비율 막대 — 오행 5색 포인트 (웹 화면과 같은 배색·같은 순서) */
+    var barTop = y;
+    var barH = 12;
+    var elInnerX = x0 + LW;
+    var elInnerW = cw - LW * 2;
+    var elCursor = elInnerX;
+    for (var ei = 0; ei < ELEMENT_ORDER.length; ei++) {
+      var elKey = ELEMENT_ORDER[ei];
+      var elPct = natal.percents[elKey] || 0;
+      if (!elPct) continue;
+      var segW = Math.round(elInnerW * elPct / 100);
+      if (elCursor + segW > elInnerX + elInnerW) segW = elInnerX + elInnerW - elCursor;
+      if (segW > 3) box(elCursor, barTop + LW, segW - 3, barH - LW * 2, elColor(elKey), null);
+      elCursor += segW;
+    }
+    box(x0, barTop, cw, barH, null, INK);
+    y += barH + 14;
+
+    // 범례 — 5색 도트 + 오행 이름·개수·비율, 결핍 오행은 해당 색으로 강조
+    var legendFont = f(500, 16);
+    var elLX = x0;
+    var elDot = 10;
+    for (var li = 0; li < ELEMENT_ORDER.length; li++) {
+      var lEl = ELEMENT_ORDER[li];
+      var lLack = lEl === natal.lacking;
+      var lLabel = lEl + ' ' + natal.counts[lEl] + ' · ' + natal.percents[lEl] + '%';
+      var lFont = lLack ? f(800, 16) : legendFont;
+      ctx.fillStyle = elColor(lEl);
+      ctx.fillRect(elLX, y + 1, elDot, elDot);
+      txt(lLabel, elLX + elDot + 6, y - 1, lFont, lLack ? elColor(lEl) : SOFT, 'left');
+      ctx.font = lFont;
+      elLX += elDot + 6 + Math.ceil(ctx.measureText(lLabel).width) + 20;
+    }
+    y += 24;
+    tear(y);
+    y += 20;
 
     /* 3. 임상 소견 */
     txt('임상 소견', x0, y, f(700, 17), MUTED, 'left');
@@ -324,17 +373,17 @@
     for (var ci = 1; ci < condLines.length; ci++) {
       txt(condLines[ci], x0, y + ci * 46, f(700, 34), INK, 'left');
     }
-    y += condLines.length * 46 + 6;
+    y += condLines.length * 46 + 4;
 
     ctx.font = f(400, 21);
     var flowLines = wrapLines(ctx, rx.flowLine, cw, 2);
     for (var fi = 0; fi < flowLines.length; fi++) {
       txt(flowLines[fi], x0, y + fi * 31, f(400, 21), '#5a5a5a', 'left');
     }
-    y += flowLines.length * 31 + 14;
+    y += flowLines.length * 31 + 10;
 
     /* 4. 처방(개운템) (블랙 박스) */
-    var luckyH = 152;
+    var luckyH = 142;
     box(x0, y, cw, luckyH, INK, null);
     txt('처방(개운템)', x0 + 30, y + 22, f(600, 17), '#bdbdbd', 'left');
     txt('PRESCRIPTION', x1 - 30, y + 23, f(500, 15).replace(STACK, MONO), '#8a8a8a', 'right');
@@ -346,18 +395,18 @@
     if (luckyText !== rx.luckyItem) luckyText = luckyText.slice(0, -1) + '…';
     txt(luckyText, x0 + 30, y + 54, f(800, 50), PAPER, 'left');
     txt(rx.luckyItemSub, x0 + 30, y + 114, f(400, 18), '#bdbdbd', 'left');
-    y += luckyH + 28;
+    y += luckyH + 22;
 
     /* 5. 피할 것 / 밀어붙일 것 */
     hr(y);
-    y += 22;
+    y += 20;
     var midX = x0 + Math.round(cw / 2);
     var colGap = 26;
     var colW = midX - colGap - x0;
 
     txt('금기사항', x0, y, f(700, 17), MUTED, 'left');
     txt('복약 지도', midX + colGap, y, f(700, 17), MUTED, 'left');
-    y += 30;
+    y += 28;
 
     function drawBullets(items, bx, bw, startY) {
       var cy = startY;
@@ -390,11 +439,11 @@
 
     y = doEnd + 12;
     hr(y);
-    y += 26;
+    y += 24;
 
     /* 6. 오늘의 처방 5 */
     txt('오늘의 처방 5', x0, y, f(800, 30), INK, 'left');
-    y += 46;
+    y += 44;
 
     var labelX = x0 + 48;
     var valueX = x0 + 214;
@@ -424,10 +473,10 @@
         txt(lines[0] || '', valueX, rowTop, f(700, 24), INK, 'left');
         y = rowTop + 36;
       }
-      if (ri < rx.prescriptions.length - 1) y += 14;
+      if (ri < rx.prescriptions.length - 1) y += 11;
     }
 
-    y += 14;
+    y += 12;
     tear(y);
 
     // 2027 정미년 한 줄

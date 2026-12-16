@@ -525,6 +525,7 @@
       halves: halves,
       months: mm.pick,
       allMonths: mm.all,
+      lackEl: natal.lacking,
       guide: guide,
       title: '2027 정미년(丁未) 신년사주 연간 소견서',
       accepted: goodLabels,

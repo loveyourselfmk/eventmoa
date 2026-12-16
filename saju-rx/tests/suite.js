@@ -460,6 +460,22 @@
         ok(s.indexOf('민경') === -1, '민경 잔존');
       });
     });
+    test('오행 5색 포인트 — 계산·웹 CSS·PNG 동일 배색', function () {
+      var palette = { '木': '#2E6F40', '火': '#C84B31', '土': '#B88228', '金': '#6E737B', '水': '#1D4E89' };
+      var cols = root.SajuRx.Man.ELEMENT_COLOR;
+      ok(cols, 'Man.ELEMENT_COLOR');
+      Object.keys(palette).forEach(function (el) {
+        eq(cols[el], palette[el], 'ELEMENT_COLOR ' + el);
+        ok(cssSrc.indexOf(palette[el]) !== -1, 'css 에 ' + el + ' 색 없음');
+        ok(canvasSrc.indexOf(palette[el]) !== -1, 'canvas.js 에 ' + el + ' 색 없음');
+      });
+      ok(cssSrc.indexOf('--el-wood: #2E6F40') !== -1, 'css 오행 변수');
+      ok(cssSrc.indexOf('background: var(--el, #111111)') !== -1, '오행 막대 5색 채움');
+      ok(cssSrc.indexOf('.legend-lack') !== -1 && appSrc.indexOf('legend-lack') !== -1, '부족 오행 태그');
+      ok(appSrc.indexOf('data-el="\' + rx.lackEl + \'"') !== -1 || appSrc.indexOf('<strong data-el=') !== -1, '웹 부족 오행 강조');
+      ok(canvasSrc.indexOf('elColor(natal.lacking)') !== -1, 'PNG 부족 오행 강조');
+      ok(cssSrc.indexOf('linear-gradient') === -1, '그라데이션 금지');
+    });
   }
 
   console.log('\n=== 결과: ' + passed + '개 통과, ' + failed + '개 실패 ===');

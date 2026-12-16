@@ -208,6 +208,42 @@
     return '<div class="rx-cut" aria-hidden="true"><span class="rx-notch rx-notch--l"></span><span class="rx-notch rx-notch--r"></span></div>';
   }
 
+  /* ---------- 원국 오행 막대 (5색 포인트) ---------- */
+
+  function elementBarsHtml(natal) {
+    return Man.ELEMENT_ORDER.map(function (el) {
+      var pct = natal.percents[el];
+      if (!pct) return '';
+      return '<span class="bar" data-el="' + el + '" style="flex:' + pct + ' 1 0" title="' + el + ' ' + pct + '%"></span>';
+    }).join('');
+  }
+
+  function elementLegendHtml(natal, lackEl) {
+    return Man.ELEMENT_ORDER.map(function (el) {
+      var isLack = el === lackEl;
+      return (
+        '<span class="legend-item' + (isLack ? ' is-lack' : '') + '" data-el="' + el + '">' +
+          '<i class="dot" data-el="' + el + '" aria-hidden="true"></i>' +
+          '<span class="legend-name">' + el + '<em>' + Man.ELEMENT_KO[el] + '</em></span>' +
+          '<b>' + natal.counts[el] + '</b> · ' + natal.percents[el] + '%' +
+          (isLack ? '<em class="legend-lack">부족</em>' : '') +
+        '</span>'
+      );
+    }).join('');
+  }
+
+  function elementsHtml(natal, lackEl, modifier) {
+    var aria = '오행 비율 ' + Man.ELEMENT_ORDER.map(function (el) {
+      return el + ' ' + natal.percents[el] + '%';
+    }).join(', ');
+    return (
+      '<div class="elements' + (modifier ? ' ' + modifier : '') + '">' +
+        '<div class="bars" role="img" aria-label="' + aria + '">' + elementBarsHtml(natal) + '</div>' +
+        '<div class="legend">' + elementLegendHtml(natal, lackEl) + '</div>' +
+      '</div>'
+    );
+  }
+
   function renderResult(model) {
     var natal = model.natal;
     var rx = model.rx;
@@ -216,21 +252,6 @@
 
     var who = name ? esc(name) : '익명';
     var dateLine = esc(rx.dateDot) + ' ' + esc(rx.weekdayKo);
-
-    var barsHtml = Man.ELEMENT_ORDER.map(function (el) {
-      var pct = natal.percents[el];
-      if (!pct) return '';
-      return '<span class="bar" data-el="' + el + '" style="flex:' + pct + ' 1 0" title="' + el + ' ' + pct + '%"></span>';
-    }).join('');
-
-    var legendHtml = Man.ELEMENT_ORDER.map(function (el) {
-      return (
-        '<span class="legend-item">' +
-          '<i class="dot" data-el="' + el + '" aria-hidden="true"></i>' +
-          el + ' <b>' + natal.counts[el] + '</b> · ' + natal.percents[el] + '%' +
-        '</span>'
-      );
-    }).join('');
 
     var fiveHtml = rx.prescriptions.map(function (p) {
       var swatch = p.swatch
@@ -253,7 +274,6 @@
     var pushHtml = rx.push.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
 
     var markHtml = marksHtml();
-
     var html =
       '<article class="rx" aria-label="오늘의 사주 개운 처방전">' +
         markHtml +
@@ -330,11 +350,8 @@
             '<h2 class="h2">원국 임상 소견</h2>' +
             '<p class="h2-meta">일주 ' + natal.dayPillarHanja + ' · 일간 ' + natal.dayMaster.label + '</p>' +
           '</div>' +
-          '<div class="elements">' +
-            '<div class="bars" role="img" aria-label="오행 비율 ' + Man.ELEMENT_ORDER.map(function (el) { return el + ' ' + natal.percents[el] + '%'; }).join(', ') + '">' + barsHtml + '</div>' +
-            '<div class="legend">' + legendHtml + '</div>' +
-            '<p class="lack-line">원국 내 가장 결핍된 오행은 <strong>' + esc(rx.lackText) + '</strong> (' + natal.counts[rx.lackEl] + '/' + natal.total + '글자, ' + natal.percents[rx.lackEl] + '%). ' + esc(rx.elementInfo.lackNote) + ' 오늘의 처방은 이 기운을 보충하도록 배합했습니다.</p>' +
-          '</div>' +
+          elementsHtml(natal, rx.lackEl) +
+          '<p class="lack-line">원국 내 가장 결핍된 오행은 <strong data-el="' + rx.lackEl + '">' + esc(rx.lackText) + '</strong> (' + natal.counts[rx.lackEl] + '/' + natal.total + '글자, ' + natal.percents[rx.lackEl] + '%). ' + esc(rx.elementInfo.lackNote) + ' 오늘의 처방은 이 기운을 보충하도록 배합했습니다.</p>' +
         '</section>' +
 
         '<section class="rx-five" aria-label="오늘의 처방 다섯 가지">' +
@@ -512,7 +529,7 @@
     var name = model.profile.name;
     var who = name ? esc(name) : '익명';
     var r = report.relation;
-    var lackEl = report.guide.el;
+    var lackEl = report.lackEl || report.guide.el;
     var lackLabel = Man.ELEMENT_KO[lackEl] + '(' + lackEl + ')';
 
     var areasHtml = report.areas.map(function (a) {
@@ -589,8 +606,9 @@
           '<div class="yr-facts">' +
             '<div class="yr-fact"><span class="yr-fact-k">丁(火) 십성</span><span class="yr-fact-v">' + esc(r.stemGod) + '</span><span class="yr-fact-s">' + esc(r.stemMeaning) + '</span></div>' +
             '<div class="yr-fact"><span class="yr-fact-k">未(土) 십성</span><span class="yr-fact-v">' + esc(r.branchGod) + '</span><span class="yr-fact-s">' + esc(r.branchMeaning) + '</span></div>' +
-            '<div class="yr-fact"><span class="yr-fact-k">원국 결핍 오행</span><span class="yr-fact-v">' + esc(lackLabel) + ' ' + natal.counts[lackEl] + '/' + natal.total + '</span><span class="yr-fact-s">2027년 보충 최우선</span></div>' +
+            '<div class="yr-fact" data-el="' + lackEl + '"><span class="yr-fact-k">원국 결핍 오행</span><span class="yr-fact-v"><i class="dot" data-el="' + lackEl + '" aria-hidden="true"></i>' + esc(lackLabel) + ' ' + natal.counts[lackEl] + '/' + natal.total + '</span><span class="yr-fact-s">2027년 보충 최우선</span></div>' +
           '</div>' +
+          elementsHtml(natal, lackEl, 'elements--yr') +
         '</section>' +
         '<section class="yr-section yr-areas" aria-label="3영역 핵심 풀이">' +
           '<div class="section-head"><h2 class="h2">3영역 핵심 풀이</h2><p class="h2-meta">재물 · 일/이직 · 관계/건강</p></div>' +

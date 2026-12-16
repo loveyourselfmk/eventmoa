@@ -8,6 +8,12 @@
   --faint: #8a8a8a;
   --line: #111111;
   --hair: #d9d9d9;
+  /* 오행 5색 포인트 — 차분한 톤다운 (js/manseryeok.js ELEMENT_COLOR 와 같은 값) */
+  --el-wood: #2E6F40;
+  --el-fire: #C84B31;
+  --el-earth: #B88228;
+  --el-metal: #6E737B;
+  --el-water: #1D4E89;
   --font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 }
@@ -879,6 +885,17 @@ select {
   margin-top: 0;
 }
 
+/* 2027 연간 소견서 안의 원국 오행 막대 — 총운 요약 아래 1px 구분선으로 붙인다 */
+.elements--yr {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+}
+
+.elements--yr .legend {
+  margin-top: 8px;
+}
+
 .bars {
   display: flex;
   gap: 1px;
@@ -888,17 +905,18 @@ select {
   background: var(--paper);
 }
 
+/* 오행별 포인트 컬러 변수 — data-el 이 붙은 곳에서 var(--el) 로 쓴다 */
+[data-el='木'] { --el: var(--el-wood); }
+[data-el='火'] { --el: var(--el-fire); }
+[data-el='土'] { --el: var(--el-earth); }
+[data-el='金'] { --el: var(--el-metal); }
+[data-el='水'] { --el: var(--el-water); }
+
 .bar {
   height: 100%;
   min-width: 0;
-  background: #111111;
+  background: var(--el, #111111);
 }
-
-.bar[data-el='木'] { background: #111111; }
-.bar[data-el='火'] { background: #4a4a4a; }
-.bar[data-el='土'] { background: #7c7c7c; }
-.bar[data-el='金'] { background: #b0b0b0; }
-.bar[data-el='水'] { background: #dcdcdc; }
 
 .legend {
   display: flex;
@@ -920,15 +938,36 @@ select {
   display: inline-block;
   width: 8px;
   height: 8px;
-  border: 1px solid var(--ink);
-  background: #111111;
+  border: 1px solid var(--el, var(--ink));
+  background: var(--el, #111111);
 }
 
-.dot[data-el='木'] { background: #111111; }
-.dot[data-el='火'] { background: #4a4a4a; }
-.dot[data-el='土'] { background: #7c7c7c; }
-.dot[data-el='金'] { background: #b0b0b0; }
-.dot[data-el='水'] { background: #dcdcdc; }
+.legend-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font-weight: 800;
+  color: var(--el, var(--ink));
+}
+
+.legend-name em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.legend-lack {
+  font-style: normal;
+  margin-left: 1px;
+  padding: 0 4px;
+  border: 1px solid var(--el, var(--ink));
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 15px;
+  letter-spacing: 0.04em;
+  color: var(--el, var(--ink));
+}
 
 .legend b {
   font-weight: 700;
@@ -944,8 +983,8 @@ select {
 
 .lack-line strong {
   font-weight: 800;
-  color: var(--ink);
-  border-bottom: 1px solid var(--ink);
+  color: var(--el, var(--ink));
+  border-bottom: 1px solid var(--el, var(--ink));
   padding-bottom: 1px;
 }
 
@@ -1288,6 +1327,17 @@ select {
   font-size: 17px;
   font-weight: 800;
   letter-spacing: -0.02em;
+}
+
+.yr-fact[data-el] .yr-fact-v {
+  color: var(--el);
+}
+
+.yr-fact-v .dot {
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  vertical-align: 1px;
 }
 
 .yr-fact-s {
