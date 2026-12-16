@@ -249,12 +249,12 @@
     ok(/^No\. 20261216-\d{2}$/.test(rx.rxNo), rx.rxNo);
     ok(n2.pillars.length === 4);
   });
-  test('공유 멘트 형식 — 날짜·부족 기운·컬러·럭키템·URL', function () {
+  test('공유 멘트 형식 — 날짜·결핍 기운·처방 컬러·처방 개운템·URL', function () {
     var url = 'https://eventmoa.pe.kr/saju-rx/';
     var txt = Rx.shareText(rx1, url);
     eq(txt,
-      '2026.12.16 오늘의 사주 처방전 💊\n' +
-      '부족한 기운: 목(木) / 럭키 컬러: ' + rx1.color.name + ' / 오늘의 럭키템: ' + rx1.luckyItem + '\n' +
+      '2026.12.16 사주 개운 처방전 💊\n' +
+      '결핍 기운: 목(木) / 처방 컬러: ' + rx1.color.name + ' / 처방 개운템: ' + rx1.luckyItem + '\n' +
       '오늘 내 사주 개운 처방전 받아보기 👇\n' + url);
     ok(txt.indexOf('2026.12.16') === 0);
     ok(txt.indexOf(url) !== -1);
@@ -273,6 +273,100 @@
     threw = false;
     try { Man.calculate({ birthDate: '1899-12-31' }); } catch (e) { threw = true; }
     ok(threw, 'out of range should throw');
+  });
+
+
+  console.log('\n[9] 처방전 문체·라벨 (의사·약사 처방 톤)');
+  test('처방 5 라벨이 처방전 용어', function () {
+    eq(rx1.prescriptions[0].label, '처방 컬러');
+    eq(rx1.prescriptions[1].label, '용법·용량 (숫자·방위)');
+    eq(rx1.prescriptions[2].label, '복약 지도 (음식·차)');
+    eq(rx1.prescriptions[3].label, '복약 지도 (개운 습관)');
+    eq(rx1.prescriptions[4].label, '처방 개운템');
+  });
+  test('임상 소견·복약 지도 문장에 소견/권장/금기 톤', function () {
+    ok(/소견|권장|처방|투여|복용|보류|용법|감량|금기/.test(rx1.condition), rx1.condition);
+    ok(rx1.flowLine.indexOf('소견') !== -1, rx1.flowLine);
+    ok(rx1.luckyItemSub.indexOf('처방') !== -1, rx1.luckyItemSub);
+    ok(rx1.prescriptions[0].why.indexOf('권장') !== -1, rx1.prescriptions[0].why);
+    ok(rx1.avoid.some(function (x) { return x.indexOf('금기') !== -1; }), rx1.avoid.join(','));
+    ok(rx1.push.some(function (x) { return /1건|1통|발송|제출|작성|기록|복용|이행|유지|확인/.test(x); }), rx1.push.join(','));
+  });
+  test('오늘 처방 문장에 캐주얼 말투(해요/돼요/있어요) 잔존 없음', function () {
+    var all = [rx1.condition, rx1.flowLine].concat(rx1.avoid, rx1.push).join(' ');
+    ok(!/해요|돼요|있어요|좋아요/.test(all), all);
+  });
+
+  console.log('\n[10] 2027 정미년 신년사주');
+  var Y = root.SajuRx && root.SajuRx.Year2027;
+  test('Year2027 모듈 로드', function () { ok(Y && typeof Y.build === 'function'); });
+  var yr = Y.build(natal);
+  test('기본 구성 — 총운·3영역·상하반기·월운·연간 처방', function () {
+    ok(yr.keyword.length > 3);
+    ok(yr.oneLine.indexOf('소견') !== -1);
+    eq(yr.areas.length, 3);
+    deepEq(yr.areas.map(function (a) { return a.key; }), ['money', 'work', 'relation']);
+    eq(yr.halves.length, 2);
+    ok(yr.months.length >= 3 && yr.months.length <= 4, 'months ' + yr.months.length);
+    ok(yr.guide.prescriptions.length === 5);
+    ok(yr.guide.color.hex && yr.guide.habit.length > 3);
+    ok(yr.title.indexOf('2027 정미년(丁未)') !== -1);
+  });
+  test('丁未 × 경금 일간 — 천간 정관 · 지지 정인', function () {
+    eq(yr.relation.stemGod, '정관');
+    eq(yr.relation.branchGod, '정인');
+    ok(yr.oneLine.indexOf('관성') !== -1, yr.oneLine);
+  });
+  test('원국 지지 午 → 未와 합 플래그, 원국 지지 글자 비노출', function () {
+    ok(yr.relation.flags.join(' ').indexOf('합(合)') !== -1, yr.relation.flags.join(' '));
+    ok(yr.relation.text.indexOf('午') === -1, '원국 지지 글자 노출');
+  });
+  test('오행 결핍·원국 과열 계산', function () {
+    eq(yr.guide.el, '木');
+    ok(yr.relation.text.indexOf('0/8') !== -1, yr.relation.text);
+    ok(yr.relation.text.indexOf('절반') !== -1, yr.relation.text);
+  });
+  test('월운 — 12개 절기월·각 달 십성·기간·톤', function () {
+    yr.months.forEach(function (m) {
+      ok(m.label && m.hanja.length === 2 && m.period && m.title && m.text);
+      ok(['good', 'caution', 'neutral'].indexOf(m.tone) !== -1, m.tone);
+    });
+    var all = yr.allMonths;
+    eq(all.length, 12);
+    eq(all[0].hanja, '壬寅');
+    eq(all[5].hanja, '丁未');
+  });
+  test('2027 공유 멘트 — 개인정보 미포함', function () {
+    var url = 'https://eventmoa.pe.kr/saju-rx/';
+    var body = Y.shareBody(yr);
+    var txt = Y.shareText(yr, url);
+    ok(body.indexOf('2027 정미년(丁未)') !== -1, body);
+    ok(txt.indexOf(url) !== -1);
+    ok(txt.indexOf('1990') === -1, 'no birth year');
+    ok(txt.indexOf('테스트') === -1, 'no name');
+  });
+  test('리포트 전체에 생년월일·비일주 글자·이름·undefined 없음', function () {
+    var blob = JSON.stringify(yr) + Y.shareText(yr, '');
+    ok(blob.indexOf('1990-05-15') === -1);
+    ['庚午', '辛巳', '壬午'].forEach(function (h) { ok(blob.indexOf(h) === -1, h + ' 노출'); });
+    ok(blob.indexOf('테스트') === -1);
+    ok(blob.indexOf('undefined') === -1 && blob.indexOf('NaN') === -1);
+  });
+  test('신년사주 라벨·톤 — 임상 소견·처방·복약 지도', function () {
+    ok(yr.areas[0].diagnosis.indexOf('소견') !== -1);
+    ok(yr.areas[0].prescription.length > 5);
+    ok(!/해요|돼요|있어요|좋아요/.test(JSON.stringify(yr)), '캐주얼 말투 잔존');
+  });
+  test('10개 일간 모두 리포트 생성 — 오류·undefined 없음', function () {
+    for (var i = 0; i < 10; i++) {
+      var dt = new Date(Date.UTC(1994, 0, 10) + i * 86400000);
+      var dateStr = dt.getUTCFullYear() + '-' + ('0' + (dt.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + dt.getUTCDate()).slice(-2);
+      var n = Man.calculate({ birthDate: dateStr, timeKey: 'unknown' });
+      var r = Y.build(n);
+      ok(r.keyword.length > 2 && r.areas.length === 3 && r.months.length >= 3);
+      var js = JSON.stringify(r);
+      ok(js.indexOf('undefined') === -1 && js.indexOf('NaN') === -1, dateStr);
+    }
   });
 
   console.log('\n[8] 처방전 디테일 — 테두리·스탬프·바코드·이름 표기');
@@ -326,6 +420,35 @@
     });
     test('개인정보 값(민경·1994-01-19) 미노출', function () {
       [appSrc, canvasSrc, cssSrc, htmlSrc].forEach(function (s) {
+        ok(s.indexOf('1994-01-19') === -1, '1994-01-19 잔존');
+        ok(s.indexOf('민경') === -1, '민경 잔존');
+      });
+    });
+    var rxSrc = SRC['js/prescriptions.js'] || '';
+    var yearSrc = SRC['js/year2027.js'] || '';
+    test('처방전 라벨 — 임상 소견·처방(개운템)·용법·용량·복약 지도·금기사항', function () {
+      ok(appSrc.indexOf('임상 소견') !== -1, '임상 소견');
+      ok(appSrc.indexOf('처방(개운템)') !== -1, '처방(개운템)');
+      ok(appSrc.indexOf('용법·용량') !== -1, '용법·용량');
+      ok(appSrc.indexOf('복약 지도') !== -1, '복약 지도');
+      ok(appSrc.indexOf('금기사항') !== -1, '금기사항');
+      ok(appSrc.indexOf('2027 정미년(丁未) 연간 소견서 예고') !== -1, '연간 소견서 예고');
+    });
+    test('2027 신년사주 진입 버튼·화면·돌아가기', function () {
+      ok(appSrc.indexOf('2027 정미년 신년사주 보러 가기 →') !== -1, '진입 버튼');
+      ok(appSrc.indexOf('btn-year2027') !== -1, '버튼 id');
+      ok(appSrc.indexOf('오늘의 처방전으로 돌아가기') !== -1, '돌아가기');
+      ok(appSrc.indexOf('2027 정미년 연간 소견서') !== -1, '연간 소견서');
+      ok(htmlSrc.indexOf('view-year2027') !== -1, '화면 섹션');
+      ok(htmlSrc.indexOf('js/year2027.js') !== -1, '스크립트');
+    });
+    test('이름 입력칸 placeholder — 사람 이름 예시 제거', function () {
+      ok(htmlSrc.indexOf('닉네임 또는 비워 두기') !== -1, '닉네임 placeholder');
+      ok(htmlSrc.indexOf('홍길동') === -1, '홍길동 잔존');
+    });
+    test('신년사주 소스 — 생년월일 필드·민경·1994 미노출', function () {
+      ok(yearSrc.indexOf('birthDate') === -1, 'year2027.js 는 birthDate 를 다루지 않는다');
+      [appSrc, canvasSrc, cssSrc, htmlSrc, rxSrc, yearSrc].forEach(function (s) {
         ok(s.indexOf('1994-01-19') === -1, '1994-01-19 잔존');
         ok(s.indexOf('민경') === -1, '민경 잔존');
       });

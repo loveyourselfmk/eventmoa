@@ -1205,8 +1205,297 @@ select {
   }
 }
 
+/* ---------- 2027 정미년 신년사주 ---------- */
+
+.rx-actions #btn-year2027 {
+  grid-column: 1 / -1;
+}
+
+.btn-year2027 {
+  letter-spacing: -0.02em;
+}
+
+#view-year2027 {
+  padding-bottom: 4px;
+}
+
+.yr-top {
+  padding-top: 16px;
+}
+
+.yr-day {
+  font-size: clamp(32px, 7.6vw, 50px);
+}
+
+.yr-hero {
+  padding: 22px 0 20px;
+}
+
+.yr-keyword {
+  margin: 8px 0 10px;
+  font-size: clamp(24px, 4.8vw, 32px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.yr-oneline {
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.yr-relation {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+
+.yr-facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: 18px;
+  border: 1px solid var(--line);
+}
+
+.yr-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+}
+
+.yr-fact + .yr-fact {
+  border-top: 1px solid var(--line);
+}
+
+.yr-fact-k {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.yr-fact-v {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.yr-fact-s {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (min-width: 720px) {
+  .yr-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .yr-fact + .yr-fact {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+.yr-section {
+  padding: 22px 0 20px;
+  border-top: 1px solid var(--line);
+}
+
+.yr-area-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.yr-area {
+  padding: 16px 0 15px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.yr-area-label {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+
+.yr-area-diag,
+.yr-area-rx {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.yr-area-diag {
+  color: var(--ink);
+}
+
+.yr-area-rx {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+.yr-tag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 6px;
+  border: 1px solid var(--ink);
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  vertical-align: 1px;
+}
+
+.yr-tag--ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.yr-halves {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--line);
+}
+
+.yr-half {
+  padding: 14px 0;
+}
+
+.yr-half + .yr-half {
+  border-top: 1px solid var(--hair);
+}
+
+@media (min-width: 720px) {
+  .yr-halves {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .yr-half + .yr-half {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding-left: 18px;
+  }
+}
+
+.yr-half-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.yr-half-label {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.yr-half-range {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+.yr-half-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+
+.yr-sub {
+  margin: 18px 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.yr-months {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.yr-month {
+  padding: 13px 0 12px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.yr-month-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 4px;
+}
+
+.yr-month-name {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.yr-month-hanja {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.yr-month-period {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.yr-tone {
+  display: inline-block;
+  margin-left: auto;
+  padding: 1px 7px;
+  border: 1px solid var(--ink);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.yr-tone--good {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.yr-tone--caution {
+  border-style: dashed;
+}
+
+.yr-tone--neutral {
+  color: var(--muted);
+  border-color: var(--faint);
+}
+
+.yr-month-title {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.yr-month-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
 @media print {
   .topbar,
+  .yr-top,
   .rx-actions,
   .site-footer {
     display: none !important;

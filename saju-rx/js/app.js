@@ -6,6 +6,7 @@
 
   var Man = window.SajuRx.Man;
   var Rx = window.SajuRx.Rx;
+  var Year = window.SajuRx.Year2027;
   var Card = window.SajuRx.Card;
 
   var STORE_KEY = 'sajuRx.profile.v1';
@@ -14,6 +15,7 @@
 
   var viewForm = document.getElementById('view-form');
   var viewResult = document.getElementById('view-result');
+  var viewYear = document.getElementById('view-year2027');
   var btnEdit = document.getElementById('btn-edit');
   var btnCancel = document.getElementById('btn-cancel-edit');
   var form = document.getElementById('birth-form');
@@ -28,6 +30,7 @@
   var formGender = '';
   var currentModel = null;
   var currentDateKey = null;
+  var currentYearReport = null;
 
   /* ---------- 저장 ---------- */
 
@@ -139,6 +142,7 @@
   function showForm() {
     viewForm.hidden = false;
     viewResult.hidden = true;
+    if (viewYear) viewYear.hidden = true;
     btnEdit.hidden = true;
     btnCancel.hidden = !profile;
     fillForm(profile);
@@ -248,11 +252,7 @@
     var avoidHtml = rx.avoid.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var pushHtml = rx.push.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
 
-    var markHtml =
-      '<span class="rx-mark rx-mark--tl" aria-hidden="true"></span>' +
-      '<span class="rx-mark rx-mark--tr" aria-hidden="true"></span>' +
-      '<span class="rx-mark rx-mark--bl" aria-hidden="true"></span>' +
-      '<span class="rx-mark rx-mark--br" aria-hidden="true"></span>';
+    var markHtml = marksHtml();
 
     var html =
       '<article class="rx" aria-label="오늘의 사주 개운 처방전">' +
@@ -283,69 +283,69 @@
 
         cutHtml() +
 
-        '<section class="today" aria-label="오늘의 컨디션과 럭키 아이템">' +
+        '<section class="today" aria-label="임상 소견과 처방 개운템">' +
           '<div class="today-block">' +
-            '<p class="label">오늘의 컨디션</p>' +
+            '<p class="label">임상 소견</p>' +
             '<p class="condition">' + esc(rx.condition) + '</p>' +
             '<p class="flow">' + esc(rx.flowLine) + '</p>' +
           '</div>' +
           '<div class="today-lucky">' +
-            '<p class="label">오늘의 럭키 아이템</p>' +
+            '<p class="label">처방(개운템)</p>' +
             '<p class="lucky-item">' + esc(rx.luckyItem) + '</p>' +
             '<p class="lucky-sub">' + esc(rx.luckyItemSub) + '</p>' +
           '</div>' +
         '</section>' +
 
-        '<section class="quick" aria-label="오늘의 한눈에">' +
+        '<section class="quick" aria-label="오늘의 처방 요약">' +
           '<div class="quick-cell">' +
-            '<p class="label">오늘의 개운 컬러</p>' +
+            '<p class="label">처방 컬러 (1일 상시)</p>' +
             '<div class="color-line"><span class="swatch" style="background:' + rx.color.hex + '" aria-hidden="true"></span><span>' + esc(rx.color.name) + '</span></div>' +
             '<p class="sub mono">' + esc(rx.color.hex) + '</p>' +
           '</div>' +
           '<div class="quick-cell">' +
-            '<p class="label">추천 음식 · 차</p>' +
+            '<p class="label">복약 지도 · 음식/차</p>' +
             '<p class="quick-main">' + esc(rx.foodTea.food) + '</p>' +
             '<p class="sub">' + esc(rx.foodTea.tea) + '</p>' +
           '</div>' +
           '<div class="quick-cell">' +
-            '<p class="label">행운 숫자 · 방위</p>' +
+            '<p class="label">용법·용량 · 숫자/방위</p>' +
             '<p class="quick-main">' + esc(rx.luckyNumber) + ' · ' + esc(rx.direction) + '</p>' +
-            '<p class="sub">오늘의 숫자와 방위</p>' +
+            '<p class="sub">오늘의 용량과 방향</p>' +
           '</div>' +
         '</section>' +
 
-        '<section class="do-not" aria-label="오늘 피할 것과 밀어붙일 것">' +
+        '<section class="do-not" aria-label="금기사항과 복약 지도">' +
           '<div class="do-col">' +
-            '<p class="label">오늘 피할 것</p>' +
+            '<p class="label">금기사항</p>' +
             '<ul>' + avoidHtml + '</ul>' +
           '</div>' +
           '<div class="do-col">' +
-            '<p class="label">오늘 밀어붙일 것</p>' +
+            '<p class="label">복약 지도</p>' +
             '<ul>' + pushHtml + '</ul>' +
           '</div>' +
         '</section>' +
 
-        '<section class="natal" aria-label="내 사주 기운">' +
+        '<section class="natal" aria-label="원국 임상 소견">' +
           '<div class="section-head">' +
-            '<h2 class="h2">내 사주 기운</h2>' +
+            '<h2 class="h2">원국 임상 소견</h2>' +
             '<p class="h2-meta">일주 ' + natal.dayPillarHanja + ' · 일간 ' + natal.dayMaster.label + '</p>' +
           '</div>' +
           '<div class="elements">' +
             '<div class="bars" role="img" aria-label="오행 비율 ' + Man.ELEMENT_ORDER.map(function (el) { return el + ' ' + natal.percents[el] + '%'; }).join(', ') + '">' + barsHtml + '</div>' +
             '<div class="legend">' + legendHtml + '</div>' +
-            '<p class="lack-line">가장 부족한 오행은 <strong>' + esc(rx.lackText) + '</strong>. ' + esc(rx.elementInfo.lackNote) + ' 오늘의 처방은 이 기운을 채우는 쪽으로 맞췄어요.</p>' +
+            '<p class="lack-line">원국 내 가장 결핍된 오행은 <strong>' + esc(rx.lackText) + '</strong> (' + natal.counts[rx.lackEl] + '/' + natal.total + '글자, ' + natal.percents[rx.lackEl] + '%). ' + esc(rx.elementInfo.lackNote) + ' 오늘의 처방은 이 기운을 보충하도록 배합했습니다.</p>' +
           '</div>' +
         '</section>' +
 
-        '<section class="rx-five" aria-label="오늘의 개운 처방 다섯 가지">' +
-          '<div class="section-head"><h2 class="h2">오늘의 개운 처방 5</h2></div>' +
+        '<section class="rx-five" aria-label="오늘의 처방 다섯 가지">' +
+          '<div class="section-head"><h2 class="h2">오늘의 처방 5</h2><p class="h2-meta">처방 · 용법·용량 · 복약 지도</p></div>' +
           '<ol class="rx-list">' + fiveHtml + '</ol>' +
         '</section>' +
 
         cutHtml() +
 
-        '<section class="y2027" aria-label="2027 정미년 미리 보기">' +
-          '<p class="label">2027 정미년(丁未) 미리 보기</p>' +
+        '<section class="y2027" aria-label="2027 정미년 연간 소견서 예고">' +
+          '<p class="label">2027 정미년(丁未) 연간 소견서 예고</p>' +
           '<p class="y2027-title">' + esc(rx.year2027.title) + ' — ' + esc(rx.year2027.tag) + '</p>' +
           '<p class="y2027-text">' + esc(rx.year2027.text) + '</p>' +
           '<p class="y2027-sum">' + esc(rx.year2027.summary) + '</p>' +
@@ -362,13 +362,14 @@
 
       '<p class="rx-status" id="rx-status" role="status" aria-live="polite"></p>' +
       '<div class="rx-actions">' +
+          '<button type="button" class="btn btn-primary btn-year2027" id="btn-year2027">2027 정미년 신년사주 보러 가기 →</button>' +
           '<button type="button" class="btn btn-primary" id="btn-save">처방전 이미지 저장 (인스타 스토리·피드용)</button>' +
           '<button type="button" class="btn btn-outline" id="btn-share">공유하기 (카톡·인스타)</button>' +
           '<button type="button" class="btn btn-outline" id="btn-x">X로 공유</button>' +
           '<button type="button" class="btn btn-outline" id="btn-copy">공유 멘트 복사</button>' +
           '<button type="button" class="btn btn-outline" id="btn-again">다시 처방받기</button>' +
       '</div>' +
-      '<p class="rx-disclaimer">재미·참고용 명리학 풀이입니다. 의학적·재정적 판단의 근거로 쓰지 마세요. 생년월일·출생 시간은 화면과 저장 이미지에 표시하지 않으며, 이 브라우저에만 저장됩니다. 사주는 양력 생일·입춘 기준 연주·24절기 근사 월주·1900-01-01 甲戌일 기준 일주로 계산합니다.</p>';
+      '<p class="rx-disclaimer">이 처방전은 재미·참고를 위한 명리학 풀이이며 의학적·재정적 진단이 아닙니다. 생년월일·출생 시간·년/월/시주는 화면과 저장 이미지에 표시하지 않으며, 이 브라우저에만 저장됩니다. 사주는 양력 생일·입춘 기준 연주·24절기 근사 월주·1900-01-01 甲戌일 기준 일주로 계산합니다.</p>';
 
     viewResult.innerHTML = html;
 
@@ -377,11 +378,13 @@
     var btnX = document.getElementById('btn-x');
     var btnCopy = document.getElementById('btn-copy');
     var btnAgain = document.getElementById('btn-again');
+    var btnYear = document.getElementById('btn-year2027');
     if (btnSave) btnSave.addEventListener('click', onSaveClick);
     if (btnShare) btnShare.addEventListener('click', onShareClick);
     if (btnX) btnX.addEventListener('click', onXClick);
     if (btnCopy) btnCopy.addEventListener('click', onCopyClick);
     if (btnAgain) btnAgain.addEventListener('click', showForm);
+    if (btnYear) btnYear.addEventListener('click', function () { showYear2027(true); });
   }
 
   function setStatus(text) {
@@ -468,9 +471,227 @@
 
     renderResult(currentModel);
     viewForm.hidden = true;
+    if (viewYear) viewYear.hidden = true;
     viewResult.hidden = false;
     btnEdit.hidden = false;
+    setYearHash(false);
     if (todayStamp) todayStamp.textContent = today.dateDot + ' 기준';
+    if (scrollTop) window.scrollTo(0, 0);
+  }
+
+  /* ---------- 2027 정미년 신년사주 ---------- */
+
+  function marksHtml() {
+    return (
+      '<span class="rx-mark rx-mark--tl" aria-hidden="true"></span>' +
+      '<span class="rx-mark rx-mark--tr" aria-hidden="true"></span>' +
+      '<span class="rx-mark rx-mark--bl" aria-hidden="true"></span>' +
+      '<span class="rx-mark rx-mark--br" aria-hidden="true"></span>'
+    );
+  }
+
+  function yrPrescriptionHtml(p) {
+    var swatch = p.swatch
+      ? '<span class="swatch swatch--sm" style="background:' + p.swatch + '" aria-hidden="true"></span>'
+      : '';
+    var hex = p.sub ? '<span class="hex">' + esc(p.sub) + '</span>' : '';
+    return (
+      '<li>' +
+        '<span class="rx-idx">' + p.no + '</span>' +
+        '<div>' +
+          '<p class="rx-item-label">' + esc(p.label) + '</p>' +
+          '<p class="rx-item-main">' + swatch + '<span>' + esc(p.main) + '</span>' + hex + '</p>' +
+          '<p class="rx-item-why">' + esc(p.why) + '</p>' +
+        '</div>' +
+      '</li>'
+    );
+  }
+
+  function renderYear2027(report, model) {
+    var natal = model.natal;
+    var name = model.profile.name;
+    var who = name ? esc(name) : '익명';
+    var r = report.relation;
+    var lackEl = report.guide.el;
+    var lackLabel = Man.ELEMENT_KO[lackEl] + '(' + lackEl + ')';
+
+    var areasHtml = report.areas.map(function (a) {
+      return (
+        '<li class="yr-area">' +
+          '<p class="yr-area-label">' + esc(a.label) + '</p>' +
+          '<p class="yr-area-diag"><span class="yr-tag">소견</span>' + esc(a.diagnosis) + '</p>' +
+          '<p class="yr-area-rx"><span class="yr-tag yr-tag--ink">처방</span>' + esc(a.prescription) + '</p>' +
+        '</li>'
+      );
+    }).join('');
+
+    var halvesHtml = report.halves.map(function (h) {
+      return (
+        '<div class="yr-half">' +
+          '<div class="yr-half-head"><span class="yr-half-label">' + esc(h.label) + '</span><span class="yr-half-range">' + esc(h.range) + '</span></div>' +
+          '<p class="yr-half-text">' + esc(h.text) + '</p>' +
+        '</div>'
+      );
+    }).join('');
+
+    var monthsHtml = report.months.map(function (m) {
+      return (
+        '<li class="yr-month yr-month--' + m.tone + '">' +
+          '<div class="yr-month-head">' +
+            '<span class="yr-month-name">' + esc(m.label) + '</span>' +
+            '<span class="yr-month-hanja">' + esc(m.hanja) + '</span>' +
+            '<span class="yr-month-period">' + esc(m.period) + '</span>' +
+            '<span class="yr-tone yr-tone--' + m.tone + '">' + esc(m.tag) + '</span>' +
+          '</div>' +
+          '<p class="yr-month-title">' + esc(m.title) + '</p>' +
+          '<p class="yr-month-text">' + esc(m.text) + '</p>' +
+        '</li>'
+      );
+    }).join('');
+
+    var guideHtml = report.guide.prescriptions.map(yrPrescriptionHtml).join('');
+
+    var html =
+      '<div class="yr-top">' +
+        '<button type="button" class="link-btn" id="btn-yr-back">← 오늘의 처방전으로 돌아가기</button>' +
+      '</div>' +
+      '<article class="rx yr" aria-label="2027 정미년 신년사주 연간 소견서">' +
+        marksHtml() +
+        '<header class="rx-head">' +
+          '<div class="rx-head-meta">' +
+            '<div class="rx-head-id">' +
+              '<span class="rx-rx" aria-hidden="true">소견</span>' +
+              '<span class="rx-kicker">2027 정미년 연간 소견서</span>' +
+            '</div>' +
+            '<div class="rx-head-code">' +
+              '<span class="rx-no" id="yr-no">' + esc(report.reportNo) + '</span>' +
+              barcodeSvg(report.reportNo) +
+            '</div>' +
+          '</div>' +
+          '<div class="rx-title-row">' +
+            '<div>' +
+              '<h1 class="rx-day yr-day">2027 정미년</h1>' +
+              '<p class="rx-date">丁未(정미) · 火+土 · 신년사주</p>' +
+              '<p class="rx-patient"><span class="rx-patient-label">이름</span><span class="rx-patient-name">' + who + '</span></p>' +
+            '</div>' +
+            '<div class="rx-state">' +
+              '<span class="rx-state-label">' + esc(report.structure) + '</span>' +
+              '<span class="rx-state-tag">일주 ' + natal.dayPillarHanja + ' · 일간 ' + natal.dayMaster.label + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</header>' +
+        cutHtml() +
+        '<section class="yr-hero" aria-label="2027 총운 요약">' +
+          '<p class="label">2027 총운 요약 · 임상 소견</p>' +
+          '<p class="yr-keyword">' + esc(report.keyword) + '</p>' +
+          '<p class="yr-oneline">' + esc(report.oneLine) + '</p>' +
+          '<p class="yr-relation">' + esc(r.text) + '</p>' +
+          '<div class="yr-facts">' +
+            '<div class="yr-fact"><span class="yr-fact-k">丁(火) 십성</span><span class="yr-fact-v">' + esc(r.stemGod) + '</span><span class="yr-fact-s">' + esc(r.stemMeaning) + '</span></div>' +
+            '<div class="yr-fact"><span class="yr-fact-k">未(土) 십성</span><span class="yr-fact-v">' + esc(r.branchGod) + '</span><span class="yr-fact-s">' + esc(r.branchMeaning) + '</span></div>' +
+            '<div class="yr-fact"><span class="yr-fact-k">원국 결핍 오행</span><span class="yr-fact-v">' + esc(lackLabel) + ' ' + natal.counts[lackEl] + '/' + natal.total + '</span><span class="yr-fact-s">2027년 보충 최우선</span></div>' +
+          '</div>' +
+        '</section>' +
+        '<section class="yr-section yr-areas" aria-label="3영역 핵심 풀이">' +
+          '<div class="section-head"><h2 class="h2">3영역 핵심 풀이</h2><p class="h2-meta">재물 · 일/이직 · 관계/건강</p></div>' +
+          '<ol class="yr-area-list">' + areasHtml + '</ol>' +
+        '</section>' +
+        '<section class="yr-section yr-flow" aria-label="2027 상반기 하반기 흐름과 월운">' +
+          '<div class="section-head"><h2 class="h2">상반기 · 하반기 흐름</h2><p class="h2-meta">절기월 기준</p></div>' +
+          '<div class="yr-halves">' + halvesHtml + '</div>' +
+          '<h3 class="yr-sub">주목할 달 (월운)</h3>' +
+          '<ol class="yr-months">' + monthsHtml + '</ol>' +
+        '</section>' +
+        '<section class="yr-section yr-guide" aria-label="2027 연간 개운 처방">' +
+          '<div class="section-head"><h2 class="h2">2027 연간 개운 처방</h2><p class="h2-meta">처방 · 용법·용량 · 복약 지도</p></div>' +
+          '<ol class="rx-list">' + guideHtml + '</ol>' +
+        '</section>' +
+        cutHtml() +
+        '<div class="rx-sign">' +
+          '<div class="rx-sign-text">' +
+            '<p class="rx-sign-label">소견 발행</p>' +
+            '<p class="rx-sign-issuer">사주 개운 처방전 · eventmoa.pe.kr/saju-rx</p>' +
+          '</div>' +
+          '<div class="rx-stamp" role="img" aria-label="개운처방 도장"><span>開</span><span>運</span><span>處</span><span>方</span></div>' +
+        '</div>' +
+      '</article>' +
+      '<p class="rx-status" id="yr-status" role="status" aria-live="polite"></p>' +
+      '<div class="rx-actions">' +
+        '<button type="button" class="btn btn-outline" id="btn-yr-copy">공유 멘트 복사</button>' +
+        '<button type="button" class="btn btn-outline" id="btn-yr-x">X로 공유</button>' +
+        '<button type="button" class="btn btn-outline" id="btn-yr-back2">오늘의 처방전으로 돌아가기</button>' +
+      '</div>' +
+      '<p class="rx-disclaimer">2027 정미년 연간 소견서는 재미·참고를 위한 명리학 풀이이며 의학적·재정적 진단이 아닙니다. 생년월일·출생 시간·년/월/시주는 표시하지 않으며, 이름·일주·일간만 보여 줍니다. 월운은 절기월 기준이고 2027 丁未년 천간·지지와 원국의 십성·오행·합충을 근사 계산했습니다.</p>';
+
+    if (!viewYear) return;
+    viewYear.innerHTML = html;
+
+    var btnBack = document.getElementById('btn-yr-back');
+    var btnBack2 = document.getElementById('btn-yr-back2');
+    var btnCopy = document.getElementById('btn-yr-copy');
+    var btnX = document.getElementById('btn-yr-x');
+    if (btnBack) btnBack.addEventListener('click', onYearBack);
+    if (btnBack2) btnBack2.addEventListener('click', onYearBack);
+    if (btnCopy) btnCopy.addEventListener('click', onYearCopyClick);
+    if (btnX) btnX.addEventListener('click', onYearXClick);
+  }
+
+  function setYearStatus(text) {
+    var status = document.getElementById('yr-status');
+    if (status) status.textContent = text;
+  }
+
+  function onYearBack() {
+    showResult(true);
+  }
+
+  function onYearCopyClick() {
+    if (!currentYearReport) return;
+    copyText(Year.shareText(currentYearReport, SITE_URL))
+      .then(function () { setYearStatus('신년사주 공유 멘트와 링크를 복사했어요. 카톡·인스타·X에 붙여넣어 주세요.'); })
+      .catch(function () { setYearStatus('복사에 실패했어요. 브라우저 설정에서 클립보드를 허용해 주세요.'); });
+  }
+
+  function onYearXClick() {
+    if (!currentYearReport) return;
+    var url = 'https://twitter.com/intent/tweet?text=' +
+      encodeURIComponent(Year.shareBody(currentYearReport)) +
+      '&url=' + encodeURIComponent(SITE_URL);
+    var win = window.open(url, '_blank', 'noopener,noreferrer');
+    if (win) setYearStatus('X 공유 창을 열었어요.');
+    else window.location.href = url;
+  }
+
+  function setYearHash(on) {
+    try {
+      if (on) {
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#year2027');
+      } else if (window.location.hash === '#year2027' && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    } catch (e) { /* 해시 변경 실패는 무시 */ }
+  }
+
+  function showYear2027(scrollTop) {
+    if (!profile) { showForm(); return; }
+    var natal;
+    try {
+      natal = Man.calculate(profile);
+    } catch (err) {
+      profile = null;
+      showForm();
+      return;
+    }
+    var report = Year.build(natal);
+    currentYearReport = report;
+    if (!viewYear) return;
+    renderYear2027(report, { profile: profile, natal: natal });
+    viewForm.hidden = true;
+    viewResult.hidden = true;
+    viewYear.hidden = false;
+    btnEdit.hidden = true;
+    if (todayStamp) todayStamp.textContent = '2027 정미년 연간 소견서';
+    setYearHash(true);
     if (scrollTop) window.scrollTo(0, 0);
   }
 
@@ -497,7 +718,8 @@
   (function init() {
     if (profile) {
       setGender(profile.gender);
-      showResult(false);
+      if (window.location.hash === '#year2027') showYear2027(false);
+      else showResult(false);
     } else {
       showForm();
       var t = Man.todayInfo(new Date());
@@ -508,7 +730,9 @@
   // 테스트용 최소 노출 (계산 결과 확인)
   window.__sajuRxState = {
     getModel: function () { return currentModel; },
+    getYearReport: function () { return currentYearReport; },
     showForm: showForm,
-    showResult: showResult
+    showResult: showResult,
+    showYear2027: showYear2027
   };
 })();

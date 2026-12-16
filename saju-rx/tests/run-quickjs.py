@@ -19,10 +19,10 @@ logs = []
 ctx.add_callable("__log", lambda s: logs.append(s) or None)
 # 결과 화면·PNG 소스에 대한 정적 검증용 (테두리·스탬프·개인정보 문구)
 sources = {}
-for rel in ["index.html", "css/style.css", "js/app.js", "js/canvas.js"]:
+for rel in ["index.html", "css/style.css", "js/app.js", "js/canvas.js", "js/prescriptions.js", "js/year2027.js"]:
     sources[rel] = (root / rel).read_text(encoding="utf-8")
 ctx.eval("var __SOURCES__ = " + json.dumps(sources) + ";")
-for rel in ["js/manseryeok.js", "js/prescriptions.js", "js/canvas.js", "tests/suite.js"]:
+for rel in ["js/manseryeok.js", "js/prescriptions.js", "js/year2027.js", "js/canvas.js", "tests/suite.js"]:
     ctx.eval((root / rel).read_text(encoding="utf-8"))
 for line in logs:
     print(line)

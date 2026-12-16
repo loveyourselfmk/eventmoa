@@ -314,8 +314,8 @@
     tear(y);
     y += 28;
 
-    /* 3. 오늘의 컨디션 */
-    txt('오늘의 컨디션', x0, y, f(700, 17), MUTED, 'left');
+    /* 3. 임상 소견 */
+    txt('임상 소견', x0, y, f(700, 17), MUTED, 'left');
     y += 28;
 
     ctx.font = f(700, 34);
@@ -333,11 +333,11 @@
     }
     y += flowLines.length * 31 + 14;
 
-    /* 4. 오늘의 럭키 아이템 (블랙 박스) */
+    /* 4. 처방(개운템) (블랙 박스) */
     var luckyH = 152;
     box(x0, y, cw, luckyH, INK, null);
-    txt('오늘의 럭키 아이템', x0 + 30, y + 22, f(600, 17), '#bdbdbd', 'left');
-    txt('LUCKY ITEM', x1 - 30, y + 23, f(500, 15).replace(STACK, MONO), '#8a8a8a', 'right');
+    txt('처방(개운템)', x0 + 30, y + 22, f(600, 17), '#bdbdbd', 'left');
+    txt('PRESCRIPTION', x1 - 30, y + 23, f(500, 15).replace(STACK, MONO), '#8a8a8a', 'right');
     ctx.font = f(800, 50);
     var luckyText = rx.luckyItem;
     while (ctx.measureText(luckyText).width > cw - 60 && luckyText.length > 1) {
@@ -355,8 +355,8 @@
     var colGap = 26;
     var colW = midX - colGap - x0;
 
-    txt('오늘 피할 것', x0, y, f(700, 17), MUTED, 'left');
-    txt('오늘 밀어붙일 것', midX + colGap, y, f(700, 17), MUTED, 'left');
+    txt('금기사항', x0, y, f(700, 17), MUTED, 'left');
+    txt('복약 지도', midX + colGap, y, f(700, 17), MUTED, 'left');
     y += 30;
 
     function drawBullets(items, bx, bw, startY) {
@@ -432,7 +432,7 @@
 
     // 2027 정미년 한 줄
     if (y + 70 < H - PAD - 60) {
-      txt('2027 정미년(丁未) 미리 보기', x0, y + 22, f(600, 15), FAINT, 'left');
+      txt('2027 정미년(丁未) 연간 소견서 예고', x0, y + 22, f(600, 15), FAINT, 'left');
       txt(rx.year2027.tag + ' · ' + rx.year2027.summary, x0, y + 45, f(500, 19), SOFT, 'left');
     }
 
