@@ -475,6 +475,126 @@
     ok(JSON.stringify(a) !== JSON.stringify(c), 'different code → different pattern');
     a.bars.forEach(function (bar) { ok(bar.x >= 0 && bar.w >= 1 && bar.x + bar.w <= a.total, 'bar in range'); });
   });
+
+  /*
+   * PNG render()용 캔버스 목업 — QuickJS·Node에는 canvas가 없으므로
+   * 글자 폭(한글 0.865em·라틴 0.56em·공백 0.26em)만 흉내 내는 컨텍스트를 만들어
+   * 실제 render()가 그린 글자의 좌표를 검사한다.
+   */
+  function mockContext(calls) {
+    function sizeOf(font) {
+      var mm = String(font).match(/([0-9.]+)px/);
+      return mm ? parseFloat(mm[1]) : 16;
+    }
+    function charW(ch, size) {
+      var c = ch.charCodeAt(0);
+      if (c === 0x00B7 || c === 0x2027) return size * 0.36;
+      if (c === 0x2014 || c === 0x2015) return size;
+      if (c === 0x20) return size * 0.26;
+      if (". ,:;()[]%!?'".indexOf(ch) !== -1) return size * 0.34;
+      if (c >= 0x1100) return size * 0.865;
+      return size * 0.56;
+    }
+    var ctx = {
+      font: '10px sans-serif', fillStyle: '#000000', strokeStyle: '#000000', lineWidth: 1,
+      textAlign: 'left', textBaseline: 'top', lineJoin: 'miter', _stack: [],
+      measure: function (s, font) {
+        var size = sizeOf(font || ctx.font);
+        var w = 0;
+        for (var i = 0; i < String(s).length; i++) w += charW(String(s)[i], size);
+        return w;
+      },
+      measureText: function (s) {
+        var size = sizeOf(ctx.font);
+        return {
+          width: ctx.measure(s, ctx.font),
+          actualBoundingBoxAscent: size * 0.78,
+          actualBoundingBoxDescent: size * 0.22
+        };
+      },
+      fillText: function (s, x, y) { calls.push({ s: String(s), x: x, y: y, font: ctx.font, align: ctx.textAlign }); },
+      save: function () {
+        ctx._stack.push({ font: ctx.font, fillStyle: ctx.fillStyle, strokeStyle: ctx.strokeStyle, lineWidth: ctx.lineWidth, textAlign: ctx.textAlign, textBaseline: ctx.textBaseline });
+      },
+      restore: function () {
+        var s = ctx._stack.pop();
+        if (s) { ctx.font = s.font; ctx.fillStyle = s.fillStyle; ctx.strokeStyle = s.strokeStyle; ctx.lineWidth = s.lineWidth; ctx.textAlign = s.textAlign; ctx.textBaseline = s.textBaseline; }
+      },
+      fillRect: function () {}, strokeRect: function () {}, beginPath: function () {}, moveTo: function () {},
+      lineTo: function () {}, stroke: function () {}, fill: function () {}, arc: function () {},
+      setLineDash: function () {}, translate: function () {}, rotate: function () {}, clearRect: function () {}
+    };
+    return ctx;
+  }
+
+  test('PNG 2027 예고 — 설명 전문 출력, 푸터·`처방 발행`과 겹치지 않음 (실제 렌더)', function () {
+    ok(Card && typeof Card.render === 'function', 'Card.render');
+    var calls = [];
+    var ctx = mockContext(calls);
+    var prevDoc = root.document;
+    root.document = {
+      createElement: function () {
+        var cv = { width: 0, height: 0 };
+        cv.getContext = function () { return ctx; };
+        return cv;
+      }
+    };
+    var lacksSeen = {};
+    var minGap = 1e9;      // 예고 전문 마지막 줄 잉크 아래 ~ 푸터 잉크 위
+    var minRightGap = 1e9; // 예고 전문 오른쪽 끝 ~ `처방 발행` 왼쪽 끝
+    var cards = 0;
+    function pad2(n) { return ('0' + n).slice(-2); }
+    try {
+      for (var y = 1990; y <= 1992; y += 1) {
+        for (var m = 1; m <= 12; m += 3) {
+          for (var d = 4; d <= 25; d += 7) {
+            var natalM = Man.calculate({ birthDate: y + '-' + pad2(m) + '-' + pad2(d), timeKey: 'unknown' });
+            for (var t = 0; t < 30; t += 6) {
+              var dt = new Date(Date.UTC(2026, 11, 16) + t * 86400000);
+              var rx = Rx.build(natalM, Man.dayInfo(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate()));
+              calls.length = 0;
+              Card.render({ rx: rx, natal: natalM, name: '', today: rx.today });
+              cards += 1;
+              lacksSeen[natalM.lacking] = true;
+
+              var label = null, tag = null, foot = null;
+              var textLines = [];
+              for (var i = 0; i < calls.length; i++) {
+                var c = calls[i];
+                if (c.s.indexOf('연간 소견서 예고') !== -1) label = c;
+                else if (c.s.indexOf('재미·참고용') !== -1) foot = c;
+                else if (c.font.indexOf('700 19px') !== -1 && c.x === 76) tag = c;
+                else if (c.font.indexOf('400 17px') !== -1 && c.x === 76) textLines.push(c);
+              }
+              ok(label && label.y > 0, '예고 라벨 없음 (' + natalM.lacking + ')');
+              ok(tag && tag.s === rx.year2027.tag, '예고 요약 한 줄 없음 (' + natalM.lacking + ')');
+              ok(textLines.length >= 1, '예고 설명 없음 (' + natalM.lacking + ')');
+
+              // 전문이 그대로 다 들어갔는지 (줄바꿈·공백만 다르고 글자는 같아야 한다)
+              var drawn = textLines.map(function (l) { return l.s; }).join('').replace(/\s+/g, '');
+              var want = String(rx.year2027.text).replace(/\s+/g, '');
+              eq(drawn, want, '예고 설명 전문 불일치 (' + natalM.lacking + ')');
+
+              var bottom = 0, right = 0;
+              textLines.forEach(function (l) {
+                bottom = Math.max(bottom, l.y + 17);
+                right = Math.max(right, l.x + ctx.measure(l.s, l.font));
+              });
+              minGap = Math.min(minGap, foot.y - bottom);
+              minRightGap = Math.min(minRightGap, (1004 - 58 - 18) - right);
+            }
+          }
+        }
+      }
+    } finally {
+      root.document = prevDoc;
+    }
+
+    eq(Object.keys(lacksSeen).length, 5, '5개 오행 카드 모두 검사 (' + Object.keys(lacksSeen).join(',') + ')');
+    ok(cards > 100, '검사 카드 수 ' + cards);
+    ok(minGap >= 6, '예고 전문이 푸터와 너무 가깝다 (' + minGap.toFixed(1) + 'px)');
+    ok(minRightGap >= 8, '예고 전문이 `처방 발행`·도장을 침범한다 (' + minRightGap.toFixed(1) + 'px)');
+  });
   if (root.__SOURCES__) {
     var SRC = root.__SOURCES__;
     var appSrc = SRC['js/app.js'] || '';
@@ -631,13 +751,22 @@
       ok(canvasSrc.indexOf('var ROW_H = 42;') !== -1 && canvasSrc.indexOf('var ITEM_ROW_H = 70;') !== -1, '처방 표 행 높이 — 점선 아래 여백 확보');
       ok(canvasSrc.indexOf('var TABLE_GAP = 16;') !== -1, '표 위아래 공백 16px');
     });
-    test('2027 예고 한 줄 — 오행 개수·비율 문구 없음', function () {
-      ok(canvasSrc.indexOf("wrapLines(ctx, rx.year2027.tag, 800, 1)") !== -1, 'PNG 예고는 핵심 한 줄만');
+    test('2027 예고 — 라벨·요약·설명 전문, 오행 개수·비율 문구 없음', function () {
+      // PNG 절취선 아래: 라벨 + 굵은 요약 한 줄 + 원래 예고 설명 전문
+      ok(canvasSrc.indexOf("txt('2027 정미년(丁未) 연간 소견서 예고', x0, YR_LABEL_TOP, YR_LABEL_FONT, FAINT, 'left')") !== -1, 'PNG 예고 라벨');
+      ok(canvasSrc.indexOf("txt(yrTagLine, x0, YR_TAG_TOP, YR_TAG_FONT, INK, 'left')") !== -1, 'PNG 예고 요약 굵은 한 줄');
+      ok(canvasSrc.indexOf('sentenceLines(ctx, rx.year2027.text, yrW)') !== -1, 'PNG 예고 설명 전문');
+      ok(/var YR_TAG_FONT = f\(700, 19\)/.test(canvasSrc), 'PNG 예고 요약 700 굵기');
       ok(canvasSrc.indexOf('rx.year2027.summary') === -1, 'PNG 에 summary 잔존');
       ok(appSrc.indexOf('y2027-sum') === -1, '웹 예고에 비율 줄 없음');
       ok(appSrc.indexOf('rx.year2027.summary') === -1, '웹에 summary 잔존');
       ok(rxSrc.indexOf('summary:') === -1, 'prescriptions.js 예고 summary 제거');
       eq(rx1.year2027.summary, undefined, 'year2027.summary 는 없음');
+      // 예고 설명에는 오행 개수·비율 같은 계산 문구를 넣지 않는다
+      ['木', '火', '土', '金', '水'].forEach(function (el) {
+        var t = Rx.ELEMENT_INFO[el].balance2027;
+        ok(t.indexOf('%') === -1 && !/\d+\s*개/.test(t), el + ' 예고 설명에 계산 문구');
+      });
     });
     test('OG 이미지·메타태그 — X/카톡 링크 미리보기', function () {
       ok(htmlSrc.indexOf('property="og:image" content="https://eventmoa.pe.kr/saju-rx/assets/og-card.png"') !== -1, 'og:image');

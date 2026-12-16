@@ -126,6 +126,23 @@
     return lines;
   }
 
+  /*
+   * 2027 예고 설명용 줄 나누기 — 문장마다 한 줄씩 놓고,
+   * 한 문장이 폭을 넘을 때만 그 문장 안에서 단어 단위로 접는다.
+   * (짧은 문장이 다음 줄로 밀려 한 단어만 남는 어색한 줄바꿈을 막는다)
+   */
+  function sentenceLines(ctx, text, maxWidth) {
+    var parts = String(text == null ? '' : text).replace(/\s+/g, ' ').trim().split('. ');
+    var lines = [];
+    for (var i = 0; i < parts.length; i++) {
+      var s = i < parts.length - 1 ? parts[i] + '.' : parts[i];
+      if (!s) continue;
+      var wrapped = wrapLines(ctx, s, maxWidth, 0);
+      for (var j = 0; j < wrapped.length; j++) lines.push(wrapped[j]);
+    }
+    return lines;
+  }
+
   function ensureFonts() {
     if (!(typeof document !== 'undefined' && document.fonts && document.fonts.load)) {
       return Promise.resolve();
@@ -598,19 +615,41 @@
     y = tableBottom + TABLE_GAP + LW / 2;
     tear(y);
 
-    // 2027 정미년 한 줄 — 핵심 한 줄만 (오행 개수·비율 같은 계산 문구는 넣지 않는다)
-    if (y + 64 < H - PAD - 30) {
-      txt('2027 정미년(丁未) 연간 소견서 예고', x0, y + 22, f(600, 15), FAINT, 'left');
-      ctx.font = f(500, 19);
-      var yrLine = wrapLines(ctx, rx.year2027.tag, 800, 1);
-      txt(yrLine[0] || '', x0, y + 45, f(500, 19), SOFT, 'left');
-    }
-
-    /* 7. 푸터 (아래 고정) + 하단 서명란 도장(開運處方) */
-    // 푸터는 카드 아래 고정, 도장은 절취 점선과 푸터 잉크 상단의 정중앙에 놓는다.
-    // 위아래 여백이 같아지고, 본문이 길어도 주소 줄 위로 최소 34px은 띄워진다.
+    // 푸터는 카드 아래 고정 — 2027 예고 블록이 어디까지 내려갈 수 있는지 먼저 잡아 둔다
     var footY = H - PAD - 13;
     var footInkTop = footY + 3;                        // 17px 모노 글자의 실제 잉크 시작
+
+    /* 2027 정미년 예고 — 절취 점선 아래 왼쪽 영역에 원래 예고 설명 전문을 그대로 담는다.
+     * 오행 개수·비율 같은 계산 문구는 넣지 않고, 오른쪽 `처방 발행`·開運處方 도장 자리는 비워 둔다.
+     */
+    var YR_LABEL_FONT = f(600, 15);
+    var YR_TAG_FONT = f(700, 19);
+    var YR_TEXT_FONT = f(400, 17);
+    var YR_LABEL_TOP = y + 17;
+    var YR_TAG_TOP = YR_LABEL_TOP + 17;
+    var YR_TEXT_TOP = YR_TAG_TOP + 21;
+    var yrLineH = 22;
+    // `처방 발행`(x1 - STAMP_SIZE - 18 오른쪽 정렬)과 도장 왼쪽을 침범하지 않는 폭
+    var yrW = x1 - STAMP_SIZE - 120 - x0;
+
+    ctx.font = YR_TAG_FONT;
+    var yrTagLine = (wrapLines(ctx, rx.year2027.tag, yrW, 1)[0]) || '';
+    ctx.font = YR_TEXT_FONT;
+    var yrLines = sentenceLines(ctx, rx.year2027.text, yrW);
+    // 아주 긴 날에도 푸터 주소 줄과 겹치지 않도록 행간만 한 단계씩 줄인다 (글자·문장은 그대로)
+    while (yrLineH > 18 && YR_TEXT_TOP + (yrLines.length - 1) * yrLineH + 18 > footInkTop - 8) {
+      yrLineH -= 2;
+    }
+
+    txt('2027 정미년(丁未) 연간 소견서 예고', x0, YR_LABEL_TOP, YR_LABEL_FONT, FAINT, 'left');
+    txt(yrTagLine, x0, YR_TAG_TOP, YR_TAG_FONT, INK, 'left');
+    for (var yi = 0; yi < yrLines.length; yi++) {
+      txt(yrLines[yi], x0, YR_TEXT_TOP + yi * yrLineH, YR_TEXT_FONT, SOFT, 'left');
+    }
+
+    /* 7. 하단 서명란 도장(開運處方) + 푸터 */
+    // 도장은 절취 점선과 푸터 잉크 상단의 정중앙에 놓는다.
+    // 위아래 여백이 같아지고, 본문이 길어도 주소 줄 위로 최소 34px은 띄워진다.
     var stampCy = Math.min((y + footInkTop) / 2, footInkTop - 34 - STAMP_SIZE / 2 - 3);
     drawStamp(x1 - STAMP_SIZE / 2, stampCy);
     txt('처방 발행', x1 - STAMP_SIZE - 18, stampCy - 10, f(600, 15), FAINT, 'right');
