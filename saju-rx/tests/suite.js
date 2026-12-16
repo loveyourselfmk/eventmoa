@@ -496,15 +496,21 @@
       ok(canvasSrc.indexOf('elColor(natal.lacking)') !== -1, 'PNG 부족 오행 강조');
       ok(cssSrc.indexOf('linear-gradient') === -1, '그라데이션 금지');
     });
-    test('X 공유 — x.com 인텐트 + 모바일 클릭 핸들러에서 직접 이동', function () {
+    test('공유 버튼 통일 — `X로 공유` 제거, `공유하기` 하나로', function () {
+      ok(appSrc.indexOf('X로 공유') === -1, 'X로 공유 버튼 제거');
+      ok(appSrc.indexOf('btn-x') === -1 && appSrc.indexOf('btn-yr-x') === -1, 'X 공유 버튼 id 제거');
+      ok(appSrc.indexOf('x.com/intent/tweet') === -1, 'x.com/intent/tweet 버튼 없음');
       ok(appSrc.indexOf('twitter.com') === -1, 'app.js 에 twitter.com 잔존');
-      ok((appSrc.match(/https:\/\/x\.com\/intent\/tweet/g) || []).length >= 2, '오늘·2027 공유 모두 x.com');
-      ok(appSrc.indexOf('function isMobileBrowser') !== -1 && appSrc.indexOf('window.location.href = url') !== -1, '모바일 직접 이동');
-      ok(appSrc.indexOf('openXIntent(url') !== -1, 'X 열기 헬퍼를 클릭 핸들러에서 호출');
-      ok(appSrc.indexOf('encodeURIComponent(shareFullText(currentModel.rx))') !== -1 && appSrc.indexOf('encodeURIComponent(Year.shareText(currentYearReport, SITE_URL))') !== -1, 'X 인텐트 본문에 URL까지 줄바꿈 포함');
-      ok(appSrc.indexOf('&url=') === -1, 'X 인텐트 url 파라미터 미사용(공백 없이 줄바꿈)');
+      ok(appSrc.indexOf('openXIntent') === -1 && appSrc.indexOf('onXClick') === -1, 'X 인텐트 헬퍼·핸들러 제거');
+      ok((appSrc.match(/id="btn-share"/g) || []).length === 1, '오늘의 처방전 공유하기 버튼');
+      ok((appSrc.match(/id="btn-yr-share"/g) || []).length === 1, '2027 신년사주 공유하기 버튼');
+      ok(appSrc.indexOf('onYearShareClick') !== -1, '2027 공유하기 핸들러 연결');
+      ok(appSrc.indexOf('공유하기 (X · 카톡 · 인스타)') !== -1, '공유하기 라벨에 X·카톡·인스타');
+      ok(appSrc.indexOf('id="btn-copy"') !== -1 && appSrc.indexOf('id="btn-yr-copy"') !== -1, '공유 멘트 복사 유지');
+      ok(appSrc.indexOf('id="btn-save"') !== -1 && appSrc.indexOf('id="btn-again"') !== -1, '이미지 저장·다시 처방받기 유지');
       ok(appSrc.indexOf('SHARE_TITLE') === -1, '공유 시트 제목(title) 상수 제거');
       ok(appSrc.indexOf('navigator.share({ text: text })') !== -1, '텍스트 공유 폴백은 제목 없이 text만 전달');
+      ok(appSrc.indexOf('shareTextFallback(Year.shareText(currentYearReport, SITE_URL), setYearStatus)') !== -1, '2027 화면도 텍스트 공유+복사 폴백');
     });
     test('공유하기 — 처방전 PNG 파일 + 멘트 함께 공유, 미지원·거부 시 폴백', function () {
       ok(appSrc.indexOf('Card.exportPNG(currentModel)') !== -1, '공유 시 PNG 생성');
@@ -512,7 +518,7 @@
       ok(appSrc.indexOf('navigator.canShare({ files: [file] })') !== -1, 'canShare 파일 지원 확인');
       ok(appSrc.indexOf('navigator.share({ files: [file], text: text })') !== -1, '파일+텍스트 동시 공유');
       ok(appSrc.indexOf('function isAbortError') !== -1 && appSrc.indexOf("err.name === 'AbortError'") !== -1, '사용자 취소 AbortError 구분');
-      ok(appSrc.indexOf('function shareTextFallback') !== -1 && appSrc.indexOf('shareTextFallback(text)') !== -1, '텍스트 공유→복사 폴백');
+      ok(appSrc.indexOf('function shareTextFallback') !== -1 && appSrc.indexOf('shareTextFallback(text, setStatus)') !== -1, '텍스트 공유→복사 폴백');
       ok(appSrc.indexOf('copyText(text)') !== -1, '클립보드 복사 폴백');
     });
     test('PNG 금기·복약 불릿 — 대시가 글자 잉크 세로 중앙', function () {

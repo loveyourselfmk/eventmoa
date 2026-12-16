@@ -380,8 +380,7 @@
       '<div class="rx-actions">' +
           '<button type="button" class="btn btn-primary btn-year2027" id="btn-year2027">2027 정미년 신년사주 보러 가기 →</button>' +
           '<button type="button" class="btn btn-primary" id="btn-save">처방전 이미지 저장 (인스타 스토리·피드용)</button>' +
-          '<button type="button" class="btn btn-outline" id="btn-share">공유하기 (카톡·인스타)</button>' +
-          '<button type="button" class="btn btn-outline" id="btn-x">X로 공유</button>' +
+          '<button type="button" class="btn btn-outline" id="btn-share">공유하기 (X · 카톡 · 인스타)</button>' +
           '<button type="button" class="btn btn-outline" id="btn-copy">공유 멘트 복사</button>' +
           '<button type="button" class="btn btn-outline" id="btn-again">다시 처방받기</button>' +
       '</div>' +
@@ -391,13 +390,11 @@
 
     var btnSave = document.getElementById('btn-save');
     var btnShare = document.getElementById('btn-share');
-    var btnX = document.getElementById('btn-x');
     var btnCopy = document.getElementById('btn-copy');
     var btnAgain = document.getElementById('btn-again');
     var btnYear = document.getElementById('btn-year2027');
     if (btnSave) btnSave.addEventListener('click', onSaveClick);
     if (btnShare) btnShare.addEventListener('click', onShareClick);
-    if (btnX) btnX.addEventListener('click', onXClick);
     if (btnCopy) btnCopy.addEventListener('click', onCopyClick);
     if (btnAgain) btnAgain.addEventListener('click', showForm);
     if (btnYear) btnYear.addEventListener('click', function () { showYear2027(true); });
@@ -413,27 +410,28 @@
   }
 
   /* 파일 공유를 지원하지 않거나 거부(사용자 취소 AbortError 제외)됐을 때: 텍스트 공유 → 클립보드 복사 */
-  function shareTextFallback(text) {
+  function shareTextFallback(text, setStatusFn) {
+    var status = setStatusFn || setStatus;
     // 제목(title)을 따로 넘기면 공유 시트에서 제목이 본문 앞에 한 번 더 붙으므로
     // 완성된 본문 하나만 넘긴다 (본문 끝에 링크 포함).
     if (navigator.share) {
       try {
         var p = navigator.share({ text: text });
         if (p && typeof p.then === 'function') {
-          p.then(function () { setStatus('공유 창을 열었어요.'); })
+          p.then(function () { status('공유 창을 열었어요.'); })
             .catch(function (err) {
               if (isAbortError(err)) return;
               copyText(text)
-                .then(function () { setStatus('공유 창을 열 수 없어 멘트와 링크를 복사했어요.'); })
-                .catch(function () { setStatus('공유를 열지 못했어요. 공유 멘트 복사를 눌러 주세요.'); });
+                .then(function () { status('공유 창을 열 수 없어 멘트와 링크를 복사했어요.'); })
+                .catch(function () { status('공유를 열지 못했어요. 공유 멘트 복사를 눌러 주세요.'); });
             });
         }
         return;
       } catch (err) { /* 아래 복사로 폴백 */ }
     }
     copyText(text)
-      .then(function () { setStatus('이 브라우저는 공유 시트를 지원하지 않아 멘트와 링크를 복사했어요. 카톡·인스타에 붙여넣어 주세요.'); })
-      .catch(function () { setStatus('복사에 실패했어요. 공유 멘트를 길게 눌러 직접 복사해 주세요.'); });
+      .then(function () { status('이 브라우저는 공유 시트를 지원하지 않아 멘트와 링크를 복사했어요. 카톡·인스타·X에 붙여넣어 주세요.'); })
+      .catch(function () { status('복사에 실패했어요. 공유 멘트를 길게 눌러 직접 복사해 주세요.'); });
   }
 
   function onShareClick() {
@@ -445,7 +443,7 @@
     Card.exportPNG(currentModel)
       .then(function (out) {
         if (!out || !out.blob || typeof File !== 'function' || !navigator.share) {
-          shareTextFallback(text);
+          shareTextFallback(text, setStatus);
           return;
         }
         var file = new File([out.blob], out.filename, { type: 'image/png' });
@@ -454,7 +452,7 @@
           canFiles = !!(navigator.canShare && navigator.canShare({ files: [file] }));
         } catch (e) { canFiles = false; }
         if (!canFiles) {
-          shareTextFallback(text);
+          shareTextFallback(text, setStatus);
           return;
         }
         try {
@@ -462,50 +460,15 @@
             .then(function () { setStatus('처방전 이미지와 공유 멘트를 공유했어요.'); })
             .catch(function (err) {
               if (isAbortError(err)) { setStatus(''); return; }
-              shareTextFallback(text);
+              shareTextFallback(text, setStatus);
             });
         } catch (err) {
-          shareTextFallback(text);
+          shareTextFallback(text, setStatus);
         }
       })
       .catch(function () {
-        shareTextFallback(text);
+        shareTextFallback(text, setStatus);
       });
-  }
-
-  function isMobileBrowser() {
-    var ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
-    if (/Android|iPhone|iPad|iPod|Windows Phone|IEMobile|Opera Mini|Mobile/i.test(ua)) return true;
-    // iPadOS 13+ 데스크톱 UA
-    return /Macintosh/i.test(ua) && typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1;
-  }
-
-  /*
-   * X 공유 인텐트 열기.
-   * - x.com 도메인을 써야 모바일에서 X 앱 App Link(Universal Link)가 매칭된다.
-   * - 모바일은 사용자 클릭 핸들러 안에서 같은 창으로 바로 이동한다 (팝업 차단 없음, 앱 링크 유지).
-   * - 데스크톱은 새 창으로 연다.
-   */
-  function openXIntent(url, setStatusFn, okMessage) {
-    if (isMobileBrowser()) {
-      setStatusFn('X 앱으로 여는 중…');
-      window.location.href = url;
-      return;
-    }
-    var win = window.open(url, '_blank');
-    if (win) {
-      try { win.opener = null; } catch (e) {}
-      setStatusFn(okMessage);
-    } else {
-      window.location.href = url;
-    }
-  }
-
-  function onXClick() {
-    if (!currentModel) return;
-    var url = 'https://x.com/intent/tweet?text=' +
-      encodeURIComponent(shareFullText(currentModel.rx));
-    openXIntent(url, setStatus, 'X 공유 창을 열었어요.');
   }
 
   function onCopyClick() {
@@ -701,8 +664,8 @@
       '</article>' +
       '<p class="rx-status" id="yr-status" role="status" aria-live="polite"></p>' +
       '<div class="rx-actions">' +
+        '<button type="button" class="btn btn-outline" id="btn-yr-share">공유하기 (X · 카톡 · 인스타)</button>' +
         '<button type="button" class="btn btn-outline" id="btn-yr-copy">공유 멘트 복사</button>' +
-        '<button type="button" class="btn btn-outline" id="btn-yr-x">X로 공유</button>' +
         '<button type="button" class="btn btn-outline" id="btn-yr-back2">오늘의 처방전으로 돌아가기</button>' +
       '</div>' +
       '<p class="rx-disclaimer">2027 정미년 연간 소견서는 재미·참고를 위한 명리학 풀이이며 의학적·재정적 진단이 아닙니다. 생년월일·출생 시간·년/월/시주는 표시하지 않으며, 이름과 일주·기본 기운만 보여 줍니다. 월운은 절기월 기준이고 2027 정미년의 기운과 내 사주의 오행 관계를 근사 계산했습니다.</p>';
@@ -713,11 +676,11 @@
     var btnBack = document.getElementById('btn-yr-back');
     var btnBack2 = document.getElementById('btn-yr-back2');
     var btnCopy = document.getElementById('btn-yr-copy');
-    var btnX = document.getElementById('btn-yr-x');
+    var btnShare = document.getElementById('btn-yr-share');
     if (btnBack) btnBack.addEventListener('click', onYearBack);
     if (btnBack2) btnBack2.addEventListener('click', onYearBack);
     if (btnCopy) btnCopy.addEventListener('click', onYearCopyClick);
-    if (btnX) btnX.addEventListener('click', onYearXClick);
+    if (btnShare) btnShare.addEventListener('click', onYearShareClick);
   }
 
   function setYearStatus(text) {
@@ -740,11 +703,9 @@
       .catch(function () { setYearStatus('복사에 실패했어요. 브라우저 설정에서 클립보드를 허용해 주세요.'); });
   }
 
-  function onYearXClick() {
+  function onYearShareClick() {
     if (!currentYearReport) return;
-    var url = 'https://x.com/intent/tweet?text=' +
-      encodeURIComponent(Year.shareText(currentYearReport, SITE_URL));
-    openXIntent(url, setYearStatus, 'X 공유 창을 열었어요.');
+    shareTextFallback(Year.shareText(currentYearReport, SITE_URL), setYearStatus);
   }
 
   function pushYearHistory() {
