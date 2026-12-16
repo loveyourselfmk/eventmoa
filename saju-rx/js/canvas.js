@@ -16,7 +16,11 @@
 
   var W = 1080;
   var H = 1350;
-  var PAD = 72;
+  var PAD = 76;
+  // 둥근 모서리 크롭에 테두리·등록 마크가 잘리지 않도록 바깥 여백 확보
+  var FRAME_OUT = 46;               // 바깥 2px 테두리 중심선 (바깥 여백 44px)
+  var FRAME_IN = FRAME_OUT + 10;    // 안쪽 1px 테두리 중심선
+  var CROSS_IN = 26;                // 모서리 등록 마크(+) 중심
   var INK = '#111111';
   var PAPER = '#FFFFFF';
   var INK_2 = '#3b3b3b';
@@ -200,14 +204,14 @@
     function drawFrame() {
       ctx.strokeStyle = INK;
       ctx.lineWidth = 4; // CSS 2px
-      ctx.strokeRect(24, 24, W - 48, H - 48);
+      ctx.strokeRect(FRAME_OUT, FRAME_OUT, W - FRAME_OUT * 2, H - FRAME_OUT * 2);
       ctx.lineWidth = LW; // CSS 1px
-      ctx.strokeRect(34, 34, W - 68, H - 68);
+      ctx.strokeRect(FRAME_IN, FRAME_IN, W - FRAME_IN * 2, H - FRAME_IN * 2);
 
       ctx.lineWidth = LW;
       for (var i = 0; i < 4; i++) {
-        var mx = i % 2 === 0 ? 11 : W - 11;
-        var my = i < 2 ? 11 : H - 11;
+        var mx = i % 2 === 0 ? CROSS_IN : W - CROSS_IN;
+        var my = i < 2 ? CROSS_IN : H - CROSS_IN;
         ctx.beginPath();
         ctx.moveTo(mx - 6, my);
         ctx.lineTo(mx + 6, my);
@@ -224,13 +228,13 @@
       ctx.lineWidth = LW;
       ctx.setLineDash([9, 7]);
       ctx.beginPath();
-      ctx.moveTo(24, y);
-      ctx.lineTo(W - 24, y);
+      ctx.moveTo(FRAME_OUT, y);
+      ctx.lineTo(W - FRAME_OUT, y);
       ctx.stroke();
       ctx.setLineDash([]);
 
       var r = 7;
-      [24, W - 24].forEach(function (cx, idx) {
+      [FRAME_OUT, W - FRAME_OUT].forEach(function (cx, idx) {
         // 프레임 선을 지우는 흰 원
         ctx.beginPath();
         ctx.arc(cx, y, 8.5, 0, Math.PI * 2);
@@ -313,7 +317,7 @@
     var stateY = stateX < x0 + bigW + 20 ? y : y + 4;
     box(stateX, stateY, stateW, 56, PAPER, INK);
     txt(stateText, stateX + 22, stateY + 15, f(700, 24), INK, 'left');
-    y += 66;
+    y += 80;
 
     // 날짜 + 이름 (이름 미입력 시 '익명') — 생년월일·출생 시각은 표시하지 않는다
     txt(rx.dateDot + ' ' + rx.weekdayKo + '  ·  이름 ' + (name || '익명'), x0, y, f(500, 26), SOFT, 'left');
@@ -529,7 +533,7 @@
       rowTop += rowHeights[ri];
     }
 
-    y = tableBottom + 12;
+    y = tableBottom + 18;
     tear(y);
 
     // 2027 정미년 한 줄 (아래 서명란이나 도장을 침범하지 않을 만큼만, 넘치면 한 줄로 자른다)
