@@ -534,8 +534,8 @@
     var valueX = colX + VAL_PAD_L;
     var valueW = x1 - VAL_PAD_R - valueX;
 
-    var ROW_H = 42;
-    var ITEM_ROW_H = 70;
+    var ROW_H = 40;
+    var ITEM_ROW_H = 68;
     var ITEM_LINE_GAP = 8;   // 05 행 제목 잉크와 설명 잉크 사이 간격
     var tableTop = y + titleInk.h + TABLE_GAP;
     var rowHeights = [];
@@ -642,9 +642,9 @@
     function yrNeed(gapLabel, gapText, lineH) {
       return gapLabel + gapText + (yrLines.length - 1) * lineH + 17;
     }
-    if (YR_LABEL_TOP + yrNeed(yrGapLabel, yrGapText, yrLineH) > footInkTop - 12) {
-      yrGapLabel = 17;
-      yrGapText = 21;
+    if (YR_LABEL_TOP + yrNeed(yrGapLabel, yrGapText, yrLineH) > footInkTop - 14) {
+      yrGapLabel = 19;
+      yrGapText = 26;
       yrLineH = 21;
     }
     while (yrLineH > 18 && YR_LABEL_TOP + yrNeed(yrGapLabel, yrGapText, yrLineH) > footInkTop - 8) {

@@ -748,7 +748,7 @@
       ok(canvasSrc.indexOf('var stampCy = Math.min((y + footInkTop) / 2, footInkTop - 34 - STAMP_SIZE / 2 - 3);') !== -1, '도장 세로 좌표 — 점선/푸터 중앙 + 주소 줄 최소 여백');
       ok(canvasSrc.indexOf('drawStamp(x1 - STAMP_SIZE / 2, stampCy)') !== -1, '도장 중심');
       ok(canvasSrc.indexOf('var STAMP_SIZE = 58;') !== -1, '도장 한 변 58px');
-      ok(canvasSrc.indexOf('var ROW_H = 42;') !== -1 && canvasSrc.indexOf('var ITEM_ROW_H = 70;') !== -1, '처방 표 행 높이 — 점선 아래 여백 확보');
+      ok(canvasSrc.indexOf('var ROW_H = 40;') !== -1 && canvasSrc.indexOf('var ITEM_ROW_H = 68;') !== -1, '처방 표 행 높이 — 점선 아래 여백 확보');
       ok(canvasSrc.indexOf('var TABLE_GAP = 16;') !== -1, '표 위아래 공백 16px');
     });
     test('2027 예고 — 라벨·요약·설명 전문, 오행 개수·비율 문구 없음', function () {
