@@ -856,7 +856,7 @@ select {
   content: '';
   position: absolute;
   left: 0;
-  top: 0.68em;
+  top: 0.775em;
   width: 7px;
   height: 1px;
   background: var(--ink);

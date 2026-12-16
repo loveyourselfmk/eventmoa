@@ -36,7 +36,7 @@
 5. **처방전 이미지 저장 (PNG)** — HTML5 `<canvas>`로 1080×1350(4:5) 화이트+블랙 1px 선 처방전을 그려 다운로드. 오늘 날짜·일진·처방 번호·이름(닉네임 또는 익명)·일주·일간·럭키 아이템·처방 5가지가 들어가며, 생년월일·출생 시간은 포함하지 않습니다
 6. **공유**
    - **X(트위터) 공유** — `https://x.com/intent/tweet?text=...&url=...` (모바일은 클릭 핸들러에서 같은 창으로 바로 이동해 X 앱 App Link를 열고, 데스크톱은 새 창으로 열기)
-   - **공유하기 (카톡·인스타)** — `navigator.share({ text })`로 폰 기본 공유 시트 호출(제목을 따로 넘기지 않아 제목이 두 번 붙지 않음), 미지원 브라우저는 멘트+URL 클립보드 복사(`navigator.clipboard` → `execCommand('copy')` 폴백)
+   - **공유하기 (카톡·인스타)** — 처방전 PNG(`사주개운처방전_YYYY-MM-DD.png`) `File`과 공유 멘트를 함께 `navigator.share({ files, text })`로 공유. `navigator.canShare({ files })`가 거짓이거나 파일 공유가 거부(사용자 취소 `AbortError` 제외)되면 `navigator.share({ text })` → 멘트+URL 클립보드 복사(`navigator.clipboard` → `execCommand('copy')` 폴백) 순으로 넘어간다. 제목은 따로 넘기지 않아 제목이 두 번 붙지 않는다
    - **공유 멘트 복사** — 오늘 결과가 자동으로 채워진 멘트+링크 복사
    - 공유 멘트 형식:
      ```
@@ -65,6 +65,7 @@ css/style.css         화이트+블랙 모노톤 에디토리얼 스타일
 js/manseryeok.js      만세력 계산 (연·월·일·시주, 오행)
 js/prescriptions.js   일진 관계 분석 + 데일리 처방 문장/풀 생성
 js/canvas.js          처방전 PNG 카드 렌더링·다운로드
+assets/og-card.png   X·카톡 링크 미리보기 OG 이미지 (1200×630, 개인정보 없음)
 js/app.js             DOM 조립, localStorage, 날짜 변경 감지
 tests/suite.js        단위 테스트 (일주·원국·절기 경계·시주·일진·매일 변화)
 tests/run.mjs         Node.js 테스트 실행기

@@ -397,7 +397,7 @@
       ctx.font = lFont;
       elLX += elDot + 6 + Math.ceil(ctx.measureText(lLabel).width) + 20;
     }
-    y += 24;
+    y += 28;
     tear(y);
     y += 20;
 
@@ -449,16 +449,19 @@
     function drawBullets(items, bx, bw, startY) {
       var cy = startY;
       for (var i = 0; i < items.length; i++) {
-        // 대시
+        var bulletFont = f(600, 23);
+        ctx.font = bulletFont;
+        var lines = wrapLines(ctx, items[i], bw - 24, 1);
+        var lineText = lines[0] || '';
+        // 글자 잉크의 세로 중앙 = 대시의 세로 중앙 (텍스트 바닥에 처지지 않는다)
+        var midY = cy + 10;
         ctx.strokeStyle = INK;
         ctx.lineWidth = LW;
         ctx.beginPath();
-        ctx.moveTo(bx, cy + 17);
-        ctx.lineTo(bx + 13, cy + 17);
+        ctx.moveTo(bx, midY);
+        ctx.lineTo(bx + 13, midY);
         ctx.stroke();
-        ctx.font = f(600, 23);
-        var lines = wrapLines(ctx, items[i], bw - 24, 1);
-        txt(lines[0] || '', bx + 24, cy, f(600, 23), INK, 'left');
+        txtMid(lineText, bx + 24, midY, bulletFont, INK, 'left');
         cy += 35;
       }
       return cy;
@@ -475,7 +478,7 @@
     ctx.lineTo(midX, doEnd - 4);
     ctx.stroke();
 
-    y = doEnd + 12;
+    y = doEnd + 8;
     hr(y);
     y += 24;
 
@@ -600,9 +603,11 @@
     }
 
     /* 7. 푸터 (아래 고정) + 하단 서명란 도장(開運處方) */
-    var footY = H - PAD - 22;
-    drawStamp(x1 - 33, footY - 46);
-    txt('처방 발행', x1 - 66 - 18, footY - 46 - 10, f(600, 15), FAINT, 'right');
+    // 푸터 잉크 하단이 안쪽 프레임 위로 16px, 도장은 절취 점선 아래~푸터 위 사이에 놓는다
+    var footY = H - PAD - 13;
+    var stampCy = H - PAD - 73;
+    drawStamp(x1 - 33, stampCy);
+    txt('처방 발행', x1 - 66 - 18, stampCy - 10, f(600, 15), FAINT, 'right');
     var footText = '재미·참고용 명리학 풀이';
     txt(footText, x0, footY, f(500, 18), MUTED, 'left');
     txt('eventmoa.pe.kr/saju-rx', x1, footY + 1, f(500, 17).replace(STACK, MONO), FAINT, 'right');

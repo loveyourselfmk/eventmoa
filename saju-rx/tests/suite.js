@@ -502,7 +502,34 @@
       ok(appSrc.indexOf('function isMobileBrowser') !== -1 && appSrc.indexOf('window.location.href = url') !== -1, '모바일 직접 이동');
       ok(appSrc.indexOf('openXIntent(url') !== -1, 'X 열기 헬퍼를 클릭 핸들러에서 호출');
       ok(appSrc.indexOf('SHARE_TITLE') === -1, '공유 시트 제목(title) 상수 제거');
-      ok(appSrc.indexOf('navigator.share({ text: text })') !== -1, 'navigator.share는 제목 없이 text만 전달');
+      ok(appSrc.indexOf('navigator.share({ text: text })') !== -1, '텍스트 공유 폴백은 제목 없이 text만 전달');
+    });
+    test('공유하기 — 처방전 PNG 파일 + 멘트 함께 공유, 미지원·거부 시 폴백', function () {
+      ok(appSrc.indexOf('Card.exportPNG(currentModel)') !== -1, '공유 시 PNG 생성');
+      ok(appSrc.indexOf("new File([out.blob], out.filename, { type: 'image/png' })") !== -1, 'PNG File 객체');
+      ok(appSrc.indexOf('navigator.canShare({ files: [file] })') !== -1, 'canShare 파일 지원 확인');
+      ok(appSrc.indexOf('navigator.share({ files: [file], text: text })') !== -1, '파일+텍스트 동시 공유');
+      ok(appSrc.indexOf('function isAbortError') !== -1 && appSrc.indexOf("err.name === 'AbortError'") !== -1, '사용자 취소 AbortError 구분');
+      ok(appSrc.indexOf('function shareTextFallback') !== -1 && appSrc.indexOf('shareTextFallback(text)') !== -1, '텍스트 공유→복사 폴백');
+      ok(appSrc.indexOf('copyText(text)') !== -1, '클립보드 복사 폴백');
+    });
+    test('PNG 금기·복약 불릿 — 대시가 글자 잉크 세로 중앙', function () {
+      ok(canvasSrc.indexOf('var midY = cy + 10;') !== -1, '대시·텍스트 공통 중앙 y');
+      ok(/moveTo\(bx, midY\)/.test(canvasSrc) && /lineTo\(bx \+ 13, midY\)/.test(canvasSrc), '대시 중심 = midY');
+      ok(canvasSrc.indexOf('txtMid(lineText, bx + 24, midY, bulletFont') !== -1, '텍스트도 잉크 중앙 midY');
+      ok(canvasSrc.indexOf('cy + 17') === -1, '바닥 고정 대시 제거');
+      ok(cssSrc.indexOf('top: 0.775em') !== -1, '웹 불릿 세로 중앙');
+    });
+    test('PNG 하단 여백 — 절취 점선·도장·푸터 간격', function () {
+      ok(canvasSrc.indexOf('var footY = H - PAD - 13;') !== -1, '푸터를 안쪽 프레임 16px 위로');
+      ok(canvasSrc.indexOf('var stampCy = H - PAD - 73;') !== -1, '도장을 점선·푸터 사이 중앙에');
+      ok(canvasSrc.indexOf('drawStamp(x1 - 33, stampCy)') !== -1, '도장 중심');
+    });
+    test('OG 이미지·메타태그 — X/카톡 링크 미리보기', function () {
+      ok(htmlSrc.indexOf('property="og:image" content="https://eventmoa.pe.kr/saju-rx/assets/og-card.png"') !== -1, 'og:image');
+      ok(htmlSrc.indexOf('name="twitter:card" content="summary_large_image"') !== -1, 'twitter:card large');
+      ok(htmlSrc.indexOf('name="twitter:title"') !== -1 && htmlSrc.indexOf('name="twitter:description"') !== -1 && htmlSrc.indexOf('name="twitter:image" content="https://eventmoa.pe.kr/saju-rx/assets/og-card.png"') !== -1, 'twitter 메타');
+      ok(htmlSrc.indexOf('property="og:title"') !== -1 && htmlSrc.indexOf('property="og:description"') !== -1 && htmlSrc.indexOf('property="og:url"') !== -1, 'og 메타');
     });
   }
 

@@ -408,18 +408,21 @@
     if (status) status.textContent = text;
   }
 
-  function onShareClick() {
-    if (!currentModel) return;
+  function isAbortError(err) {
+    return !!(err && err.name === 'AbortError');
+  }
+
+  /* 파일 공유를 지원하지 않거나 거부(사용자 취소 AbortError 제외)됐을 때: 텍스트 공유 → 클립보드 복사 */
+  function shareTextFallback(text) {
     // 제목(title)을 따로 넘기면 공유 시트에서 제목이 본문 앞에 한 번 더 붙으므로
     // 완성된 본문 하나만 넘긴다 (본문 끝에 링크 포함).
-    var text = shareFullText(currentModel.rx);
     if (navigator.share) {
       try {
         var p = navigator.share({ text: text });
         if (p && typeof p.then === 'function') {
           p.then(function () { setStatus('공유 창을 열었어요.'); })
             .catch(function (err) {
-              if (err && err.name === 'AbortError') return;
+              if (isAbortError(err)) return;
               copyText(text)
                 .then(function () { setStatus('공유 창을 열 수 없어 멘트와 링크를 복사했어요.'); })
                 .catch(function () { setStatus('공유를 열지 못했어요. 공유 멘트 복사를 눌러 주세요.'); });
@@ -431,6 +434,43 @@
     copyText(text)
       .then(function () { setStatus('이 브라우저는 공유 시트를 지원하지 않아 멘트와 링크를 복사했어요. 카톡·인스타에 붙여넣어 주세요.'); })
       .catch(function () { setStatus('복사에 실패했어요. 공유 멘트를 길게 눌러 직접 복사해 주세요.'); });
+  }
+
+  function onShareClick() {
+    if (!currentModel) return;
+    var text = shareFullText(currentModel.rx);
+    setStatus('공유할 처방전 이미지를 준비하는 중…');
+
+    // 처방전 PNG 파일 + 공유 멘트를 함께 공유하고, 미지원·거부 시 텍스트 공유 → 클립보드 복사 순으로 넘어간다.
+    Card.exportPNG(currentModel)
+      .then(function (out) {
+        if (!out || !out.blob || typeof File !== 'function' || !navigator.share) {
+          shareTextFallback(text);
+          return;
+        }
+        var file = new File([out.blob], out.filename, { type: 'image/png' });
+        var canFiles = false;
+        try {
+          canFiles = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+        } catch (e) { canFiles = false; }
+        if (!canFiles) {
+          shareTextFallback(text);
+          return;
+        }
+        try {
+          navigator.share({ files: [file], text: text })
+            .then(function () { setStatus('처방전 이미지와 공유 멘트를 공유했어요.'); })
+            .catch(function (err) {
+              if (isAbortError(err)) { setStatus(''); return; }
+              shareTextFallback(text);
+            });
+        } catch (err) {
+          shareTextFallback(text);
+        }
+      })
+      .catch(function () {
+        shareTextFallback(text);
+      });
   }
 
   function isMobileBrowser() {
