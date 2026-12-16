@@ -8,6 +8,10 @@
   --faint: #8a8a8a;
   --line: #111111;
   --hair: #d9d9d9;
+  /* 처방 5 보충 설명 — 연회색 바탕 + 또렷한 글자 (그라데이션 없음) */
+  --note-bg: #f4f4f6;
+  --note-ink: #333336;
+  --label-ink: #4a4a4f;
   /* 오행 5색 포인트 — 차분한 톤다운 (js/manseryeok.js ELEMENT_COLOR 와 같은 값) */
   --el-wood: #2E6F40;
   --el-fire: #C84B31;
@@ -1018,7 +1022,8 @@ select {
   padding-top: 3px;
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--faint);
+  font-weight: 600;
+  color: var(--label-ink);
 }
 
 .rx-item-label {
@@ -1026,7 +1031,7 @@ select {
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--muted);
+  color: var(--note-ink);
 }
 
 .rx-item-main {
@@ -1046,14 +1051,18 @@ select {
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0;
-  color: var(--muted);
+  color: var(--label-ink);
 }
 
+/* 보충 설명 — 본문 값과 구분되는 연회색 박스 + 왼쪽 2px 포인트 선 */
 .rx-item-why {
-  margin: 6px 0 0;
+  margin: 10px 0 0;
+  padding: 9px 12px 10px;
+  border-left: 2px solid var(--ink);
+  background: var(--note-bg);
   font-size: 13.5px;
-  line-height: 1.62;
-  color: var(--muted);
+  line-height: 1.68;
+  color: var(--note-ink);
 }
 
 /* 2027 정미년 */
@@ -1384,17 +1393,16 @@ select {
 .yr-area-diag,
 .yr-area-rx {
   margin: 0;
+  padding: 9px 12px 10px;
+  border-left: 2px solid var(--ink);
+  background: var(--note-bg);
   font-size: 14.5px;
   line-height: 1.7;
-}
-
-.yr-area-diag {
-  color: var(--ink);
+  color: var(--note-ink);
 }
 
 .yr-area-rx {
   margin-top: 8px;
-  color: var(--ink-2);
 }
 
 .yr-tag {
