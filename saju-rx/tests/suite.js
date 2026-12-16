@@ -292,8 +292,9 @@
     ok(/해요/.test(rx1.flowLine), rx1.flowLine);
     ok(rx1.luckyItemSub.indexOf('처방') !== -1, rx1.luckyItemSub);
     ok(rx1.prescriptions[0].why.indexOf('채워 주는 색') !== -1, rx1.prescriptions[0].why);
-    ok(rx1.avoid.some(function (x) { return x.indexOf('금기') !== -1; }), rx1.avoid.join(','));
-    ok(rx1.push.some(function (x) { return /1건|1통|발송|제출|작성|기록|복용|이행|유지|확인/.test(x); }), rx1.push.join(','));
+    ok(rx1.avoid.every(function (x) { return /(않기|피하기|미루기)$/.test(x); }), rx1.avoid.join(','));
+    ok(rx1.push.every(function (x) { return /기$/.test(x); }), rx1.push.join(','));
+    ok(!/1건|1통/.test(rx1.push.concat(rx1.avoid).join(' ')), rx1.push.concat(rx1.avoid).join(' '));
   });
   test('오늘 처방 문장에 어려운 명리 용어 잔존 없음', function () {
     var all = [rx1.condition, rx1.flowLine, rx1.luckyItemSub]
@@ -302,6 +303,26 @@
       .join(' ');
     ok(!/생\(生\)|극\(克\)|충\(沖\)|합\(合\)|수리|십성|일간|원국|기력|유지 용법/.test(all), all);
     ok(all.indexOf('undefined') === -1, all);
+  });
+  test('처방 항목 설명 — 이유만 남기고 권유 꼬리 문장 없음', function () {
+    // 사용자 지적: "오늘 하루 한 번 따라 해 보세요"처럼 이유 뒤에 행동을 재촉하는 문장은 붙이지 않는다
+    for (var i = 0; i < 60; i++) {
+      var dt = new Date(Date.UTC(2026, 11, 16) + i * 86400000);
+      var r = Rx.build(natal, Man.dayInfo(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate()));
+      var why = r.prescriptions.map(function (p) { return p.why; }).join(' ');
+      ok(!/해 보세요|따라 해|실천해|꼭 지켜/.test(why), why);
+    }
+    eq(rx1.prescriptions[3].why, '부족한 나무 기운을 직접 채워 주는 행동이에요.');
+    ok(rx1.luckyItemSub.indexOf('처방') !== -1, rx1.luckyItemSub);
+  });
+  test('개운 습관 문구 — 처방 차트 용어·딱딱한 한자어 없음', function () {
+    var all = ['木', '火', '土', '金', '水'].map(function (el) { return Rx.HABITS[el].join(' | '); }).join(' | ');
+    ok(!/복용|섭취|착용|개방|조사|완청|열람|폐기|이완|보행|1일 1회|1건|1잔|1컵/.test(all), all);
+    ok(Rx.HABITS['金'].indexOf('흰 옷 입고 나가 보기') !== -1, Rx.HABITS['金'].join(','));
+    ['木', '火', '土', '金', '水'].forEach(function (el) {
+      eq(Rx.HABITS[el].length, 5, el);
+      Rx.HABITS[el].forEach(function (h) { ok(h.length >= 8, el + ' ' + h); });
+    });
   });
 
   console.log('\n[10] 2027 정미년 신년사주');
@@ -327,6 +348,21 @@
   test('원국 지지 午 → 未와 잘 어울리는 플래그, 원국 지지 글자 비노출', function () {
     ok(yr.relation.flags.join(' ').indexOf('잘 어울') !== -1, yr.relation.flags.join(' '));
     ok(yr.relation.text.indexOf('午') === -1, '원국 지지 글자 노출');
+  });
+  test('2027 기운 설명·월운 제목 — 자연스러운 문장', function () {
+    ok(yr.relation.text.indexOf('쪽이 힘을 받고') !== -1, yr.relation.text);
+    ok(yr.relation.text.indexOf('쪽을 키워') === -1, yr.relation.text);
+    ok(yr.relation.stemMeaning.indexOf('규칙과 맡은 자리') !== -1, yr.relation.stemMeaning);
+    yr.allMonths.forEach(function (m) {
+      ok(m.title.indexOf('기운이 좋은 달') === -1, m.title);
+      ok(/달$/.test(m.title), m.title);
+    });
+    ok(!/辰月|午月/.test(yr.halves[0].text + yr.halves[1].text), '반기 문장에 한자 월 표기 없음');
+  });
+  test('연간 처방 항목 설명 — 이유만 남기고 권유 꼬리 없음', function () {
+    var why = yr.guide.prescriptions.map(function (p) { return p.why; }).join(' ');
+    ok(!/해 보세요|따라 해|실천해|꼭 지켜/.test(why), why);
+    ok(/행동이에요\.$/.test(yr.guide.prescriptions[3].why), yr.guide.prescriptions[3].why);
   });
   test('오행 결핍·원국 과열 계산', function () {
     eq(yr.guide.el, '木');

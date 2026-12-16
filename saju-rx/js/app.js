@@ -178,7 +178,7 @@
     showResult(true);
     if (!saved) {
       var st = document.getElementById('rx-status');
-      if (st) st.textContent = '브라우저 저장이 막혀 있어 이번 화면에만 처방이 보여요.';
+      if (st) st.textContent = '브라우저 저장이 막혀 있어 이번 화면에서만 처방이 보여요.';
     }
   });
 
@@ -317,7 +317,7 @@
 
         '<section class="quick" aria-label="오늘의 처방 요약">' +
           '<div class="quick-cell">' +
-            '<p class="label">처방 컬러 (1일 상시)</p>' +
+            '<p class="label">처방 컬러 (하루 종일)</p>' +
             '<div class="color-line"><span class="swatch" style="background:' + rx.color.hex + '" aria-hidden="true"></span><span>' + esc(rx.color.name) + '</span></div>' +
             '<p class="sub mono">' + esc(rx.color.hex) + '</p>' +
           '</div>' +
@@ -329,7 +329,7 @@
           '<div class="quick-cell">' +
             '<p class="label">용법·용량 · 숫자/방위</p>' +
             '<p class="quick-main">' + esc(rx.luckyNumber) + ' · ' + esc(rx.direction) + '</p>' +
-            '<p class="sub">오늘의 용량과 방향</p>' +
+            '<p class="sub">오늘의 숫자와 방향</p>' +
           '</div>' +
         '</section>' +
 
@@ -350,7 +350,7 @@
             '<p class="h2-meta">일주 ' + natal.dayPillarHanja + ' · 나를 나타내는 기운 ' + natal.dayMaster.label + '</p>' +
           '</div>' +
           elementsHtml(natal, rx.lackEl) +
-          '<p class="lack-line">내 사주에서 가장 부족한 기운은 <strong data-el="' + rx.lackEl + '">' + esc(rx.lackText) + '</strong> (' + natal.counts[rx.lackEl] + '/' + natal.total + '글자, ' + natal.percents[rx.lackEl] + '%)이에요. ' + esc(rx.elementInfo.lackNote) + ' 오늘의 처방은 이 기운을 채우도록 맞췄어요.</p>' +
+          '<p class="lack-line">가장 부족한 기운은 <strong data-el="' + rx.lackEl + '">' + esc(rx.lackText) + '</strong>, ' + natal.total + '글자 중 ' + natal.counts[rx.lackEl] + '글자(' + natal.percents[rx.lackEl] + '%)예요. ' + esc(rx.elementInfo.lackNote) + ' 그래서 오늘의 처방은 이 기운을 채우는 쪽으로 맞췄어요.</p>' +
         '</section>' +
 
         '<section class="rx-five" aria-label="오늘의 처방 다섯 가지">' +
@@ -634,7 +634,7 @@
           '<p class="yr-relation">' + esc(r.text) + '</p>' +
           '<div class="yr-facts">' +
             '<div class="yr-fact"><span class="yr-fact-k">2027 하늘 기운 (丁·불)</span><span class="yr-fact-v">' + esc(r.stemMeaning) + '</span><span class="yr-fact-s">올해 새로 들어오는 기운이에요</span></div>' +
-            '<div class="yr-fact"><span class="yr-fact-k">2027 땅 기운 (未·흙)</span><span class="yr-fact-v">' + esc(r.branchMeaning) + '</span><span class="yr-fact-s">올해 새로 들어오는 기운이에요</span></div>' +
+            '<div class="yr-fact"><span class="yr-fact-k">2027 땅 기운 (未·흙)</span><span class="yr-fact-v">' + esc(r.branchMeaning) + '</span><span class="yr-fact-s">올해 자리를 잡아 주는 기운이에요</span></div>' +
             '<div class="yr-fact" data-el="' + lackEl + '"><span class="yr-fact-k">내 사주에 부족한 기운</span><span class="yr-fact-v"><i class="dot" data-el="' + lackEl + '" aria-hidden="true"></i>' + esc(lackLabel) + ' ' + natal.counts[lackEl] + '/' + natal.total + '</span><span class="yr-fact-s">2027년에 가장 먼저 채울 기운</span></div>' +
           '</div>' +
           elementsHtml(natal, lackEl, 'elements--yr') +
