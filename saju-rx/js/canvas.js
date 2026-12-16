@@ -441,42 +441,95 @@
     hr(y);
     y += 24;
 
-    /* 6. 오늘의 처방 5 */
+    /* 6. 오늘의 처방 5 — 라벨 칸 회색 바탕의 처방전 표 */
     txt('오늘의 처방 5', x0, y, f(800, 30), INK, 'left');
     y += 44;
 
-    var labelX = x0 + 48;
-    var valueX = x0 + 214;
-    var valueW = x1 - valueX;
+    var TABLE_BG = '#F4F4F6';
+    var TABLE_LINE = '#D4D4D8';
+    var TABLE_HAIR = '#DCDCE0';
+    var CELL_PAD_L = 20;
+    var CELL_PAD_R = 24;
+    var NUM_COL = 24;       // 01~05 번호 자리
+    var NUM_GAP = 14;
+    var VAL_PAD_L = 30;     // 라벨 열과 값 열 사이 안쪽 여백
+    var VAL_PAD_R = 24;
 
+    // 가장 긴 라벨 기준으로 라벨 열 너비를 잡아 라벨과 값이 붙지 않게 한다
+    ctx.font = f(600, 19);
+    var labelMaxW = 0;
+    for (var lmi = 0; lmi < rx.prescriptions.length; lmi++) {
+      var lw = ctx.measureText(rx.prescriptions[lmi].label).width;
+      if (lw > labelMaxW) labelMaxW = lw;
+    }
+    var labelColW = Math.ceil((CELL_PAD_L + NUM_COL + NUM_GAP + labelMaxW + CELL_PAD_R) / 2) * 2;
+    var colX = x0 + labelColW;
+    var labelTextX = x0 + CELL_PAD_L + NUM_COL + NUM_GAP;
+    var valueX = colX + VAL_PAD_L;
+    var valueW = x1 - VAL_PAD_R - valueX;
+
+    var ROW_H = 48;
+    var ITEM_ROW_H = 78;
+    var tableTop = y;
+    var rowHeights = [];
+    var tableH = 0;
+    for (var thi = 0; thi < rx.prescriptions.length; thi++) {
+      var rh = rx.prescriptions[thi].key === 'item' ? ITEM_ROW_H : ROW_H;
+      rowHeights.push(rh);
+      tableH += rh;
+    }
+    var tableBottom = tableTop + tableH;
+
+    // 왼쪽 라벨 칸 연회색 바탕
+    ctx.fillStyle = TABLE_BG;
+    ctx.fillRect(x0, tableTop, labelColW, tableH);
+
+    // 행 구분선
+    ctx.strokeStyle = TABLE_HAIR;
+    ctx.lineWidth = LW;
+    var lineY = tableTop;
+    for (var sri = 0; sri < rowHeights.length - 1; sri++) {
+      lineY += rowHeights[sri];
+      ctx.beginPath();
+      ctx.moveTo(x0, lineY);
+      ctx.lineTo(x1, lineY);
+      ctx.stroke();
+    }
+
+    // 열 구분선 + 외곽 1px 표 테두리
+    ctx.strokeStyle = TABLE_LINE;
+    ctx.beginPath();
+    ctx.moveTo(colX, tableTop);
+    ctx.lineTo(colX, tableBottom);
+    ctx.stroke();
+    ctx.strokeRect(x0 + LW / 2, tableTop + LW / 2, cw - LW, tableH - LW);
+
+    // 행 내용
+    var rowTop = tableTop;
     for (var ri = 0; ri < rx.prescriptions.length; ri++) {
       var p = rx.prescriptions[ri];
-      var rowTop = y;
-      txt(p.no, x0, rowTop + 3, f(500, 18).replace(STACK, MONO), FAINT, 'left');
-      txt(p.label, labelX, rowTop + 1, f(600, 19), MUTED, 'left');
+      txt(p.no, x0 + CELL_PAD_L, rowTop + 15, f(500, 18).replace(STACK, MONO), FAINT, 'left');
+      txt(p.label, labelTextX, rowTop + 14, f(600, 19), MUTED, 'left');
 
       if (p.swatch) {
-        box(valueX, rowTop + 2, 24, 24, p.swatch, INK);
-        txt(p.main + '  ' + p.sub, valueX + 36, rowTop, f(700, 24), INK, 'left');
-        y = rowTop + 36;
+        box(valueX, rowTop + 12, 24, 24, p.swatch, INK);
+        txt(p.main + '  ' + p.sub, valueX + 36, rowTop + 12, f(700, 24), INK, 'left');
       } else if (p.key === 'item') {
         ctx.font = f(700, 24);
         var mainLines = wrapLines(ctx, p.main, valueW, 1);
-        txt(mainLines[0] || '', valueX, rowTop, f(700, 24), INK, 'left');
+        txt(mainLines[0] || '', valueX, rowTop + 12, f(700, 24), INK, 'left');
         ctx.font = f(400, 19);
         var whyLines = wrapLines(ctx, p.why, valueW, 1);
-        txt(whyLines[0] || '', valueX, rowTop + 32, f(400, 19), MUTED, 'left');
-        y = rowTop + 32 + 28;
+        txt(whyLines[0] || '', valueX, rowTop + 44, f(400, 19), MUTED, 'left');
       } else {
         ctx.font = f(700, 24);
         var lines = wrapLines(ctx, p.main, valueW, 1);
-        txt(lines[0] || '', valueX, rowTop, f(700, 24), INK, 'left');
-        y = rowTop + 36;
+        txt(lines[0] || '', valueX, rowTop + 12, f(700, 24), INK, 'left');
       }
-      if (ri < rx.prescriptions.length - 1) y += 11;
+      rowTop += rowHeights[ri];
     }
 
-    y += 12;
+    y = tableBottom + 12;
     tear(y);
 
     // 2027 정미년 한 줄 (아래 서명란이나 도장을 침범하지 않을 만큼만, 넘치면 한 줄로 자른다)
