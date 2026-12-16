@@ -389,6 +389,43 @@
       ok(js.indexOf('undefined') === -1 && js.indexOf('NaN') === -1, dateStr);
     }
   });
+  test('학생·성인 공용 3영역 라벨 — 일 · 진로', function () {
+    deepEq(yr.areas.map(function (a) { return a.label; }), ['재물', '일 · 진로', '관계 · 건강']);
+    for (var i = 0; i < 10; i++) {
+      var dt = new Date(Date.UTC(1994, 0, 10) + i * 86400000);
+      var dateStr = dt.getUTCFullYear() + '-' + ('0' + (dt.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + dt.getUTCDate()).slice(-2);
+      var n = Man.calculate({ birthDate: dateStr, timeKey: 'unknown' });
+      eq(Y.build(n).areas[1].label, '일 · 진로', dateStr);
+    }
+  });
+  test('직장인 전용 어휘 없음 — 신년사주·오늘의 처방 문구 전부', function () {
+    var banned = /업무|회사|직장|이직|승진|야근|출근|연봉|보고서|결재|거래처|동업|보증/;
+    function collect(r) {
+      return [r.keyword, r.structure, r.oneLine, r.relation.text, r.relation.stemMeaning, r.relation.branchMeaning]
+        .concat(r.areas.map(function (a) { return a.label + ' ' + a.diagnosis + ' ' + a.prescription; }))
+        .concat(r.halves.map(function (h) { return h.text; }))
+        .concat(r.months.map(function (m) { return m.title + ' ' + m.text; }))
+        .concat(r.allMonths.map(function (m) { return m.title + ' ' + m.text; }))
+        .concat(r.guide.prescriptions.map(function (p) { return p.main + ' ' + p.why; }))
+        .join(' ');
+    }
+    var blob = collect(yr);
+    for (var i = 0; i < 10; i++) {
+      var dt = new Date(Date.UTC(1994, 0, 10) + i * 86400000);
+      var dateStr = dt.getUTCFullYear() + '-' + ('0' + (dt.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + dt.getUTCDate()).slice(-2);
+      blob += ' ' + collect(Y.build(Man.calculate({ birthDate: dateStr, timeKey: 'unknown' })));
+    }
+    var hit = blob.match(banned);
+    ok(!hit, '직장인 전용 어휘: ' + (hit && hit[0]));
+    var rxAll = [];
+    for (var j = 0; j < 60; j++) {
+      var d2 = new Date(Date.UTC(2026, 11, 16) + j * 86400000);
+      var rx = Rx.build(natal, Man.dayInfo(d2.getUTCFullYear(), d2.getUTCMonth() + 1, d2.getUTCDate()));
+      rxAll.push([rx.condition, rx.flowLine].concat(rx.push).concat(rx.avoid).join(' '));
+    }
+    var hit2 = rxAll.join(' ').match(banned);
+    ok(!hit2, '오늘의 처방 직장인 전용 어휘: ' + (hit2 && hit2[0]));
+  });
 
   console.log('\n[8] 처방전 디테일 — 테두리·스탬프·바코드·이름 표기');
   var Card = root.SajuRx && root.SajuRx.Card;
@@ -479,6 +516,26 @@
         ok(s.indexOf('1994-01-19') === -1, '1994-01-19 잔존');
         ok(s.indexOf('민경') === -1, '민경 잔존');
       });
+    });
+    test('소스 — 직장인 전용 어휘 0건 (학생·성인 공용 말투)', function () {
+      var banned = /업무|회사|직장|이직|승진|야근|출근|연봉|보고서|결재|거래처|동업|보증/;
+      [['js/prescriptions.js', rxSrc], ['js/year2027.js', yearSrc], ['js/app.js', appSrc], ['index.html', htmlSrc], ['js/canvas.js', canvasSrc]].forEach(function (pair) {
+        var hit = pair[1].match(banned);
+        ok(!hit, pair[0] + ' 에 ' + (hit && hit[0]) + ' 잔존');
+      });
+      ok(appSrc.indexOf('재물 · 일/진로 · 관계/건강') !== -1, '3영역 메타 라벨');
+    });
+    test('開運處方 도장 — 인주 빨강(웹·PNG 동일)', function () {
+      ok(cssSrc.indexOf('--stamp-ink: #B8332A') !== -1, 'CSS 인주색 변수');
+      ok(/border: 1px solid var\(--stamp-ink\)/.test(cssSrc), 'CSS 도장 테두리 인주색');
+      ok(/\.rx-stamp \{[^}]*color: var\(--stamp-ink\)/.test(cssSrc), 'CSS 도장 한자 인주색');
+      ok(canvasSrc.indexOf("var STAMP_INK = '#B8332A';") !== -1, 'PNG 인주색 상수');
+      ok(/function drawStamp[\s\S]*ctx\.strokeStyle = STAMP_INK;/.test(canvasSrc), 'PNG 도장 테두리 인주색');
+      ok(/function drawStamp[\s\S]*txtCentered\(chars\[i\], gx, gy \+ 1, '700 22px ' \+ SERIF, STAMP_INK\)/.test(canvasSrc), 'PNG 도장 한자 인주색');
+      // `처방 발행` 글자는 진회색 유지
+      ok(canvasSrc.indexOf("txt('처방 발행', x1 - 66 - 18, stampCy - 10, f(600, 15), FAINT, 'right')") !== -1, '처방 발행 진회색 유지');
+      // 开運處方 외의 `처방` 박스·헤더 마크는 검정 유지
+      ok(canvasSrc.indexOf("txtCentered('처방', x0 + markW / 2") !== -1, '헤더 처방 박스 유지');
     });
     test('오행 5색 포인트 — 계산·웹 CSS·PNG 동일 배색', function () {
       var palette = { '木': '#2E6F40', '火': '#C84B31', '土': '#B88228', '金': '#6E737B', '水': '#1D4E89' };

@@ -27,6 +27,8 @@
   var MUTED = '#666666';
   var SOFT = '#555555';
   var FAINT = '#8a8a8a';
+  // 인주색 — 開運處方 도장 테두리·한자만. `처방 발행` 글자는 기존 회색(FAINT) 유지
+  var STAMP_INK = '#B8332A';
   var LW = 2;
 
   var STACK = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
@@ -293,7 +295,7 @@
       ctx.rotate(-4 * Math.PI / 180);
       ctx.fillStyle = PAPER;
       ctx.fillRect(-size / 2, -size / 2, size, size);
-      ctx.strokeStyle = INK;
+      ctx.strokeStyle = STAMP_INK;
       ctx.lineWidth = LW;
       ctx.strokeRect(-size / 2 + 1, -size / 2 + 1, size - 2, size - 2);
       var chars = ['開', '運', '處', '方'];
@@ -301,7 +303,7 @@
       for (var i = 0; i < 4; i++) {
         var gx = -size / 2 + (i % 2) * cell + cell / 2;
         var gy = -size / 2 + Math.floor(i / 2) * cell + cell / 2;
-        txtCentered(chars[i], gx, gy + 1, '700 22px ' + SERIF, INK);
+        txtCentered(chars[i], gx, gy + 1, '700 22px ' + SERIF, STAMP_INK);
       }
       ctx.restore();
     }

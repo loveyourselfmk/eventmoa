@@ -640,7 +640,7 @@
           elementsHtml(natal, lackEl, 'elements--yr') +
         '</section>' +
         '<section class="yr-section yr-areas" aria-label="3영역 핵심 풀이">' +
-          '<div class="section-head"><h2 class="h2">3영역 핵심 풀이</h2><p class="h2-meta">재물 · 일/이직 · 관계/건강</p></div>' +
+          '<div class="section-head"><h2 class="h2">3영역 핵심 풀이</h2><p class="h2-meta">재물 · 일/진로 · 관계/건강</p></div>' +
           '<ol class="yr-area-list">' + areasHtml + '</ol>' +
         '</section>' +
         '<section class="yr-section yr-flow" aria-label="2027 상반기 하반기 흐름과 월운">' +
