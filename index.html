@@ -198,39 +198,142 @@
       color: var(--muted);
     }
 
-    .tool-list {
-      margin: 8px 0 6px;
-      border-top: 1px solid var(--line);
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0 4px;
     }
 
-    .tool-row {
-      display: block;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--line);
-      text-decoration: none;
+    .tool-card {
+      --tool-bg: #f3f6fa;
+      --tool-line: #dce4ef;
+      --tool-accent: #3d5a87;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 15px 14px 13px;
+      border: 1px solid var(--tool-line);
+      border-radius: 14px;
+      background: var(--tool-bg);
       color: var(--ink);
+      text-decoration: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tool-card--green {
+      --tool-bg: #f4f8f5;
+      --tool-line: #d8e6dc;
+      --tool-accent: #2e6449;
+    }
+
+    .tool-card--peach {
+      --tool-bg: #faf5f3;
+      --tool-line: #ecddd5;
+      --tool-accent: #8b5038;
+    }
+
+    .tool-card:hover {
+      border-color: var(--tool-accent);
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.05);
+    }
+
+    .tool-icon {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--tool-line);
+      border-radius: 10px;
+      color: var(--tool-accent);
+    }
+
+    .tool-icon svg {
+      width: 21px;
+      height: 21px;
+      display: block;
     }
 
     .tool-name {
       font-size: 14px;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      word-break: keep-all;
     }
 
     .tool-desc {
-      margin-top: 2px;
-      font-size: 12.5px;
-      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+      color: #4b5563;
+      word-break: keep-all;
     }
 
-    .tool-row:hover .tool-name {
-      text-decoration: underline;
+    .tool-cta {
+      margin-top: auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .tool-arrow {
+      transition: transform 0.15s ease;
+    }
+
+    .tool-card:hover .tool-arrow {
+      transform: translateX(3px);
+    }
+
+    @media (max-width: 600px) {
+      .tool-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .tool-card {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 12px;
+        row-gap: 5px;
+        align-items: start;
+        padding: 13px 13px 12px;
+      }
+
+      .tool-icon {
+        grid-row: 1 / span 2;
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+      }
+
+      .tool-icon svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      .tool-cta {
+        grid-column: 1 / -1;
+        margin-top: 3px;
+      }
     }
 
     .ad-slot {
       border: 1px solid var(--line);
       background: var(--surface-alt);
-      border-radius: 8px;
+      border-radius: 12px;
       padding: 14px 12px;
       text-align: center;
       color: var(--muted);
@@ -250,14 +353,56 @@
     .list {
       display: flex;
       flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
     }
 
     .row {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
+      --card-bg: #f3f6fa;
+      --card-line: #dce4ef;
+      --card-accent: #3d5a87;
+      padding: 16px 16px 14px;
+      border: 1px solid var(--card-line);
+      border-radius: 14px;
+      background: var(--card-bg);
       display: flex;
       flex-direction: column;
       gap: 10px;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .row[data-cat="survey"] {
+      --card-bg: #f3f6fa;
+      --card-line: #dce4ef;
+      --card-accent: #3d5a87;
+    }
+
+    .row[data-cat="finance"] {
+      --card-bg: #f4f8f5;
+      --card-line: #d8e6dc;
+      --card-accent: #2e6449;
+    }
+
+    .row[data-cat="culture"] {
+      --card-bg: #faf5f3;
+      --card-line: #ecddd5;
+      --card-accent: #8b5038;
+    }
+
+    .row[data-cat="quiz"] {
+      --card-bg: #f6f4fa;
+      --card-line: #e2ddec;
+      --card-accent: #5b4b8a;
+    }
+
+    .row.is-urgent {
+      --card-bg: #fbf6ef;
+      --card-line: #eadbc4;
+      --card-accent: #8a5a1f;
+    }
+
+    .row:hover {
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
     }
 
     .row.is-done {
@@ -281,24 +426,51 @@
     .badge {
       font-size: 11px;
       font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      line-height: 1.3;
     }
 
     .badge-urgent {
-      background: var(--urgent-bg);
+      background: #ffffff;
       color: var(--urgent-text);
+      border-color: #f1d3cf;
     }
 
     .badge-normal {
-      background: var(--tag-bg);
+      background: rgba(255, 255, 255, 0.72);
       color: var(--tag-text);
+      border-color: rgba(17, 24, 39, 0.08);
+    }
+
+    .cat-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--card-accent);
+      line-height: 1.3;
+    }
+
+    .cat-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
     }
 
     .badge-nologin {
       font-size: 11px;
       color: var(--ok-text);
       font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(5, 150, 105, 0.18);
+      line-height: 1.3;
     }
 
     .time-tag {
@@ -340,8 +512,8 @@
     }
 
     .btn-check {
-      border: 1px solid var(--line);
-      background: var(--bg);
+      border: 1px solid rgba(17, 24, 39, 0.12);
+      background: #ffffff;
       color: var(--tag-text);
       font-family: inherit;
       font-size: 12px;
@@ -384,7 +556,8 @@
       padding: 40px 16px;
       color: var(--muted);
       font-size: 14px;
-      border-bottom: 1px solid var(--line);
+      border: 1px solid var(--line);
+      border-radius: 14px;
     }
 
     .footer {
@@ -440,18 +613,30 @@
       <h2 class="section-title">바로 쓰는 계산기</h2>
       <span class="section-note">로그인 없이 무료</span>
     </div>
-    <div class="tool-list">
-      <a class="tool-row" href="tools/card-tax-deduction.html">
-        <div class="tool-name">신용카드·체크카드 소득공제 계산기</div>
-        <div class="tool-desc">총급여 25% 문턱과 예상 공제액, 12월에 어느 카드로 써야 유리한지까지</div>
+    <div class="tool-grid">
+      <a class="tool-card" href="tools/card-tax-deduction.html">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19"/><path d="M6 15h4.5"/></svg>
+        </span>
+        <span class="tool-name">신용카드·체크카드 소득공제 계산기</span>
+        <span class="tool-desc">총급여 25% 문턱과 예상 공제액, 12월에 어느 카드로 써야 유리한지까지</span>
+        <span class="tool-cta">계산하러 가기 <span class="tool-arrow" aria-hidden="true">→</span></span>
       </a>
-      <a class="tool-row" href="tools/savings-interest.html">
-        <div class="tool-name">예·적금 세후 수령액 계산기</div>
-        <div class="tool-desc">예금·적금 이자에서 15.4% 세금을 뗀 실수령액과 세후 수익률</div>
+      <a class="tool-card tool-card--green" href="tools/savings-interest.html">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.5" rx="6.5" ry="2.5"/><path d="M5.5 6.5v5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-5"/><path d="M5.5 11.5v5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-5"/></svg>
+        </span>
+        <span class="tool-name">예·적금 세후 수령액 계산기</span>
+        <span class="tool-desc">예금·적금 이자에서 15.4% 세금을 뗀 실수령액과 세후 수익률</span>
+        <span class="tool-cta">계산하러 가기 <span class="tool-arrow" aria-hidden="true">→</span></span>
       </a>
-      <a class="tool-row" href="tools/rent-tax-refund.html">
-        <div class="tool-name">연말정산 월세 세액공제 계산기</div>
-        <div class="tool-desc">총급여·월세·개월 수로 계산하는 2026년 귀속 환급액</div>
+      <a class="tool-card tool-card--peach" href="tools/rent-tax-refund.html">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.2V20h13v-9.8"/><path d="M10 20v-5h4v5"/></svg>
+        </span>
+        <span class="tool-name">연말정산 월세 세액공제 계산기</span>
+        <span class="tool-desc">총급여·월세·개월 수로 계산하는 2026년 귀속 환급액</span>
+        <span class="tool-cta">계산하러 가기 <span class="tool-arrow" aria-hidden="true">→</span></span>
       </a>
     </div>
 
@@ -487,6 +672,7 @@
     const EVENTS = [
       {
         id: "20261216_kspo",
+        category: "survey",
         title: "KSPO 경영가치체계 진단 2차 국민설문",
         prize: "커피쿠폰 5천 원 상당 (200명)",
         deadline: "2026-12-16",
@@ -496,6 +682,7 @@
       },
       {
         id: "20261216_tp",
+        category: "finance",
         title: "사학연금 홍보성과측정 종합 설문조사",
         prize: "투썸 아이스 아메리카노 R (300명)",
         deadline: "2026-12-16",
@@ -505,6 +692,7 @@
       },
       {
         id: "20261216_kiet",
+        category: "survey",
         title: "2026 산업연구원 홈페이지 2차 만족도 조사",
         prize: "음료권 모바일쿠폰 (50명)",
         deadline: "2026-12-16",
@@ -514,6 +702,7 @@
       },
       {
         id: "20261216_catholicpoll",
+        category: "culture",
         title: "가톨릭신문 12월 설문조사 (가톨릭 POLL)",
         prize: "커피 쿠폰 (추첨)",
         deadline: "2026-12-16",
@@ -523,6 +712,7 @@
       },
       {
         id: "20261218_seoulnews",
+        category: "survey",
         title: "2026 서울시 10대 뉴스 시민투표",
         prize: "치킨 50명·커피 300명 (총 350명)",
         deadline: "2026-12-18",
@@ -532,6 +722,7 @@
       },
       {
         id: "20261220_jobworld",
+        category: "survey",
         title: "한국잡월드 2026년 누리집 이용 만족도 조사",
         prize: "올리브영 모바일상품권 2만 원권 (30명)",
         deadline: "2026-12-20",
@@ -541,6 +732,7 @@
       },
       {
         id: "20261220_mogef",
+        category: "survey",
         title: "성평등가족부 대표 누리집 만족도 조사",
         prize: "커피·제과 상품권 1만 원 (300명)",
         deadline: "2026-12-20",
@@ -550,6 +742,7 @@
       },
       {
         id: "20261220_grtc",
+        category: "survey",
         title: "광주교통공사 하반기 홈페이지 만족도 조사",
         prize: "커피 기프티콘 (40명)",
         deadline: "2026-12-20",
@@ -559,6 +752,7 @@
       },
       {
         id: "20261220_daum_sse",
+        category: "quiz",
         title: "행정안전부×다음 사회연대경제 캠페인",
         prize: "치킨·피자·커피 (총 420명)",
         deadline: "2026-12-20",
@@ -568,6 +762,7 @@
       },
       {
         id: "20261221_mediastat",
+        category: "culture",
         title: "방송통계포털 12월 OX 퀴즈",
         prize: "커피 200명 외 총 204명",
         deadline: "2026-12-21",
@@ -577,6 +772,7 @@
       },
       {
         id: "20261221_namwon",
+        category: "survey",
         title: "2026 남원 IC 명칭 변경 시민 의견 수렴",
         prize: "다이소 5천 원권 55명·메가커피 100명",
         deadline: "2026-12-21",
@@ -586,6 +782,7 @@
       },
       {
         id: "20261223_blcm",
+        category: "survey",
         title: "국토안전관리원 '건축물 생애이력 헬프톡' 12월 만족도 조사",
         prize: "커피쿠폰 5천 원 상당 (40명)",
         deadline: "2026-12-23",
@@ -595,6 +792,7 @@
       },
       {
         id: "20261225_nps",
+        category: "finance",
         title: "국민연금 웹진 206호 OX·초성 퀴즈",
         prize: "편의점 1만 원·커피 (30명)",
         deadline: "2026-12-25",
@@ -604,6 +802,7 @@
       },
       {
         id: "20261227_data1window",
+        category: "survey",
         title: "원-윈도우 국가통합데이터플랫폼 만족도 설문",
         prize: "모바일 상품권 5천 원 상당 (100명)",
         deadline: "2026-12-27",
@@ -613,6 +812,7 @@
       },
       {
         id: "20261231_kric",
+        category: "quiz",
         title: "국가철도공단 웹진 11+12월호 OX 퀴즈",
         prize: "네이버페이 2만 원권 (10명)",
         deadline: "2026-12-31",
@@ -622,6 +822,7 @@
       },
       {
         id: "20261231_gsis",
+        category: "quiz",
         title: "성인지통계 12월 퀴즈 이벤트",
         prize: "문화상품권 (30명)",
         deadline: "2026-12-31",
@@ -632,6 +833,23 @@
     ];
 
     let currentFilter = "all";
+
+    const CATEGORY_LABELS = {
+      survey: "공공·설문",
+      finance: "금융·연금",
+      culture: "문화·방송",
+      quiz: "퀴즈·캠페인"
+    };
+
+    // EVENTS 항목에 category가 없으면 제목 키워드로 분류합니다.
+    function categoryOf(ev) {
+      if (ev.category && CATEGORY_LABELS[ev.category]) return ev.category;
+      const title = ev.title || "";
+      if (/퀴즈|초성|OX|캠페인/i.test(title)) return "quiz";
+      if (/연금|금융|은행|보험|카드|세액|소득공제/.test(title)) return "finance";
+      if (/신문|방송|문화|전시|언론|미디어/.test(title)) return "culture";
+      return "survey";
+    }
 
     function daysLeft(deadline) {
       const parts = deadline.split("-").map(Number);
@@ -685,11 +903,15 @@
 
       listEl.innerHTML = filtered.map((ev, index) => {
         const done = isDone(ev.id);
+        const left = daysLeft(ev.deadline);
+        const urgent = left <= 0;
+        const cat = categoryOf(ev);
         const itemHtml = `
-          <article class="row ${done ? "is-done" : ""}">
+          <article class="row${urgent ? " is-urgent" : ""}${done ? " is-done" : ""}" data-cat="${cat}">
             <div class="row-top">
               <div class="badges">
-                <span class="badge ${daysLeft(ev.deadline) <= 0 ? "badge-urgent" : "badge-normal"}">${ddayText(daysLeft(ev.deadline))}</span>
+                <span class="badge ${urgent ? "badge-urgent" : "badge-normal"}">${ddayText(left)}</span>
+                <span class="cat-label">${CATEGORY_LABELS[cat]}</span>
                 ${ev.noLogin ? '<span class="badge-nologin">로그인 불필요</span>' : ""}
               </div>
               <span class="time-tag">${ev.minutes}</span>
@@ -711,7 +933,7 @@
         `;
         if (index === 2) {
           return itemHtml + `
-            <div class="ad-slot" style="margin: 12px 0;">
+            <div class="ad-slot" style="margin: 0;">
               <strong>AD</strong>
               인피드 광고 영역 (피드 3번째 아래 자동 노출)
             </div>
