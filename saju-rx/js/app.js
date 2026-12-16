@@ -11,7 +11,6 @@
 
   var STORE_KEY = 'sajuRx.profile.v1';
   var SITE_URL = 'https://eventmoa.pe.kr/saju-rx/';
-  var SHARE_TITLE = '오늘의 사주 개운 처방전';
 
   var viewForm = document.getElementById('view-form');
   var viewResult = document.getElementById('view-result');
@@ -411,15 +410,17 @@
 
   function onShareClick() {
     if (!currentModel) return;
-    var body = shareBody(currentModel.rx);
+    // 제목(title)을 따로 넘기면 공유 시트에서 제목이 본문 앞에 한 번 더 붙으므로
+    // 완성된 본문 하나만 넘긴다 (본문 끝에 링크 포함).
+    var text = shareFullText(currentModel.rx);
     if (navigator.share) {
       try {
-        var p = navigator.share({ title: SHARE_TITLE, text: body, url: SITE_URL });
+        var p = navigator.share({ text: text });
         if (p && typeof p.then === 'function') {
           p.then(function () { setStatus('공유 창을 열었어요.'); })
             .catch(function (err) {
               if (err && err.name === 'AbortError') return;
-              copyText(shareFullText(currentModel.rx))
+              copyText(text)
                 .then(function () { setStatus('공유 창을 열 수 없어 멘트와 링크를 복사했어요.'); })
                 .catch(function () { setStatus('공유를 열지 못했어요. 공유 멘트 복사를 눌러 주세요.'); });
             });
@@ -427,7 +428,7 @@
         return;
       } catch (err) { /* 아래 복사로 폴백 */ }
     }
-    copyText(shareFullText(currentModel.rx))
+    copyText(text)
       .then(function () { setStatus('이 브라우저는 공유 시트를 지원하지 않아 멘트와 링크를 복사했어요. 카톡·인스타에 붙여넣어 주세요.'); })
       .catch(function () { setStatus('복사에 실패했어요. 공유 멘트를 길게 눌러 직접 복사해 주세요.'); });
   }

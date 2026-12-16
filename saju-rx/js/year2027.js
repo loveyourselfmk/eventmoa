@@ -543,15 +543,17 @@
 
   function shareBody(report) {
     return (
-      '2027 정미년(丁未) 신년사주 소견서 🔮\n' +
-      '올해의 한마디: ' + report.keyword + '\n' +
-      '한 줄 요약: ' + report.structure + '\n' +
+      '2027년 정미년 사주 처방전 💊\n' +
+      '\n' +
+      '올해의 한마디: ' + report.keyword +
+      ' / 한 줄 요약: ' + report.structure + '\n' +
+      '\n' +
       '2027 내 신년사주 보기 👇'
     );
   }
 
   function shareText(report, url) {
-    return shareBody(report) + '\n' + url;
+    return shareBody(report) + ' ' + url;
   }
 
   var api = {

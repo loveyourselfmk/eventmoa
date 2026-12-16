@@ -254,14 +254,16 @@
     var url = 'https://eventmoa.pe.kr/saju-rx/';
     var txt = Rx.shareText(rx1, url);
     eq(txt,
-      '2026.12.16 사주 개운 처방전 💊\n' +
+      '2026년 12월 16일 사주 개운 처방전 💊\n' +
+      '\n' +
       '결핍 기운: 목(木) / 처방 컬러: ' + rx1.color.name + ' / 처방 개운템: ' + rx1.luckyItem + '\n' +
-      '오늘 내 사주 개운 처방전 받아보기 👇\n' + url);
-    ok(txt.indexOf('2026.12.16') === 0);
+      '\n' +
+      '오늘 내 사주 개운 처방전 받아보기 👇 ' + url);
+    ok(txt.indexOf('2026년 12월 16일') === 0);
     ok(txt.indexOf(url) !== -1);
     var body = Rx.shareBody(rx1);
     ok(body.indexOf(url) === -1, 'body has no url');
-    ok(Rx.shareText(rx2, url).indexOf(rx2.dateDot) === 0);
+    ok(Rx.shareText(rx2, url).indexOf('2026년 12월 17일') === 0);
     ok(Rx.shareBody(rx1) !== Rx.shareBody(rx2), 'share text changes daily');
     // 공유 멘트에는 생년월일·이름이 들어가지 않는다 (오늘 날짜·부족 오행·컬러·럭키템만)
     ok(txt.indexOf('1990-05-15') === -1, 'no birth date in share text');
@@ -341,12 +343,17 @@
     eq(all[0].hanja, '壬寅');
     eq(all[5].hanja, '丁未');
   });
-  test('2027 공유 멘트 — 개인정보 미포함', function () {
+  test('2027 공유 멘트 — 새 형식·개인정보 미포함', function () {
     var url = 'https://eventmoa.pe.kr/saju-rx/';
     var body = Y.shareBody(yr);
     var txt = Y.shareText(yr, url);
-    ok(body.indexOf('2027 정미년(丁未)') !== -1, body);
-    ok(txt.indexOf(url) !== -1);
+    eq(txt,
+      '2027년 정미년 사주 처방전 💊\n' +
+      '\n' +
+      '올해의 한마디: ' + yr.keyword + ' / 한 줄 요약: ' + yr.structure + '\n' +
+      '\n' +
+      '2027 내 신년사주 보기 👇 ' + url);
+    ok(body.indexOf(url) === -1, 'body has no url');
     ok(txt.indexOf('1990') === -1, 'no birth year');
     ok(txt.indexOf('테스트') === -1, 'no name');
   });
@@ -494,6 +501,8 @@
       ok((appSrc.match(/https:\/\/x\.com\/intent\/tweet/g) || []).length >= 2, '오늘·2027 공유 모두 x.com');
       ok(appSrc.indexOf('function isMobileBrowser') !== -1 && appSrc.indexOf('window.location.href = url') !== -1, '모바일 직접 이동');
       ok(appSrc.indexOf('openXIntent(url') !== -1, 'X 열기 헬퍼를 클릭 핸들러에서 호출');
+      ok(appSrc.indexOf('SHARE_TITLE') === -1, '공유 시트 제목(title) 상수 제거');
+      ok(appSrc.indexOf('navigator.share({ text: text })') !== -1, 'navigator.share는 제목 없이 text만 전달');
     });
   }
 

@@ -570,18 +570,29 @@
 
   /* ---------- 공유 멘트 ---------- */
 
+  // 'YYYY년 M월 D일' — 월·일 앞의 0을 떼고 붙여 쓴다 (예: 2026년 12월 16일)
+  function shareDateLabel(rx) {
+    var parts = String(rx.dateISO || '').split('-');
+    if (parts.length === 3) {
+      return parts[0] + '년 ' + parseInt(parts[1], 10) + '월 ' + parseInt(parts[2], 10) + '일';
+    }
+    return rx.dateDot;
+  }
+
   function shareBody(rx) {
     return (
-      rx.dateDot + ' 사주 개운 처방전 💊\n' +
+      shareDateLabel(rx) + ' 사주 개운 처방전 💊\n' +
+      '\n' +
       '결핍 기운: ' + rx.lackText +
       ' / 처방 컬러: ' + rx.color.name +
       ' / 처방 개운템: ' + rx.luckyItem + '\n' +
+      '\n' +
       '오늘 내 사주 개운 처방전 받아보기 👇'
     );
   }
 
   function shareText(rx, url) {
-    return shareBody(rx) + '\n' + url;
+    return shareBody(rx) + ' ' + url;
   }
 
   var api = {
