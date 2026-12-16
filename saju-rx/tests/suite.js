@@ -351,6 +351,7 @@
     ['庚午', '辛巳', '壬午'].forEach(function (h) { ok(blob.indexOf(h) === -1, h + ' 노출'); });
     ok(blob.indexOf('테스트') === -1);
     ok(blob.indexOf('undefined') === -1 && blob.indexOf('NaN') === -1);
+    ok(blob.indexOf('은(는)') === -1, '조사 미치환');
   });
   test('신년사주 라벨·톤 — 임상 소견·처방·복약 지도', function () {
     ok(yr.areas[0].diagnosis.indexOf('소견') !== -1);

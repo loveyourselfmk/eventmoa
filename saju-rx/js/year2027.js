@@ -49,6 +49,13 @@
     return ELEMENT_KO[el] + '(' + el + ')';
   }
 
+  function hasBatchim(word) {
+    if (!word) return false;
+    var code = word.charCodeAt(word.length - 1) - 0xac00;
+    if (code < 0 || code > 11171) return false;
+    return code % 28 !== 0;
+  }
+
   function hashStr(s) {
     return Rx.hashStr(s);
   }
@@ -122,7 +129,7 @@
     var cnt = natal.counts;
     var fe = cnt['火'] + cnt['土'];
     var feHeavy = fe * 2 >= natal.total;
-    var s = '원국 내 ' + elText(lack) + '은(는) ' + cnt[lack] + '/' + natal.total + '글자로 가장 결핍되어 있습니다. ';
+    var s = '원국 내 ' + elText(lack) + (hasBatchim(ELEMENT_KO[lack]) ? '은 ' : '는 ') + cnt[lack] + '/' + natal.total + '글자로 가장 결핍되어 있습니다. ';
     if (lack === '火') s += '2027 丁 火가 이 결핍을 직접 보충합니다.';
     else if (lack === '土') s += '2027 未 土가 이 결핍을 직접 보충합니다.';
     else if (lack === '水') s += '2027 火·土가 강해 水가 더 마르기 쉬우니 냉각·수분·휴식이 최우선 보충 과제입니다.';
