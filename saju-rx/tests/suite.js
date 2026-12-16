@@ -447,6 +447,12 @@
       ok(htmlSrc.indexOf('닉네임 또는 비워 두기') !== -1, '닉네임 placeholder');
       ok(htmlSrc.indexOf('홍길동') === -1, '홍길동 잔존');
     });
+    test('매일 00:00(KST) 갱신 안내 — 웹 화면에만 표시', function () {
+      ok(htmlSrc.indexOf('매일 00:00(KST) 기준 새 처방전으로 자동 갱신됩니다.') !== -1, '안내 문구');
+      ok(cssSrc.indexOf('.footer-notice') !== -1, '안내 스타일');
+      ok(canvasSrc.indexOf('00:00(KST)') === -1, 'PNG 미포함');
+      ok(rxSrc.indexOf('00:00(KST)') === -1 && yearSrc.indexOf('00:00(KST)') === -1, '공유 멘트 미포함');
+    });
     test('신년사주 소스 — 생년월일 필드·민경·1994 미노출', function () {
       ok(yearSrc.indexOf('birthDate') === -1, 'year2027.js 는 birthDate 를 다루지 않는다');
       [appSrc, canvasSrc, cssSrc, htmlSrc, rxSrc, yearSrc].forEach(function (s) {
