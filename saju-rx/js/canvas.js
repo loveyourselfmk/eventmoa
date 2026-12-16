@@ -20,9 +20,43 @@
 
   var STACK = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
   var MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+  var SERIF = '"Nanum Myeongjo", "Noto Serif KR", Batang, "AppleMyungjo", "Gungsuh", Georgia, serif';
 
   function f(weight, size) {
     return weight + ' ' + size + 'px ' + STACK;
+  }
+
+  /*
+   * 처방 번호용 장식 바코드 — 번호 문자열에서 결정적으로 검정 줄무늬 폭을 만든다.
+   * (스캔용이 아닌 시각 디테일. 웹 SVG·Canvas PNG가 같은 패턴을 쓴다.)
+   * 반환: { total: 전체 폭(단위), bars: [{x, w}, ...] (검정 막대만) }
+   */
+  function barcodePattern(code) {
+    var s = String(code == null ? '' : code);
+    var bars = [];
+    var x = 0;
+    var i, m;
+    function mul32(v, k) {
+      if (Math.imul) return Math.imul(v, k) >>> 0;
+      return ((v & 0xffff) * k + (((v >>> 16) * k) & 0xffff) * 65536) >>> 0;
+    }
+    var h = 0x811c9dc5;
+    // 시작 가드: 굵은 검정 2 · 흰 1 · 검정 1
+    bars.push({ x: x, w: 2 }); x += 3;
+    bars.push({ x: x, w: 1 }); x += 2;
+    for (i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = mul32(h, 0x01000193);
+      for (m = 0; m < 4; m++) {
+        var w = 1 + ((h >>> (m * 3)) % 3);
+        if (m % 2 === 0) bars.push({ x: x, w: w });
+        x += w;
+      }
+    }
+    // 끝 가드: 검정 1 · 흰 1 · 굵은 검정 2
+    bars.push({ x: x, w: 1 }); x += 2;
+    bars.push({ x: x, w: 2 }); x += 2;
+    return { total: x, bars: bars };
   }
 
   function wrapLines(ctx, text, maxWidth, maxLines) {
@@ -134,15 +168,119 @@
       }
     }
 
+    function txtCentered(s, cx, cy, font, color) {
+      ctx.save();
+      ctx.font = font;
+      ctx.fillStyle = color || INK;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(s, cx, cy);
+      ctx.restore();
+    }
+
+    function drawBarcode(pat, bx, by, h) {
+      ctx.fillStyle = INK;
+      for (var i = 0; i < pat.bars.length; i++) {
+        ctx.fillRect(bx + pat.bars[i].x, by, pat.bars[i].w, h);
+      }
+    }
+
+    /* 이중 실선 프레임(바깥 2px + 안쪽 1px)과 네 모서리 등록 마크(+) */
+    function drawFrame() {
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 4; // CSS 2px
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+      ctx.lineWidth = LW; // CSS 1px
+      ctx.strokeRect(34, 34, W - 68, H - 68);
+
+      ctx.lineWidth = LW;
+      for (var i = 0; i < 4; i++) {
+        var mx = i % 2 === 0 ? 11 : W - 11;
+        var my = i < 2 ? 11 : H - 11;
+        ctx.beginPath();
+        ctx.moveTo(mx - 6, my);
+        ctx.lineTo(mx + 6, my);
+        ctx.moveTo(mx, my - 6);
+        ctx.lineTo(mx, my + 6);
+        ctx.stroke();
+      }
+    }
+
+    /* 절취 점선 + 좌우 반원 노치 (티켓·처방전 펀칭) */
+    function tear(y) {
+      ctx.save();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = LW;
+      ctx.setLineDash([9, 7]);
+      ctx.beginPath();
+      ctx.moveTo(24, y);
+      ctx.lineTo(W - 24, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      var r = 7;
+      [24, W - 24].forEach(function (cx, idx) {
+        // 프레임 선을 지우는 흰 원
+        ctx.beginPath();
+        ctx.arc(cx, y, 8.5, 0, Math.PI * 2);
+        ctx.fillStyle = PAPER;
+        ctx.fill();
+        // 안쪽을 향하는 반원 아크
+        ctx.beginPath();
+        if (idx === 0) ctx.arc(cx, y, r, -Math.PI / 2, Math.PI / 2);
+        else ctx.arc(cx, y, r, Math.PI / 2, Math.PI * 1.5);
+        ctx.lineWidth = LW;
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    /* 하단 서명란 도장 — 작은 사각 도장 開運處方 */
+    function drawStamp(cx, cy) {
+      var size = 66;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-4 * Math.PI / 180);
+      ctx.fillStyle = PAPER;
+      ctx.fillRect(-size / 2, -size / 2, size, size);
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = LW;
+      ctx.strokeRect(-size / 2 + 1, -size / 2 + 1, size - 2, size - 2);
+      var chars = ['開', '運', '處', '方'];
+      var cell = size / 2;
+      for (var i = 0; i < 4; i++) {
+        var gx = -size / 2 + (i % 2) * cell + cell / 2;
+        var gy = -size / 2 + Math.floor(i / 2) * cell + cell / 2;
+        txtCentered(chars[i], gx, gy + 1, '700 22px ' + SERIF, INK);
+      }
+      ctx.restore();
+    }
+
     // 배경
     ctx.fillStyle = PAPER;
     ctx.fillRect(0, 0, W, H);
 
     var y = PAD;
 
-    /* 1. 헤더 */
-    txt('오늘의 사주 개운 처방전', x0, y, f(600, 21), INK, 'left');
-    txt(rx.rxNo, x1, y + 1, f(500, 22).replace(STACK, MONO), SOFT, 'right');
+    // 처방전 종이 테두리
+    drawFrame();
+
+    /* 1. 헤더 — `처방` 1px 박스 스탬프 + 처방 번호·바코드 */
+    var markW = 56;
+    var markH = 36;
+    box(x0, y - 3, markW, markH, null, INK);
+    txtCentered('처방', x0 + markW / 2, y - 3 + markH / 2 + 1, f(800, 17), INK);
+    txt('오늘의 사주 개운 처방전', x0 + markW + 14, y + 6, f(600, 21), INK, 'left');
+
+    var noFont = f(500, 22).replace(STACK, MONO);
+    ctx.font = noFont;
+    var noW = ctx.measureText(rx.rxNo).width;
+    var pat = barcodePattern(rx.rxNo);
+    var barH = 22;
+    var barX = x1 - noW - 16 - pat.total;
+    drawBarcode(pat, barX, y, barH);
+    txt(rx.rxNo, x1, y + 1, noFont, SOFT, 'right');
     y += 46;
     hr(y);
     y += 30;
@@ -168,14 +306,14 @@
     txt(stateText, stateX + 22, stateY + 15, f(700, 24), INK, 'left');
     y += 66;
 
-    // 날짜 + 수진자 (이름 미입력 시 '익명') — 생년월일·출생 시각은 표시하지 않는다
-    txt(rx.dateDot + ' ' + rx.weekdayKo + '  ·  수진자 ' + (name || '익명'), x0, y, f(500, 26), SOFT, 'left');
+    // 날짜 + 이름 (이름 미입력 시 '익명') — 생년월일·출생 시각은 표시하지 않는다
+    txt(rx.dateDot + ' ' + rx.weekdayKo + '  ·  이름 ' + (name || '익명'), x0, y, f(500, 26), SOFT, 'left');
     y += 40;
 
     // 사주 기운 요약 — 일주·일간·부족 오행만 (년·월·시주 나열 금지)
     txt('일주 ' + (natal.dayPillarHanja || '') + '  ·  일간 ' + natal.dayMaster.label + '  ·  부족 ' + rx.lackText, x0, y, f(500, 19), FAINT, 'left');
     y += 36;
-    hr(y);
+    tear(y);
     y += 28;
 
     /* 3. 오늘의 컨디션 */
@@ -292,7 +430,7 @@
     }
 
     y += 14;
-    hr(y);
+    tear(y);
 
     // 2027 정미년 한 줄
     if (y + 70 < H - PAD - 60) {
@@ -300,8 +438,10 @@
       txt(rx.year2027.tag + ' · ' + rx.year2027.summary, x0, y + 45, f(500, 19), SOFT, 'left');
     }
 
-    /* 7. 푸터 (아래 고정) */
+    /* 7. 푸터 (아래 고정) + 하단 서명란 도장(開運處方) */
     var footY = H - PAD - 22;
+    drawStamp(x1 - 33, footY - 46);
+    txt('처방 발행', x1 - 66 - 18, footY - 46 - 10, f(600, 15), FAINT, 'right');
     var footText = '재미·참고용 명리학 풀이';
     txt(footText, x0, footY, f(500, 18), MUTED, 'left');
     txt('eventmoa.pe.kr/saju-rx', x1, footY + 1, f(500, 17).replace(STACK, MONO), FAINT, 'right');
@@ -364,6 +504,7 @@
   root.SajuRx.Card = {
     W: W,
     H: H,
+    barcodePattern: barcodePattern,
     filenameFor: filenameFor,
     render: render,
     exportPNG: exportPNG,

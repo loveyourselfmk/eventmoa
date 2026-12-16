@@ -154,9 +154,10 @@
   var today2 = Man.dayInfo(2026, 12, 17);
   var rx2 = Rx.build(natal, today2);
 
-  test('처방 번호 형식 RX-YYYYMMDD-XX', function () {
-    ok(/^RX-20261216-\d{2}$/.test(rx1.rxNo), rx1.rxNo);
-    ok(/^RX-20261217-\d{2}$/.test(rx2.rxNo), rx2.rxNo);
+  test('처방 번호 형식 No. YYYYMMDD-XX', function () {
+    ok(/^No\. 20261216-\d{2}$/.test(rx1.rxNo), rx1.rxNo);
+    ok(/^No\. 20261217-\d{2}$/.test(rx2.rxNo), rx2.rxNo);
+    ok(rx1.rxNo.indexOf('RX-') === -1, rx1.rxNo);
     ok(rx1.rxNo !== rx2.rxNo, '날짜가 바뀌면 처방 번호도 바뀜');
   });
   test('처방 5가지 구성', function () {
@@ -240,12 +241,12 @@
     var rx = Rx.build(natalNoTime, today1);
     eq(rx.prescriptions.length, 5);
     eq(rx.lackEl, '水');
-    ok(/^RX-20261216-\d{2}$/.test(rx.rxNo));
+    ok(/^No\. 20261216-\d{2}$/.test(rx.rxNo), rx.rxNo);
   });
   test('이름 없음·다른 생일도 오류 없이 계산', function () {
     var n2 = Man.calculate({ birthDate: '2001-07-07', timeKey: 'in' });
     var rx = Rx.build(n2, today1);
-    ok(/^RX-20261216-\d{2}$/.test(rx.rxNo), rx.rxNo);
+    ok(/^No\. 20261216-\d{2}$/.test(rx.rxNo), rx.rxNo);
     ok(n2.pillars.length === 4);
   });
   test('공유 멘트 형식 — 날짜·부족 기운·컬러·럭키템·URL', function () {
@@ -273,6 +274,63 @@
     try { Man.calculate({ birthDate: '1899-12-31' }); } catch (e) { threw = true; }
     ok(threw, 'out of range should throw');
   });
+
+  console.log('\n[8] 처방전 디테일 — 테두리·스탬프·바코드·이름 표기');
+  var Card = root.SajuRx && root.SajuRx.Card;
+  test('바코드 패턴 — 결정적·가드 포함', function () {
+    ok(Card && typeof Card.barcodePattern === 'function', 'Card.barcodePattern');
+    var a = Card.barcodePattern('No. 20261216-16');
+    var b = Card.barcodePattern('No. 20261216-16');
+    var c = Card.barcodePattern('No. 20261217-01');
+    ok(a.total > 80 && a.bars.length > 20, 'bars ' + a.bars.length);
+    deepEq(a, b, 'deterministic');
+    ok(JSON.stringify(a) !== JSON.stringify(c), 'different code → different pattern');
+    a.bars.forEach(function (bar) { ok(bar.x >= 0 && bar.w >= 1 && bar.x + bar.w <= a.total, 'bar in range'); });
+  });
+  if (root.__SOURCES__) {
+    var SRC = root.__SOURCES__;
+    var appSrc = SRC['js/app.js'] || '';
+    var cssSrc = SRC['css/style.css'] || '';
+    var canvasSrc = SRC['js/canvas.js'] || '';
+    var htmlSrc = SRC['index.html'] || '';
+
+    test('수진자 → 이름 라벨로 변경', function () {
+      ok(appSrc.indexOf('수진자') === -1, 'app.js 에 수진자 잔존');
+      ok(canvasSrc.indexOf('수진자') === -1, 'canvas.js 에 수진자 잔존');
+      ok(appSrc.indexOf('rx-patient-label">이름<') !== -1, '웹 이름 라벨');
+      ok(canvasSrc.indexOf("'  ·  이름 '") !== -1, 'PNG 이름 라벨');
+    });
+    test('이중 실선 프레임 + 네 모서리 등록 마크', function () {
+      ok(cssSrc.indexOf('border: 2px solid var(--line)') !== -1, '바깥 2px 실선');
+      ok(cssSrc.indexOf('.rx::before') !== -1 && cssSrc.indexOf('inset: 7px') !== -1, '안쪽 1px 실선');
+      ok((appSrc.match(/rx-mark--(tl|tr|bl|br)/g) || []).length === 4, '등록 마크 4개');
+      ok(canvasSrc.indexOf('function drawFrame') !== -1, '캔버스 프레임');
+    });
+    test('`처방` 1px 박스 스탬프 + 바코드 줄무늬', function () {
+      ok(appSrc.indexOf('rx-rx') !== -1 && appSrc.indexOf('aria-hidden="true">처방</span>') !== -1, '웹 처방 스탬프');
+      ok(cssSrc.indexOf('.rx-rx') !== -1, '처방 스탬프 스타일');
+      ok(appSrc.indexOf('rx-barcode') !== -1, '웹 바코드 SVG');
+      ok(canvasSrc.indexOf("txtCentered('처방'") !== -1 && canvasSrc.indexOf('drawBarcode') !== -1, 'PNG 처방·바코드');
+      ok(appSrc.indexOf('℞') === -1 && canvasSrc.indexOf('℞') === -1, '℞ 기호 제거');
+      ok(htmlSrc.indexOf('>Rx<') === -1 && htmlSrc.indexOf('>처방<') !== -1, '상단 브랜드 마크 처방');
+    });
+    test('절취 점선 + 반원 노치', function () {
+      ok(appSrc.indexOf('rx-cut') !== -1 && appSrc.indexOf('rx-notch--l') !== -1 && appSrc.indexOf('rx-notch--r') !== -1);
+      ok(cssSrc.indexOf('dashed') !== -1 && cssSrc.indexOf('clip-path') !== -1);
+      ok(canvasSrc.indexOf('function tear') !== -1 && canvasSrc.indexOf('setLineDash') !== -1);
+    });
+    test('開運處方 도장', function () {
+      ok(appSrc.indexOf('開</span><span>運</span><span>處</span><span>方') !== -1, '웹 도장 글자');
+      ok(cssSrc.indexOf('.rx-stamp') !== -1, '도장 스타일');
+      ok(canvasSrc.indexOf("['開', '運', '處', '方']") !== -1, 'PNG 도장 글자');
+    });
+    test('개인정보 값(민경·1994-01-19) 미노출', function () {
+      [appSrc, canvasSrc, cssSrc, htmlSrc].forEach(function (s) {
+        ok(s.indexOf('1994-01-19') === -1, '1994-01-19 잔존');
+        ok(s.indexOf('민경') === -1, '민경 잔존');
+      });
+    });
+  }
 
   console.log('\n=== 결과: ' + passed + '개 통과, ' + failed + '개 실패 ===');
   if (failed) {

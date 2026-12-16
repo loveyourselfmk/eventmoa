@@ -498,7 +498,7 @@
 
     var rxCode = String(hashStr(today.dateKey + '|' + natal.signature + '|rx') % 100);
     if (rxCode.length < 2) rxCode = '0' + rxCode;
-    var rxNo = 'RX-' + today.dateKey + '-' + rxCode;
+    var rxNo = 'No. ' + today.dateKey + '-' + rxCode;
 
     var prescriptions = [
       {

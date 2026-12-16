@@ -190,6 +190,20 @@
 
   /* ---------- 결과 ---------- */
 
+  // 처방 번호 아래·옆에 놓는 흑백 바코드 줄무늬 (SVG, canvas.js와 같은 패턴)
+  function barcodeSvg(code) {
+    var pat = Card.barcodePattern(code);
+    var rects = '';
+    for (var i = 0; i < pat.bars.length; i++) {
+      rects += '<rect x="' + pat.bars[i].x + '" y="0" width="' + pat.bars[i].w + '" height="22" fill="#111111"/>';
+    }
+    return '<svg class="rx-barcode" viewBox="0 0 ' + pat.total + ' 22" width="' + pat.total + '" height="22" aria-hidden="true" focusable="false">' + rects + '</svg>';
+  }
+
+  function cutHtml() {
+    return '<div class="rx-cut" aria-hidden="true"><span class="rx-notch rx-notch--l"></span><span class="rx-notch rx-notch--r"></span></div>';
+  }
+
   function renderResult(model) {
     var natal = model.natal;
     var rx = model.rx;
@@ -234,18 +248,31 @@
     var avoidHtml = rx.avoid.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var pushHtml = rx.push.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
 
+    var markHtml =
+      '<span class="rx-mark rx-mark--tl" aria-hidden="true"></span>' +
+      '<span class="rx-mark rx-mark--tr" aria-hidden="true"></span>' +
+      '<span class="rx-mark rx-mark--bl" aria-hidden="true"></span>' +
+      '<span class="rx-mark rx-mark--br" aria-hidden="true"></span>';
+
     var html =
-      '<article class="rx">' +
+      '<article class="rx" aria-label="오늘의 사주 개운 처방전">' +
+        markHtml +
         '<header class="rx-head">' +
           '<div class="rx-head-meta">' +
-            '<span class="rx-kicker">오늘의 사주 개운 처방전</span>' +
-            '<span class="rx-no" id="rx-no">' + esc(rx.rxNo) + '</span>' +
+            '<div class="rx-head-id">' +
+              '<span class="rx-rx" aria-hidden="true">처방</span>' +
+              '<span class="rx-kicker">오늘의 사주 개운 처방전</span>' +
+            '</div>' +
+            '<div class="rx-head-code">' +
+              '<span class="rx-no" id="rx-no">' + esc(rx.rxNo) + '</span>' +
+              barcodeSvg(rx.rxNo) +
+            '</div>' +
           '</div>' +
           '<div class="rx-title-row">' +
             '<div>' +
               '<h1 class="rx-day">' + today.day.ko + '(' + today.day.hanja + ')일</h1>' +
               '<p class="rx-date">' + dateLine + '</p>' +
-              '<p class="rx-patient"><span class="rx-patient-label">수진자</span><span class="rx-patient-name">' + who + '</span></p>' +
+              '<p class="rx-patient"><span class="rx-patient-label">이름</span><span class="rx-patient-name">' + who + '</span></p>' +
             '</div>' +
             '<div class="rx-state" data-state="' + rx.stateKey + '">' +
               '<span class="rx-state-label">' + rx.stateLabel + '</span>' +
@@ -253,6 +280,8 @@
             '</div>' +
           '</div>' +
         '</header>' +
+
+        cutHtml() +
 
         '<section class="today" aria-label="오늘의 컨디션과 럭키 아이템">' +
           '<div class="today-block">' +
@@ -313,6 +342,8 @@
           '<ol class="rx-list">' + fiveHtml + '</ol>' +
         '</section>' +
 
+        cutHtml() +
+
         '<section class="y2027" aria-label="2027 정미년 미리 보기">' +
           '<p class="label">2027 정미년(丁未) 미리 보기</p>' +
           '<p class="y2027-title">' + esc(rx.year2027.title) + ' — ' + esc(rx.year2027.tag) + '</p>' +
@@ -320,16 +351,24 @@
           '<p class="y2027-sum">' + esc(rx.year2027.summary) + '</p>' +
         '</section>' +
 
-        '<p class="rx-status" id="rx-status" role="status" aria-live="polite"></p>' +
-        '<div class="rx-actions">' +
+        '<div class="rx-sign">' +
+          '<div class="rx-sign-text">' +
+            '<p class="rx-sign-label">처방 발행</p>' +
+            '<p class="rx-sign-issuer">사주 개운 처방전 · eventmoa.pe.kr/saju-rx</p>' +
+          '</div>' +
+          '<div class="rx-stamp" role="img" aria-label="개운처방 도장"><span>開</span><span>運</span><span>處</span><span>方</span></div>' +
+        '</div>' +
+      '</article>' +
+
+      '<p class="rx-status" id="rx-status" role="status" aria-live="polite"></p>' +
+      '<div class="rx-actions">' +
           '<button type="button" class="btn btn-primary" id="btn-save">처방전 이미지 저장 (인스타 스토리·피드용)</button>' +
           '<button type="button" class="btn btn-outline" id="btn-share">공유하기 (카톡·인스타)</button>' +
           '<button type="button" class="btn btn-outline" id="btn-x">X로 공유</button>' +
           '<button type="button" class="btn btn-outline" id="btn-copy">공유 멘트 복사</button>' +
           '<button type="button" class="btn btn-outline" id="btn-again">다시 처방받기</button>' +
-        '</div>' +
-        '<p class="rx-disclaimer">재미·참고용 명리학 풀이입니다. 의학적·재정적 판단의 근거로 쓰지 마세요. 생년월일·출생 시간은 화면과 저장 이미지에 표시하지 않으며, 이 브라우저에만 저장됩니다. 사주는 양력 생일·입춘 기준 연주·24절기 근사 월주·1900-01-01 甲戌일 기준 일주로 계산합니다.</p>' +
-      '</article>';
+      '</div>' +
+      '<p class="rx-disclaimer">재미·참고용 명리학 풀이입니다. 의학적·재정적 판단의 근거로 쓰지 마세요. 생년월일·출생 시간은 화면과 저장 이미지에 표시하지 않으며, 이 브라우저에만 저장됩니다. 사주는 양력 생일·입춘 기준 연주·24절기 근사 월주·1900-01-01 甲戌일 기준 일주로 계산합니다.</p>';
 
     viewResult.innerHTML = html;
 

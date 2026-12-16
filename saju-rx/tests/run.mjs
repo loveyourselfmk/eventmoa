@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
-const files = ['js/manseryeok.js', 'js/prescriptions.js', 'tests/suite.js'];
+const files = ['js/manseryeok.js', 'js/prescriptions.js', 'js/canvas.js', 'tests/suite.js'];
 
 const sandbox = {
   console,
@@ -23,6 +23,12 @@ const sandbox = {
 };
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
+// 결과 화면·PNG 소스에 대한 정적 검증용 (테두리·스탬프·개인정보 문구)
+const sources = {};
+for (const f of ['index.html', 'css/style.css', 'js/app.js', 'js/canvas.js']) {
+  sources[f] = fs.readFileSync(path.join(root, f), 'utf8');
+}
+vm.runInContext('var __SOURCES__ = ' + JSON.stringify(sources) + ';', sandbox);
 for (const f of files) {
   vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), sandbox, { filename: f });
 }
