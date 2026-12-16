@@ -29,8 +29,8 @@
   var FAINT = '#8a8a8a';
   // 인주색 — 開運處方 도장 테두리·한자만. `처방 발행` 글자는 기존 회색(FAINT) 유지
   var STAMP_INK = '#B8332A';
-  // 하단 서명란 도장 한 변 — 푸터 주소 줄과 충분히 떨어지도록 66 → 56
-  var STAMP_SIZE = 56;
+  // 하단 서명란 도장 한 변 — 푸터 주소 줄과 충분히 떨어지도록 66 → 52
+  var STAMP_SIZE = 52;
   var LW = 2;
 
   var STACK = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
@@ -305,7 +305,7 @@
       for (var i = 0; i < 4; i++) {
         var gx = -size / 2 + (i % 2) * cell + cell / 2;
         var gy = -size / 2 + Math.floor(i / 2) * cell + cell / 2;
-        txtCentered(chars[i], gx, gy + 1, '700 20px ' + SERIF, STAMP_INK);
+        txtCentered(chars[i], gx, gy + 1, '700 18px ' + SERIF, STAMP_INK);
       }
       ctx.restore();
     }
@@ -355,7 +355,7 @@
     var stateY = stateX < x0 + bigW + 20 ? y : y + 4;
     box(stateX, stateY, stateW, 56, PAPER, INK);
     txt(stateText, stateX + 22, stateY + 15, f(700, 24), INK, 'left');
-    y += 80;
+    y += 76;
 
     // 날짜 + 이름 (이름 미입력 시 '익명') — 생년월일·출생 시각은 표시하지 않는다
     txt(rx.dateDot + ' ' + rx.weekdayKo + '  ·  이름 ' + (name || '익명'), x0, y, f(500, 26), SOFT, 'left');
@@ -366,7 +366,7 @@
     txt(sumPrefix, x0, y, f(500, 19), FAINT, 'left');
     ctx.font = f(500, 19);
     txt(rx.lackText, x0 + ctx.measureText(sumPrefix).width, y, f(700, 19), elColor(natal.lacking), 'left');
-    y += 28;
+    y += 24;
 
     /* 오행 비율 막대 — 오행 5색 포인트 (웹 화면과 같은 배색·같은 순서) */
     var barTop = y;
@@ -401,9 +401,9 @@
       ctx.font = lFont;
       elLX += elDot + 6 + Math.ceil(ctx.measureText(lLabel).width) + 20;
     }
-    y += 28;
+    y += 24;
     tear(y);
-    y += 20;
+    y += 16;
 
     /* 3. 임상 소견 */
     txt('임상 소견', x0, y, f(700, 17), MUTED, 'left');
@@ -437,7 +437,7 @@
     if (luckyText !== rx.luckyItem) luckyText = luckyText.slice(0, -1) + '…';
     txt(luckyText, x0 + 30, y + 54, f(800, 50), PAPER, 'left');
     txt(rx.luckyItemSub, x0 + 30, y + 114, f(400, 18), '#bdbdbd', 'left');
-    y += luckyH + 22;
+    y += luckyH + 18;
 
     /* 5. 피할 것 / 밀어붙일 것 */
     hr(y);
@@ -484,7 +484,7 @@
 
     y = doEnd + 8;
     hr(y);
-    y += 24;
+    y += 20;
 
     /* 6. 오늘의 처방 5 — 라벨 칸 회색 바탕의 처방전 표 */
     var TITLE_FONT = f(800, 30);
@@ -517,8 +517,8 @@
     var valueX = colX + VAL_PAD_L;
     var valueW = x1 - VAL_PAD_R - valueX;
 
-    var ROW_H = 45;
-    var ITEM_ROW_H = 74;
+    var ROW_H = 42;
+    var ITEM_ROW_H = 70;
     var ITEM_LINE_GAP = 8;   // 05 행 제목 잉크와 설명 잉크 사이 간격
     var tableTop = y + titleInk.h + TABLE_GAP;
     var rowHeights = [];
@@ -607,12 +607,11 @@
     }
 
     /* 7. 푸터 (아래 고정) + 하단 서명란 도장(開運處方) */
-    // 푸터·도장 모두 카드 아래 기준 고정 좌표 — 본문 길이와 상관없이 서로 겹치지 않는다.
-    // 푸터 글자 잉크 상단에서 STAMP_GAP(46px)만큼 띄운 위에 도장을 놓는다 (회전 여유 4px 포함).
-    var STAMP_GAP = 46;
+    // 푸터는 카드 아래 고정, 도장은 절취 점선과 푸터 잉크 상단의 정중앙에 놓는다.
+    // 위아래 여백이 같아지고, 본문이 길어도 주소 줄 위로 최소 34px은 띄워진다.
     var footY = H - PAD - 13;
     var footInkTop = footY + 3;                        // 17px 모노 글자의 실제 잉크 시작
-    var stampCy = footInkTop - STAMP_GAP - STAMP_SIZE / 2 - 4;
+    var stampCy = Math.min((y + footInkTop) / 2, footInkTop - 34 - STAMP_SIZE / 2 - 3);
     drawStamp(x1 - STAMP_SIZE / 2, stampCy);
     txt('처방 발행', x1 - STAMP_SIZE - 18, stampCy - 10, f(600, 15), FAINT, 'right');
     var footText = '재미·참고용 명리학 풀이';
