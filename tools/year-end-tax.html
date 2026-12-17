@@ -202,6 +202,19 @@
     }
     footer a { color: #374151; text-decoration: none; }
 
+    @media (max-width: 560px) {
+      table { display: block; }
+      table thead { display: none; }
+      table tbody { display: block; }
+      table tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+      table th, table td { display: block; width: auto; border: 0; padding: 0; }
+      table th { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 3px; white-space: normal; }
+      table td { font-size: 13px; color: #374151; }
+      table td + td { margin-top: 5px; }
+      table td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 1px; }
+      .table-scroll { overflow-x: visible; }
+    }
+
     @media (max-width: 380px) { .result-amount { font-size: 25px; } }
     @media (max-width: 420px) {
       .topbar-inner { padding: 12px 16px; }
@@ -589,17 +602,17 @@
           <tr><th style="width:118px;">항목</th><th>공제 금액·비율</th><th>한도·요건</th></tr>
         </thead>
         <tbody>
-          <tr><th>근로소득공제</th><td>총급여 70%·40%·15%·5%·2%</td><td>최대 2,000만원</td></tr>
-          <tr><th>기본공제</th><td>1명당 150만원</td><td>본인·배우자·부양가족, 소득 100만원 이하</td></tr>
-          <tr><th>경로우대·한부모</th><td>1명당 100만원</td><td>70세 이상, 배우자 없이 자녀 부양</td></tr>
-          <tr><th>4대보험료</th><td>근로자 부담분 전액</td><td>국민연금·건강보험·장기요양·고용보험</td></tr>
-          <tr><th>주택청약종합저축</th><td>납입액의 40%</td><td>연 300만원까지, 총급여 7,000만원 이하 무주택 세대주·배우자</td></tr>
-          <tr><th>신용카드 등</th><td>신용 15%·체크·현금영수증 30%·대중교통·전통시장 40%</td><td>총급여 25% 초과분, 기본 300만·250만원 + 자녀 가산 + 추가 300만·200만원</td></tr>
-          <tr><th>연금계좌</th><td>세액공제 16.5%·13.2%</td><td>연금저축 600만원, IRP 합산 900만원</td></tr>
-          <tr><th>월세액</th><td>세액공제 17%·15%</td><td>연 1,000만원, 총급여 8,000만원 이하 무주택 세대주</td></tr>
-          <tr><th>자녀세액공제</th><td>1명 25만·2명 55만·3명 이상 55만＋40만원</td><td>9세 이상 기본공제 대상 자녀(2026년 귀속)</td></tr>
-          <tr><th>근로소득세액공제</th><td>산출세액 130만원까지 55%, 초과분 30%</td><td>총급여에 따라 74만·66만·50만·20만원</td></tr>
-          <tr><th>표준세액공제</th><td>13만원</td><td>특별세액공제·월세액 공제를 13만원보다 적게 받을 때</td></tr>
+          <tr><th>근로소득공제</th><td data-label="공제 금액·비율">총급여 70%·40%·15%·5%·2%</td><td data-label="한도·요건">최대 2,000만원</td></tr>
+          <tr><th>기본공제</th><td data-label="공제 금액·비율">1명당 150만원</td><td data-label="한도·요건">본인·배우자·부양가족, 소득 100만원 이하</td></tr>
+          <tr><th>경로우대·한부모</th><td data-label="공제 금액·비율">1명당 100만원</td><td data-label="한도·요건">70세 이상, 배우자 없이 자녀 부양</td></tr>
+          <tr><th>4대보험료</th><td data-label="공제 금액·비율">근로자 부담분 전액</td><td data-label="한도·요건">국민연금·건강보험·장기요양·고용보험</td></tr>
+          <tr><th>주택청약종합저축</th><td data-label="공제 금액·비율">납입액의 40%</td><td data-label="한도·요건">연 300만원까지, 총급여 7,000만원 이하 무주택 세대주·배우자</td></tr>
+          <tr><th>신용카드 등</th><td data-label="공제 금액·비율">신용 15%·체크·현금영수증 30%·대중교통·전통시장 40%</td><td data-label="한도·요건">총급여 25% 초과분, 기본 300만·250만원 + 자녀 가산 + 추가 300만·200만원</td></tr>
+          <tr><th>연금계좌</th><td data-label="공제 금액·비율">세액공제 16.5%·13.2%</td><td data-label="한도·요건">연금저축 600만원, IRP 합산 900만원</td></tr>
+          <tr><th>월세액</th><td data-label="공제 금액·비율">세액공제 17%·15%</td><td data-label="한도·요건">연 1,000만원, 총급여 8,000만원 이하 무주택 세대주</td></tr>
+          <tr><th>자녀세액공제</th><td data-label="공제 금액·비율">1명 25만·2명 55만·3명 이상 55만＋40만원</td><td data-label="한도·요건">9세 이상 기본공제 대상 자녀(2026년 귀속)</td></tr>
+          <tr><th>근로소득세액공제</th><td data-label="공제 금액·비율">산출세액 130만원까지 55%, 초과분 30%</td><td data-label="한도·요건">총급여에 따라 74만·66만·50만·20만원</td></tr>
+          <tr><th>표준세액공제</th><td data-label="공제 금액·비율">13만원</td><td data-label="한도·요건">특별세액공제·월세액 공제를 13만원보다 적게 받을 때</td></tr>
         </tbody>
       </table>
     </div>
@@ -622,11 +635,11 @@
           <tr><th style="width:132px;">항목</th><th>2025년 귀속</th><th>2026년 귀속</th></tr>
         </thead>
         <tbody>
-          <tr><th>자녀세액공제 대상</th><td>8세 이상</td><td><em>9세 이상</em> (2017년생은 13세부터)</td></tr>
-          <tr><th>신용카드 기본 한도</th><td>300만·250만원</td><td>자녀 1명 <em>350만·275만원</em>, 2명 이상 <em>400만·300만원</em></td></tr>
-          <tr><th>월세 세액공제</th><td>세대당 1명</td><td>주소지를 달리하는 무주택 맞벌이는 <em>각각 공제</em>(부부 합산 1,000만원)</td></tr>
-          <tr><th>보육수당 비과세</th><td>근로자 1인당 월 20만원</td><td>6세 이하 자녀 <em>1명당</em> 월 20만원</td></tr>
-          <tr><th>교육비 세액공제</th><td>미취학 아동 학원비</td><td>9세 미만·초2 이하 <em>예능·체육 학원비</em>까지, 대학생 자녀 소득요건 폐지</td></tr>
+          <tr><th>자녀세액공제 대상</th><td data-label="2025년 귀속">8세 이상</td><td data-label="2026년 귀속"><em>9세 이상</em> (2017년생은 13세부터)</td></tr>
+          <tr><th>신용카드 기본 한도</th><td data-label="2025년 귀속">300만·250만원</td><td data-label="2026년 귀속">자녀 1명 <em>350만·275만원</em>, 2명 이상 <em>400만·300만원</em></td></tr>
+          <tr><th>월세 세액공제</th><td data-label="2025년 귀속">세대당 1명</td><td data-label="2026년 귀속">주소지를 달리하는 무주택 맞벌이는 <em>각각 공제</em>(부부 합산 1,000만원)</td></tr>
+          <tr><th>보육수당 비과세</th><td data-label="2025년 귀속">근로자 1인당 월 20만원</td><td data-label="2026년 귀속">6세 이하 자녀 <em>1명당</em> 월 20만원</td></tr>
+          <tr><th>교육비 세액공제</th><td data-label="2025년 귀속">미취학 아동 학원비</td><td data-label="2026년 귀속">9세 미만·초2 이하 <em>예능·체육 학원비</em>까지, 대학생 자녀 소득요건 폐지</td></tr>
         </tbody>
       </table>
     </div>
