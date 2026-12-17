@@ -69,6 +69,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://eventmoa.pe.kr/posts/20261217_npsonair.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eventmoa.pe.kr/posts/20261217_taxtribunal.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eventmoa.pe.kr/posts/20261218_korad.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://eventmoa.pe.kr/posts/20261218_seoulnews.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -94,6 +112,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://eventmoa.pe.kr/posts/20261220_seocho.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://eventmoa.pe.kr/posts/20261221_mediastat.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -105,6 +129,12 @@
   </url>
   <url>
     <loc>https://eventmoa.pe.kr/posts/20261223_blcm.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eventmoa.pe.kr/posts/20261224_sh.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
