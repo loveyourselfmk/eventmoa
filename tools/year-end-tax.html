@@ -100,8 +100,11 @@
     input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     input[type="number"] { -moz-appearance: textfield; }
 
-    .pair { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 560px) { .pair { grid-template-columns: 1fr 1fr; } .pair .field + .field { border-top: 0; padding-top: 0; margin-top: 0; } }
+    .pair { display: grid; grid-template-columns: 1fr; gap: 22px 16px; }
+    @media (min-width: 560px) {
+      .pair { grid-template-columns: 1fr 1fr; }
+      .pair .field + .field { border-top: 0; padding-top: 0; margin-top: 0; }
+    }
 
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .chip {
