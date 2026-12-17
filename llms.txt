@@ -11,7 +11,7 @@ Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, n
 - 업데이트: 매일 12:30(한국 표준시)에 목록을 갱신하고, 마감일이 지난 이벤트는 목록에서 뺍니다. 따라서 이 파일의 이벤트는 2026-12-17 기준 스냅샷이며, 그 이후의 최신 목록은 https://eventmoa.pe.kr/ 에서 확인해야 합니다.
 - 참여자 개인정보: 사이트는 이용자의 개인정보를 서버에 저장하지 않습니다. 참여 완료 체크 표시는 이용자 브라우저(localStorage)에만 남습니다. 개인정보는 각 이벤트의 주최 기관 페이지에서 해당 기관 방침에 따라 수집됩니다.
 - 사이트 구조: 홈(index)은 이벤트 목록·진행 중 건수·기준 날짜를 정적 HTML에도 직접 넣어 두어 JavaScript를 실행하지 않는 크롤러도 목록을 읽을 수 있고, 브라우저에서는 스크립트가 필터·완료 체크·D-day를 다시 그립니다. 이벤트별 사실관계(주최, 경품, 마감, 참여 방법)는 아래의 개별 상세 페이지에 HTML로 들어 있습니다.
-- 문의·제보: 문의 페이지 https://eventmoa.pe.kr/contact.html · 운영자 이메일 alsrud7664@gmail.com · GitHub 저장소 https://github.com/loveyourselfmk/eventmoa 의 이슈.
+- 문의·제보: 문의 페이지 https://eventmoa.pe.kr/contact.html · GitHub 저장소 https://github.com/loveyourselfmk/eventmoa 의 이슈.
 
 ## 계산기 (로그인 없이 무료)
 
@@ -38,7 +38,7 @@ Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, n
 
 - [소개](https://eventmoa.pe.kr/about.html): 사이트 성격, 다루는 정보, 주최 기관 책임과 조기 마감 가능성 안내.
 - [개인정보처리방침](https://eventmoa.pe.kr/privacy.html): 서버에 개인정보를 저장하지 않는다는 방침, Google AdSense 쿠키와 맞춤형 광고 거부 방법, 외부 링크 처리. 시행일 2026-12-14.
-- [문의](https://eventmoa.pe.kr/contact.html): 운영 문의와 링크 제보. 운영자 이메일 alsrud7664@gmail.com, GitHub 저장소 이슈.
+- [문의](https://eventmoa.pe.kr/contact.html): 운영 문의와 링크 제보. GitHub 저장소 이슈.
 - [사이트맵](https://eventmoa.pe.kr/sitemap.xml): 수록된 모든 페이지의 URL 목록.
 - [robots.txt](https://eventmoa.pe.kr/robots.txt): 모든 크롤러에 전체 접근을 허용(Allow: /)하고 있습니다.
 
