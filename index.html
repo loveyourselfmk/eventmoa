@@ -200,7 +200,7 @@
 
     .tool-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin: 12px 0 4px;
     }
@@ -232,6 +232,12 @@
       --tool-bg: #faf5f3;
       --tool-line: #ecddd5;
       --tool-accent: #8b5038;
+    }
+
+    .tool-card--ink {
+      --tool-bg: #f7f7f8;
+      --tool-line: #e2e3e7;
+      --tool-accent: #111111;
     }
 
     .tool-card:hover {
@@ -590,7 +596,7 @@
     <div class="topbar-inner">
       <a class="brand" href="/">이벤트모아</a>
       <nav class="top-nav">
-        <a href="#tools">계산기 3종</a>
+        <a href="#tools">계산기 4종</a>
         <a href="about.html">소개</a>
         <a href="privacy.html">개인정보처리방침</a>
       </nav>
@@ -614,6 +620,14 @@
       <span class="section-note">로그인 없이 무료</span>
     </div>
     <div class="tool-grid">
+      <a class="tool-card tool-card--ink" href="tools/year-end-tax.html">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M8 6.5h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 14.5h.01M12 14.5h.01M16 14.5h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+        </span>
+        <span class="tool-name">연말정산 소득공제·환급액 계산기</span>
+        <span class="tool-desc">연봉·가족·카드·청약·연금저축·월세로 예상 환급액과 계산 과정까지</span>
+        <span class="tool-cta">계산하러 가기 <span class="tool-arrow" aria-hidden="true">→</span></span>
+      </a>
       <a class="tool-card" href="tools/card-tax-deduction.html">
         <span class="tool-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19"/><path d="M6 15h4.5"/></svg>
