@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>생활 가이드 | 이벤트모아</title>
+  <meta name="description" content="연말정산 월세 세액공제·소득·세액공제 체크리스트, 서울 청년 임대주택·청약통장, 공공기관 이벤트 개인정보 구별법, 알뜰폰·고정비·카드 소득공제, 1인 가구 예산, 포인트 정리, 2026 건강검진까지 표와 체크리스트로 정리한 생활 가이드 12편." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="이벤트모아" />
+  <link rel="canonical" href="https://eventmoa.pe.kr/guides/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="이벤트모아" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="생활 가이드 | 이벤트모아" />
+  <meta property="og:description" content="연말정산·청년 임대주택·알뜰폰·고정비·포인트·건강검진까지 표와 체크리스트로 정리한 생활 가이드 12편." />
+  <meta property="og:url" content="https://eventmoa.pe.kr/guides/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="생활 가이드 | 이벤트모아" />
+  <meta name="twitter:description" content="연말정산·청년 임대주택·알뜰폰·고정비·포인트·건강검진까지 표와 체크리스트로 정리한 생활 가이드 12편." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface-alt: #f8f9fa;
+      --ink: #111111;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
+    }
+    .topbar { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    .topbar-inner {
+      max-width: 720px; margin: 0 auto; padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .brand { flex: 0 0 auto; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
+    .top-nav {
+      display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500;
+      white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+    }
+    .top-nav::-webkit-scrollbar { display: none; }
+    .top-nav a { color: var(--muted); text-decoration: none; }
+    .top-nav a:hover { color: var(--ink); }
+    .top-nav a.current { color: var(--ink); font-weight: 700; }
+    main { max-width: 720px; margin: 0 auto; padding: 24px 18px 0; }
+    .crumb { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .crumb a { color: var(--muted); text-decoration: none; }
+    .crumb a:hover { color: var(--ink); text-decoration: underline; }
+    .eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+    h1 { margin: 0 0 8px; font-size: 23px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.35; }
+    .updated { margin: 0 0 12px; font-size: 12px; color: var(--muted); }
+    .lede { margin: 0 0 18px; font-size: 15px; color: #374151; }
+    .toc { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); padding: 12px 0; margin: 0 0 8px; font-size: 13px; }
+    .toc strong { display: block; font-size: 12px; letter-spacing: 0.02em; margin-bottom: 6px; }
+    .toc ol { margin: 0; padding-left: 18px; }
+    .toc li { margin: 2px 0; }
+    .toc a { color: #374151; text-decoration: none; }
+    .toc a:hover { color: var(--ink); text-decoration: underline; }
+    h2 {
+      margin: 34px 0 12px; padding-top: 16px; border-top: 1px solid var(--ink);
+      font-size: 17px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4;
+    }
+    h3 { margin: 20px 0 8px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    p { margin: 10px 0; font-size: 15px; }
+    ul, ol { margin: 10px 0; padding-left: 20px; font-size: 15px; }
+    li { margin: 5px 0; }
+    a { color: #111111; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
+    th, td { border: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--surface-alt); font-weight: 700; white-space: nowrap; }
+    td:first-child { font-weight: 600; }
+    .checklist { list-style: none; padding-left: 0; margin: 12px 0; }
+    .checklist li { position: relative; padding-left: 24px; margin: 7px 0; }
+    .checklist li::before {
+      content: ""; position: absolute; left: 0; top: 6px; width: 12px; height: 12px;
+      border: 1px solid var(--ink); background: #ffffff;
+    }
+    .example { border: 1px solid var(--ink); padding: 14px 16px; margin: 16px 0; font-size: 14.5px; }
+    .example .label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border: 1px solid var(--ink); padding: 1px 6px; margin-bottom: 8px; }
+    .example p { margin: 6px 0; font-size: 14.5px; }
+    .mistakes { border-left: 2px solid var(--ink); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 12px 16px; margin: 16px 0; background: var(--surface-alt); font-size: 14.5px; }
+    .mistakes ul { margin: 6px 0 0; font-size: 14.5px; }
+    .note { font-size: 13px; color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+    .cta { display: inline-block; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 9px 14px; }
+    .cta.solid { background: var(--ink); color: #ffffff; }
+    .related { border-top: 1px solid var(--line); margin-top: 34px; padding-top: 14px; }
+    .related h2 { border-top: 0; margin: 0 0 8px; padding-top: 0; font-size: 15px; }
+    .related ul { list-style: none; padding-left: 0; margin: 0; font-size: 14px; }
+    .related li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .related a { text-decoration: none; font-weight: 600; }
+    .related a:hover { text-decoration: underline; }
+    .related span { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+    .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; font-size: 13.5px; }
+    .pager a { text-decoration: none; color: #374151; }
+    .pager a:hover { color: var(--ink); text-decoration: underline; }
+    .pager span { color: var(--muted); }
+    .source { margin-top: 24px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+    .source a { color: #374151; }
+    .disclaimer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; margin-top: 14px; }
+    footer.footer {
+      max-width: 720px; margin: 32px auto 0; padding: 18px 18px 0;
+      border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-size: 12px; color: var(--muted);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .footer a { color: var(--muted); text-decoration: none; }
+    .footer a:hover { color: var(--ink); }
+    /* 허브 */
+    .hub-intro { margin-bottom: 8px; }
+    .guide-list { list-style: none; padding: 0; margin: 18px 0 0; }
+    .guide-card { border-top: 1px solid var(--line); padding: 16px 0 14px; }
+    .guide-card:last-child { border-bottom: 1px solid var(--line); }
+    .guide-card a { display: block; text-decoration: none; color: var(--ink); }
+    .guide-card .no { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .guide-card h3 { margin: 4px 0 4px; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; }
+    .guide-card a:hover h3 { text-decoration: underline; }
+    .guide-card .desc { margin: 0; font-size: 13.5px; color: #4b5563; }
+    .guide-card .meta { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+    @media (max-width: 420px) {
+      .topbar-inner { padding: 12px 16px; }
+      .top-nav { gap: 10px; font-size: 12px; }
+      h1 { font-size: 21px; }
+    }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3306346345355467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "이벤트모아 생활 가이드",
+      "description": "연말정산·월세 세액공제·청년 임대주택·청약통장·알뜰폰·건강검진·포인트 정리까지, 공공 제도와 생활비를 직접 계산해 정리한 이벤트모아의 오리지널 생활 가이드 12편.",
+      "inLanguage": "ko",
+      "url": "https://eventmoa.pe.kr/guides/",
+      "isPartOf": {
+        "@type": "WebPage",
+        "@id": "https://eventmoa.pe.kr/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://eventmoa.pe.kr/guides/rent-tax-credit-2026.html",
+          "name": "2026년 귀속 월세 세액공제 조건·한도·서류 정리"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://eventmoa.pe.kr/guides/year-end-tax-checklist.html",
+          "name": "연말정산 놓치기 쉬운 소득·세액공제 체크리스트"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://eventmoa.pe.kr/guides/seoul-youth-housing.html",
+          "name": "서울 청년 임대주택 — 행복주택·매입임대·청년안심주택 차이와 신청 순서"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "url": "https://eventmoa.pe.kr/guides/youth-housing-subscription-account.html",
+          "name": "청년 청약통장·무주택·소득 기준 계산하는 법"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "url": "https://eventmoa.pe.kr/guides/public-event-privacy-phishing.html",
+          "name": "공공기관 무료 이벤트·만족도 조사 참여 시 개인정보·스미싱 구별법"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "url": "https://eventmoa.pe.kr/guides/survey-event-winning-checklist.html",
+          "name": "온라인 설문·경품 이벤트 당첨 확률 높이는 현실적인 체크리스트"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "url": "https://eventmoa.pe.kr/guides/year-end-fixed-costs.html",
+          "name": "연말 고정비 줄이는 방법 — 구독 서비스·카드 혜택·통신비 점검 순서"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "url": "https://eventmoa.pe.kr/guides/mvno-plan-checklist.html",
+          "name": "알뜰폰 요금제 고를 때 꼭 확인해야 할 5가지 — 약정·통화·데이터·고객센터"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "url": "https://eventmoa.pe.kr/guides/card-spending-ratio.html",
+          "name": "신용카드·체크카드 연말정산 황금 비율 계산과 소비 배분 팁"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "url": "https://eventmoa.pe.kr/guides/single-household-budget.html",
+          "name": "1인 가구 생활비 예산 짜는 법 — 고정비·변동비 분리 기준"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "url": "https://eventmoa.pe.kr/guides/points-gifticon-expiry.html",
+          "name": "모바일 기프티콘·포인트·카드 포인트 소멸 전 현금화·사용법 총정리"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "url": "https://eventmoa.pe.kr/guides/health-checkup-2026.html",
+          "name": "직장인 건강검진 대상 확인·연말 예약 전 주의사항 체크리스트"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">이벤트모아</a>
+      <nav class="top-nav" aria-label="주요 메뉴">
+        <a href="../index.html">이벤트</a>
+        <a href="../tools/year-end-tax.html">계산기</a>
+        <a href="index.html" class="current" aria-current="page">생활 가이드</a>
+        <a href="../saju-rx/">사주 처방전</a>
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <nav class="crumb" aria-label="위치">
+      <a href="../index.html">홈</a><span>/</span><span>생활 가이드</span>
+    </nav>
+    <section class="hub-intro">
+      <p class="eyebrow">생활 가이드 · 12편</p>
+      <h1>돈과 시간을 아껴 주는 생활 가이드</h1>
+      <p class="updated">2026.12.24 기준 · 2026년 귀속 세법·2026년 공공기관 기준</p>
+      <p class="lede">연말정산·월세 공제·청년 임대주택·청약통장·알뜰폰·고정비·포인트·건강검진처럼 해마다 반복되는 일을, 공식 자료에서 확인한 수치와 표·체크리스트·계산 예시로 정리했습니다. 각 글은 직접 계산해 볼 수 있는 계산기와 함께 이어집니다.</p>
+    </section>
+
+    <div class="cta-row" style="margin-top: 6px;">
+      <a class="cta" href="../tools/year-end-tax.html">연말정산 계산기</a>
+      <a class="cta" href="../tools/rent-tax-refund.html">월세 세액공제 계산기</a>
+      <a class="cta" href="../tools/card-tax-deduction.html">카드 소득공제 계산기</a>
+      <a class="cta" href="../saju-rx/">사주 개운 처방전</a>
+    </div>
+
+    <ol class="guide-list" style="list-style: none; padding-left: 0;">
+        <li class="guide-card">
+          <a href="rent-tax-credit-2026.html">
+            <span class="no">01 · 세금·연말정산</span>
+            <h3>2026년 귀속 월세 세액공제 조건·한도·서류 정리</h3>
+            <p class="desc">무주택 세대주·총급여 8,000만원·17%/15%·연 1,000만원 한도와 서류 3가지, 2026년 맞벌이 부부 변경점까지.</p>
+            <p class="meta">2026년 귀속(2027년 1~2월 연말정산) 기준 · 본문 약 2,119자 · 읽는 데 5분</p>
+          </a>
+        </li>
+        <li class="guide-card">
+          <a href="year-end-tax-checklist.html">
+            <span class="no">02 · 세금·연말정산</span>
+            <h3>연말정산 놓치기 쉬운 소득·세액공제 체크리스트</h3>
+            <p class="desc">안경 50만원·산후조리원 200만원·난임 30%·중소기업 감면까지, 간소화에 안 잡히는 공제 10개와 계산 예시.</p>
+            <p class="meta">2026년 귀속(2027년 1~2월 연말정산) 기준 · 본문 약 2,198자 · 읽는 데 5분</p>
+          </a>
+        </li>
+        <li class="guide-card">
+          <a href="seoul-youth-housing.html">
+            <span class="no">03 · 주거·청약</span>
+            <h3>서울 청년 임대주택 — 행복주택·매입임대·청년안심주택 차이와 신청 순서</h3>
+            <p class="desc">행복주택·LH 청년 매입임대·청년안심주택의 임대료·거주기간·소득·자산 기준과 신청처, 접수 순서를 2026년 공고로 비교.</p>
+            <p class="meta">2026년 공고(2025년도 도시근로자 월평균소득) 기준 · 본문 약 2,227자 · 읽는 데 5분</p>
+          </a>
+        </li>
+        <li class="guide-card">
+          <a href="youth-housing-subscription-account.html">
+            <span class="no">04 · 주거·청약</span>
+            <h3>청년 청약통장·무주택·소득 기준 계산하는 법</h3>
+            <p class="desc">만 19~34세·소득 7,000만원 이하·금리 4.5%·월 인정 25만원·소득공제 120만원, 무주택확인서와 소득 계산법.</p>
+            <p class="meta">2026년 11월 30일 가입 소득기준 완화 반영 · 본문 약 2,193자 · 읽는 데 5분</p>
+          </a>
+        </li>
+        <li class="guide-card">
+          <a href="public-event-privacy-phishing.html">
+            <span class="no">05 · 생활 안전</span>
+            <h3>공공기관 무료 이벤트·만족도 조사 참여 시 개인정보·스미싱 구별법</h3>
+            <p class="desc">공식 페이지와 스미싱을 가르는 도메인·폼·요구 정보 신호와 의심될 때 확인·신고하는 순서.</p>
+            <p class="meta">2026년 12월 공공기관 이벤트 공고 형식 기준 · 본문 약 1,818자 · 읽는 데 4분</p>
+          </a>
+        </li>
+        <li class="guide-card">
+          <a href="survey-event-winning-checklist.html">
+            <span class="no">06 · 생활 팁</span>
+            <h3>온라인 설문·경품 이벤트 당첨 확률 높이는 현실적인 체크리스트</h3>
+            <p class="desc">경품 수 대비 참여 규모, 마감 직전 응모, 응모 자격·중복 참여 제한, 성실 응답과 연락처 확인까지.</p>
+            <p class="meta">2026년 12월 공공기관 이벤트 기준 · 본문 약 1,669자 · 읽는 데 4분</p>
+          </a>
+        </li>
+        <li class="guide-card">
+          <a href="year-end-fixed-costs.html">
+            <span class="no">07 · 생활비</span>
+            <h3>연말 고정비 줄이는 방법 — 구독 서비스·카드 혜택·통신비 점검 순서</h3>
+            <p class="desc">구독·카드·통신비·포인트를 30분 안에 점검하는 순서와 절감액 계산 예시, 해지 시 주의사항.</p>
+            <p class="meta">2026년 12월 기준 · 본문 약 1,606자 · 읽는 데 4분</p>
+          </a>
+        </li>
+        <li class="guide-card">
+          <a href="mvno-plan-checklist.html">
+            <span class="no">08 · 생활비</span>
+            <h3>알뜰폰 요금제 고를 때 꼭 확인해야 할 5가지 — 약정·통화·데이터·고객센터</h3>
+            <p class="desc">통신망·할인 후 요금·데이터/통화·약정·위약금·고객센터, 번호이동 3개월 제한과 절감액 계산법.</p>
+            <p class="meta">2026년 12월 기준 · 본문 약 1,778자 · 읽는 데 4분</p>
+          </a>
+        </li>
+        <li class="guide-card">
+          <a href="card-spending-ratio.html">
+            <span class="no">09 · 세금·연말정산</span>
+            <h3>신용카드·체크카드 연말정산 황금 비율 계산과 소비 배분 팁</h3>
+            <p class="desc">총급여 25% 문턱과 15·30·40% 공제율, 자녀 수별 한도, 문턱 채우는 순서와 12월 소비 배분 예시.</p>
+            <p class="meta">2026년 귀속(2026년 사용분) 기준 · 본문 약 1,697자 · 읽는 데 4분</p>
+          </a>
+        </li>
+        <li class="guide-card">
+          <a href="single-household-budget.html">
+            <span class="no">10 · 생활비</span>
+            <h3>1인 가구 생활비 예산 짜는 법 — 고정비·변동비 분리 기준</h3>
+            <p class="desc">2025년 1인 가구 월평균 175만 7,000원, 고정비·변동비 나누는 기준과 50/30/20 예산 예시.</p>
+            <p class="meta">2025년 1인 가구 가계동향조사·「2026 통계로 보는 1인가구」 기준 · 본문 약 1,710자 · 읽는 데 4분</p>
+          </a>
+        </li>
+        <li class="guide-card">
+          <a href="points-gifticon-expiry.html">
+            <span class="no">11 · 생활비</span>
+            <h3>모바일 기프티콘·포인트·카드 포인트 소멸 전 현금화·사용법 총정리</h3>
+            <p class="desc">카드 포인트 통합조회·계좌입금, 기프티콘 3개월 연장과 만료 환불 90%·95% 기준, 소멸 전 체크리스트.</p>
+            <p class="meta">2026년 12월 기준 · 공정위 신유형 상품권 표준약관(2025.9.11 개정) · 본문 약 2,082자 · 읽는 데 5분</p>
+          </a>
+        </li>
+        <li class="guide-card">
+          <a href="health-checkup-2026.html">
+            <span class="no">12 · 건강</span>
+            <h3>직장인 건강검진 대상 확인·연말 예약 전 주의사항 체크리스트</h3>
+            <p class="desc">2026년 대상은 짝수년도 출생자, 비사무직 매년·사무직 격년. 검진기간 12월 31일과 예약 체크리스트.</p>
+            <p class="meta">2026년 일반건강검진 기준 · 본문 약 1,887자 · 읽는 데 4분</p>
+          </a>
+        </li>
+    </ol>
+
+    <p class="source">각 가이드는 국세청·국민건강보험공단·국가데이터처·여신금융협회·공정거래위원회·한국정보통신진흥협회 등 공개 자료를 2026년 12월 24일에 확인해 작성했습니다. 제도는 바뀔 수 있으니 실제 신청·신고 전에 원문 기관의 안내를 다시 확인해 주세요.</p>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 이벤트모아 · eventmoa.pe.kr</span>
+    <div class="footer-links">
+      <a href="../index.html">홈</a>
+      <a href="index.html">생활 가이드</a>
+      <a href="../tools/year-end-tax.html">계산기</a>
+      <a href="../saju-rx/">사주 처방전</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../contact.html">문의</a>
+    </div>
+  </footer>
+</body>
+</html>

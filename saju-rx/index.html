@@ -6,6 +6,9 @@
   <title>사주 개운 처방전 — 오늘의 일진으로 받는 데일리 처방</title>
   <meta name="description" content="생년월일을 한 번만 적어 두면, 내 사주에 부족한 오행과 오늘의 일진(日辰)을 겹쳐 계산해 매일 아침 오늘의 개운 처방전을 내어 드립니다. 오늘의 럭키 아이템·개운 컬러·음식·습관·소품과 이미지 저장까지." />
   <meta name="theme-color" content="#ffffff" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="이벤트모아" />
+  <link rel="canonical" href="https://eventmoa.pe.kr/saju-rx/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="사주 개운 처방전" />
   <meta property="og:locale" content="ko_KR" />
@@ -24,6 +27,39 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
   <link rel="stylesheet" href="css/style.css?v=20261216v9" />
+  <style>
+    /* 크롤러·첫 방문자를 위한 정적 이용 안내 (화이트+블랙 모노톤 1px 선) */
+    .crawl-guide {
+      margin-top: 28px;
+      padding: 18px 0 6px;
+      border-top: 1px solid var(--hair);
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--ink-2);
+      word-break: keep-all;
+    }
+    .crawl-guide h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .crawl-guide h3 {
+      margin: 16px 0 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hair);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .crawl-guide p { margin: 6px 0; }
+    .crawl-guide ol { margin: 6px 0; padding-left: 18px; }
+    .crawl-guide li { margin: 3px 0; }
+    .crawl-guide .crawl-links { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--hair); color: var(--muted); }
+    .crawl-guide a { color: var(--ink); }
+    @media print { .crawl-guide { display: none !important; } }
+  </style>
 </head>
 <body>
   <div class="sheet">
@@ -118,6 +154,24 @@
         <p class="hint">이 처방전은 JavaScript로 만세력과 오늘의 일진을 계산합니다. 브라우저에서 JavaScript를 켜 주세요.</p>
       </noscript>
     </main>
+
+    <section class="crawl-guide" aria-label="사주 개운 처방전 이용 안내">
+      <h2>사주 개운 처방전 이용 안내</h2>
+      <p>사주 개운 처방전은 생년월일(양력)을 한 번 적어 두면, 내 사주 원국에 부족한 오행과 오늘의 일진(日辰)을 겹쳐 계산해 매일 아침 오늘 하루의 개운 처방을 처방전 한 장으로 내어 주는 무료 도구입니다. 회원가입이나 로그인이 없고, 입력한 이름과 생년월일은 서버로 전송·수집되지 않으며 이 브라우저(localStorage)에만 저장됩니다.</p>
+      <h3>이렇게 씁니다</h3>
+      <ol>
+        <li>이름(선택)과 생년월일을 양력 기준으로 적습니다. 음력 생일은 양력으로 바꿔 적어 주세요.</li>
+        <li>태어난 시간을 12지지 시간대에서 고릅니다. 모르면 '모름'을 골라 시주 없이 연·월·일 6글자로 풀이합니다.</li>
+        <li>'오늘의 처방 받기'를 누르면 오늘의 일진과 내 사주를 겹친 처방전이 나옵니다. 처방전은 이미지로 저장하거나 공유할 수 있습니다.</li>
+        <li>다음 날 다시 열면 생일을 다시 적지 않아도 자정(00:00 KST)이 지난 새 처방전이 뜹니다. '2027 정미년 신년사주'에서는 연간 소견서를 볼 수 있습니다.</li>
+      </ol>
+      <h3>오행·십성·2027 정미년 읽는 법</h3>
+      <p>사주 여덟 글자(시주를 모르면 여섯 글자)를 다섯 기운으로 나눈 것이 오행입니다. 나무(木)·불(火)·흙(土)·쇠(金)·물(水)의 개수와 비율을 세어 가장 적은 기운을 '부족한 오행'으로 고르고, 그 기운을 보충하는 색·음식·차·습관·소품을 오늘의 처방으로 제안합니다. 부족한 오행이 둘 이상 같으면 2027 정미년(丁未)의 불·흙 기운이 지나치게 뜨거워지지 않도록 물(水)→쇠(金)→나무(木)→불(火)→흙(土) 순으로 고릅니다.</p>
+      <p>십성은 태어난 날의 천간(일간)을 기준으로 다른 글자와의 관계를 비견·겁재·식신·상관·편재·정재·편관·정관·편인·정인 열 가지로 나눈 것입니다. 재물, 일과 진로, 관계와 건강 중 어느 쪽에 힘이 실리는지 읽는 언어로, 2027년 연간 소견서의 영역별 조언에 쓰입니다.</p>
+      <p>2027 정미년(丁未)은 천간 丁(불)과 지지 未(흙·여름의 끝)이 겹친 해입니다. 내 사주에 불과 흙이 이미 많은지, 물과 쇠가 부족한지에 따라 한 해의 흐름과 채워야 할 기운이 달라집니다.</p>
+      <p>이 처방전은 명리학 전통을 바탕으로 한 재미와 참고용 풀이이며, 의학적·재정적 조언이 아닙니다. 24절기 절입 시각은 근사식이라 실제와 수십 분에서 두 시간 안팎 차이가 날 수 있습니다.</p>
+      <p class="crawl-links"><a href="../index.html">이벤트모아 홈</a> · <a href="../guides/">생활 가이드</a> · <a href="../tools/year-end-tax.html">연말정산 계산기</a></p>
+    </section>
 
     <footer class="site-footer">
       <p>이 처방전은 재미와 참고를 위한 명리학 풀이입니다. 의학적·재정적 조언이 아닙니다.</p>

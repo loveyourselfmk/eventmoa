@@ -589,6 +589,102 @@
       color: var(--muted);
       text-decoration: none;
     }
+
+    /* 사주 처방전 · 생활 가이드 */
+    .feature-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 12px 0 4px;
+      padding: 16px 16px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .feature-card:hover {
+      background: var(--surface-alt);
+    }
+
+    .feature-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .feature-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .feature-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #4b5563;
+      word-break: keep-all;
+    }
+
+    .feature-cta {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .section-more {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .section-more:hover {
+      text-decoration: underline;
+    }
+
+    .guide-intro {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .guide-grid {
+      margin: 10px 0 4px;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .guide-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 11px 2px 10px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .guide-item:hover .guide-title {
+      text-decoration: underline;
+    }
+
+    .guide-no {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .guide-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
   </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3306346345355467" crossorigin="anonymous"></script>
 </head>
@@ -598,6 +694,8 @@
       <a class="brand" href="/">이벤트모아</a>
       <nav class="top-nav">
         <a href="#tools">계산기 4종</a>
+        <a href="guides/">생활 가이드</a>
+        <a href="saju-rx/">💊 사주 처방전</a>
         <a href="about.html">소개</a>
         <a href="privacy.html">개인정보처리방침</a>
       </nav>
@@ -655,6 +753,37 @@
       </a>
     </div>
 
+    <div class="section-head" id="saju">
+      <h2 class="section-title">💊 사주 개운 처방전</h2>
+      <span class="section-note">매일 00:00 갱신 · 로그인 없이 무료</span>
+    </div>
+    <a class="feature-card" href="saju-rx/">
+      <span class="feature-kicker">DAILY SAJU PRESCRIPTION · 2027 정미년</span>
+      <span class="feature-title">태어난 날 한 번 적어 두면, 매일 아침 오늘의 처방이 나옵니다</span>
+      <span class="feature-desc">내 사주에 부족한 오행과 오늘의 일진을 겹쳐 계산해 오늘의 개운 컬러·럭키 아이템·추천 음식·습관을 처방전 한 장으로 내어 드려요. 생년월일은 서버로 전송하지 않고 이 브라우저에만 저장됩니다.</span>
+      <span class="feature-cta">오늘의 처방전 받으러 가기 →</span>
+    </a>
+
+    <div class="section-head" id="guides">
+      <h2 class="section-title">생활 가이드</h2>
+      <a class="section-more" href="guides/">전체 12편 보기 →</a>
+    </div>
+    <p class="guide-intro">연말정산·청년 임대주택·알뜰폰·고정비·포인트·건강검진처럼 해마다 반복되는 일을 표·체크리스트·계산 예시로 정리했어요.</p>
+    <div class="guide-grid">
+      <a class="guide-item" href="guides/rent-tax-credit-2026.html"><span class="guide-no">01 · 세금·연말정산</span><span class="guide-title">2026년 귀속 월세 세액공제 조건·한도·서류 정리</span></a>
+      <a class="guide-item" href="guides/year-end-tax-checklist.html"><span class="guide-no">02 · 세금·연말정산</span><span class="guide-title">연말정산 놓치기 쉬운 소득·세액공제 체크리스트</span></a>
+      <a class="guide-item" href="guides/seoul-youth-housing.html"><span class="guide-no">03 · 주거·청약</span><span class="guide-title">서울 청년 임대주택 — 행복주택·매입임대·청년안심주택 차이와 신청 순서</span></a>
+      <a class="guide-item" href="guides/youth-housing-subscription-account.html"><span class="guide-no">04 · 주거·청약</span><span class="guide-title">청년 청약통장·무주택·소득 기준 계산하는 법</span></a>
+      <a class="guide-item" href="guides/public-event-privacy-phishing.html"><span class="guide-no">05 · 생활 안전</span><span class="guide-title">공공기관 무료 이벤트·만족도 조사 참여 시 개인정보·스미싱 구별법</span></a>
+      <a class="guide-item" href="guides/survey-event-winning-checklist.html"><span class="guide-no">06 · 생활 팁</span><span class="guide-title">온라인 설문·경품 이벤트 당첨 확률 높이는 현실적인 체크리스트</span></a>
+      <a class="guide-item" href="guides/year-end-fixed-costs.html"><span class="guide-no">07 · 생활비</span><span class="guide-title">연말 고정비 줄이는 방법 — 구독 서비스·카드 혜택·통신비 점검 순서</span></a>
+      <a class="guide-item" href="guides/mvno-plan-checklist.html"><span class="guide-no">08 · 생활비</span><span class="guide-title">알뜰폰 요금제 고를 때 꼭 확인해야 할 5가지 — 약정·통화·데이터·고객센터</span></a>
+      <a class="guide-item" href="guides/card-spending-ratio.html"><span class="guide-no">09 · 세금·연말정산</span><span class="guide-title">신용카드·체크카드 연말정산 황금 비율 계산과 소비 배분 팁</span></a>
+      <a class="guide-item" href="guides/single-household-budget.html"><span class="guide-no">10 · 생활비</span><span class="guide-title">1인 가구 생활비 예산 짜는 법 — 고정비·변동비 분리 기준</span></a>
+      <a class="guide-item" href="guides/points-gifticon-expiry.html"><span class="guide-no">11 · 생활비</span><span class="guide-title">모바일 기프티콘·포인트·카드 포인트 소멸 전 현금화·사용법 총정리</span></a>
+      <a class="guide-item" href="guides/health-checkup-2026.html"><span class="guide-no">12 · 건강</span><span class="guide-title">직장인 건강검진 대상 확인·연말 예약 전 주의사항 체크리스트</span></a>
+    </div>
+
     <div class="section-head">
       <h2 class="section-title">진행 중인 무료 이벤트</h2>
       <span class="section-note">마감 임박 순</span>
@@ -685,7 +814,7 @@
               <button class="btn-check" onclick="toggleDone('20261224_mafra')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261224_mafra.html">가이드</a>
-                <a class="link-go" href="https://forms.gle/XTnEtYx66NSn94hB6" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://forms.gle/XTnEtYx66NSn94hB6" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -706,7 +835,7 @@
               <button class="btn-check" onclick="toggleDone('20261224_mpb')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261224_mpb.html">가이드</a>
-                <a class="link-go" href="https://mpb.opentest.kr/" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://mpb.opentest.kr/" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -727,7 +856,7 @@
               <button class="btn-check" onclick="toggleDone('20261224_sh')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261224_sh.html">가이드</a>
-                <a class="link-go" href="https://form.naver.com/response/IMG7wP92VsG" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://form.naver.com/response/IMG7wP92VsG" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -752,7 +881,7 @@
               <button class="btn-check" onclick="toggleDone('20261225_donghak')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261225_donghak.html">가이드</a>
-                <a class="link-go" href="https://www.1894.or.kr/main/?menu=346&amp;mode=write&amp;no=23" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://www.1894.or.kr/main/?menu=346&amp;mode=write&amp;no=23" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -773,7 +902,7 @@
               <button class="btn-check" onclick="toggleDone('20261225_nps')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261225_nps.html">가이드</a>
-                <a class="link-go" href="https://www.npswebzine.kr/html/vol206/event-03.php" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://www.npswebzine.kr/html/vol206/event-03.php" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -794,7 +923,7 @@
               <button class="btn-check" onclick="toggleDone('20261225_nps_voice')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261225_nps_voice.html">가이드</a>
-                <a class="link-go" href="https://form.naver.com/response/Hm4WTfHaRAH" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://form.naver.com/response/Hm4WTfHaRAH" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -815,7 +944,7 @@
               <button class="btn-check" onclick="toggleDone('20261226_incheon')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261226_incheon.html">가이드</a>
-                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSdzwkwUrIJh2NfisZKHkHhlDrXH4zSYcRmJUzfjItnSk8-xfQ/viewform" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSdzwkwUrIJh2NfisZKHkHhlDrXH4zSYcRmJUzfjItnSk8-xfQ/viewform" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -836,7 +965,7 @@
               <button class="btn-check" onclick="toggleDone('20261226_psis')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261226_psis.html">가이드</a>
-                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSfVSeYPOrABWDn0Dhf2a95o6TTPILGi37gvE3tTfShE99QkCQ/viewform" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSfVSeYPOrABWDn0Dhf2a95o6TTPILGi37gvE3tTfShE99QkCQ/viewform" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -857,7 +986,7 @@
               <button class="btn-check" onclick="toggleDone('20261227_data1window')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261227_data1window.html">가이드</a>
-                <a class="link-go" href="https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&amp;qustnr_id=ccebaa36cd5f4636a2c7e82a4d7f9714" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&amp;qustnr_id=ccebaa36cd5f4636a2c7e82a4d7f9714" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -878,7 +1007,7 @@
               <button class="btn-check" onclick="toggleDone('20261227_gangnam')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261227_gangnam.html">가이드</a>
-                <a class="link-go" href="https://form.naver.com/response/JWE3vkc5d1B" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://form.naver.com/response/JWE3vkc5d1B" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -899,7 +1028,7 @@
               <button class="btn-check" onclick="toggleDone('20261227_jeju')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261227_jeju.html">가이드</a>
-                <a class="link-go" href="https://form.naver.com/response/6HNYBNx9kx1" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://form.naver.com/response/6HNYBNx9kx1" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -920,7 +1049,7 @@
               <button class="btn-check" onclick="toggleDone('20261227_youth')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261227_youth.html">가이드</a>
-                <a class="link-go" href="https://campaign.daum-kg.net/shineyouth/" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://campaign.daum-kg.net/shineyouth/" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -941,7 +1070,7 @@
               <button class="btn-check" onclick="toggleDone('20261229_marineedu')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261229_marineedu.html">가이드</a>
-                <a class="link-go" href="https://form.naver.com/response/AfJ4VwFUBhq" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://form.naver.com/response/AfJ4VwFUBhq" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -962,7 +1091,7 @@
               <button class="btn-check" onclick="toggleDone('20261230_seoulcouncil')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261230_seoulcouncil.html">가이드</a>
-                <a class="link-go" href="https://webzine.smc.seoul.kr/2026/12/event.html" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://webzine.smc.seoul.kr/2026/12/event.html" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -983,7 +1112,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_aceetf')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_aceetf.html">가이드</a>
-                <a class="link-go" href="https://www.aceetf.co.kr/cs/notice/7544" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://www.aceetf.co.kr/cs/notice/7544" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1004,7 +1133,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_airkorea')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_airkorea.html">가이드</a>
-                <a class="link-go" href="https://www.airkorea.or.kr/web/eventPopup" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://www.airkorea.or.kr/web/eventPopup" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1025,7 +1154,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_edu4all')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_edu4all.html">가이드</a>
-                <a class="link-go" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1046,7 +1175,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_ekr')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_ekr.html">가이드</a>
-                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSdUftMmmyKYg91gt0LIFfMqTEkKqSernbE6g6I6WUxpnVBu0Q/viewform" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSdUftMmmyKYg91gt0LIFfMqTEkKqSernbE6g6I6WUxpnVBu0Q/viewform" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1067,7 +1196,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_gsis')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_gsis.html">가이드</a>
-                <a class="link-go" href="https://gsis.kwdi.re.kr/gsis/kr/event/EventView.html" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://gsis.kwdi.re.kr/gsis/kr/event/EventView.html" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1088,7 +1217,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_hanbat')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_hanbat.html">가이드</a>
-                <a class="link-go" href="https://www.hangeul.go.kr/webzine/202612/sub3_1.html" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://www.hangeul.go.kr/webzine/202612/sub3_1.html" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1109,7 +1238,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_happyedu')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_happyedu.html">가이드</a>
-                <a class="link-go" href="https://happyedu.moe.go.kr/happyEduMain.do" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://happyedu.moe.go.kr/happyEduMain.do" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1130,7 +1259,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_kepcoquiz')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_kepcoquiz.html">가이드</a>
-                <a class="link-go" href="https://kepcoquiz.kr/" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://kepcoquiz.kr/" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1151,7 +1280,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_korail')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_korail.html">가이드</a>
-                <a class="link-go" href="https://form.naver.com/response/1sMoU0ZbSt3" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://form.naver.com/response/1sMoU0ZbSt3" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1172,7 +1301,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_kric')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_kric.html">가이드</a>
-                <a class="link-go" href="https://kr.enewsstory.com/131/sub3_7.html" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://kr.enewsstory.com/131/sub3_7.html" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1193,7 +1322,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_nabo')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_nabo.html">가이드</a>
-                <a class="link-go" href="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1214,7 +1343,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_suncheon')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_suncheon.html">가이드</a>
-                <a class="link-go" href="https://form.naver.com/response/KR6kMKBvSHQ" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://form.naver.com/response/KR6kMKBvSHQ" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1235,7 +1364,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_tongsang')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_tongsang.html">가이드</a>
-                <a class="link-go" href="https://tongsangnews.kr/common/post/event.html" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://tongsangnews.kr/common/post/event.html" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1256,7 +1385,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_tsmag')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_tsmag.html">가이드</a>
-                <a class="link-go" href="https://forms.gle/yDAiMHbCshFxU3416" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://forms.gle/yDAiMHbCshFxU3416" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1277,7 +1406,7 @@
               <button class="btn-check" onclick="toggleDone('20261225_sonyeco')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261225_sonyeco.html">가이드</a>
-                <a class="link-go" href="https://forms.cloud.microsoft/r/3Q1LfX3b09" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://forms.cloud.microsoft/r/3Q1LfX3b09" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1298,7 +1427,7 @@
               <button class="btn-check" onclick="toggleDone('20261225_cbngo')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261225_cbngo.html">가이드</a>
-                <a class="link-go" href="https://forms.gle/HDow2gYAZj6XCNmu9" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://forms.gle/HDow2gYAZj6XCNmu9" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1319,7 +1448,7 @@
               <button class="btn-check" onclick="toggleDone('20261227_bepa')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261227_bepa.html">가이드</a>
-                <a class="link-go" href="https://form.naver.com/response/ACscBoq8Alf" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://form.naver.com/response/ACscBoq8Alf" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1340,7 +1469,7 @@
               <button class="btn-check" onclick="toggleDone('20261227_drugsafe')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261227_drugsafe.html">가이드</a>
-                <a class="link-go" href="https://form.drugsafe.or.kr/v/lPACrd9aG38LAVw86CJQ" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://form.drugsafe.or.kr/v/lPACrd9aG38LAVw86CJQ" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1361,7 +1490,7 @@
               <button class="btn-check" onclick="toggleDone('20261227_newsmin')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261227_newsmin.html">가이드</a>
-                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSeSlLE-1vvtmiibKz3KdaGo_nnvn5nK6UT7SMPJJo0XHsz3kw/viewform" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSeSlLE-1vvtmiibKz3KdaGo_nnvn5nK6UT7SMPJJo0XHsz3kw/viewform" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1382,7 +1511,7 @@
               <button class="btn-check" onclick="toggleDone('20261228_coastquiz')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261228_coastquiz.html">가이드</a>
-                <a class="link-go" href="https://coast.mof.go.kr/coastScene/event/quiz.do" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://coast.mof.go.kr/coastScene/event/quiz.do" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1403,7 +1532,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_natnorm')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_natnorm.html">가이드</a>
-                <a class="link-go" href="https://form.naver.com/response/ELzF1DEjgGU" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://form.naver.com/response/ELzF1DEjgGU" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1424,7 +1553,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_bpa')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_bpa.html">가이드</a>
-                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1445,7 +1574,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_nhpay')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_nhpay.html">가이드</a>
-                <a class="link-go" href="https://nhpay-action.kr/" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://nhpay-action.kr/" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1466,7 +1595,7 @@
               <button class="btn-check" onclick="toggleDone('20270103_channelj')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20270103_channelj.html">가이드</a>
-                <a class="link-go" href="https://forms.gle/7z6oGNYLKXnraKER7" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://forms.gle/7z6oGNYLKXnraKER7" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1487,7 +1616,7 @@
               <button class="btn-check" onclick="toggleDone('20270104_visitbusan')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20270104_visitbusan.html">가이드</a>
-                <a class="link-go" href="https://form.naver.com/response/1I1QjQVzdER" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://form.naver.com/response/1I1QjQVzdER" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1508,7 +1637,7 @@
               <button class="btn-check" onclick="toggleDone('20261224_dongnae')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261224_dongnae.html">가이드</a>
-                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSfDfT8iKLmy9kNDkvqjNjTofcCr0Ek-CArHgV8e3HPdqWHq5A/viewform" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSfDfT8iKLmy9kNDkvqjNjTofcCr0Ek-CArHgV8e3HPdqWHq5A/viewform" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1529,7 +1658,7 @@
               <button class="btn-check" onclick="toggleDone('20261224_yeongju')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261224_yeongju.html">가이드</a>
-                <a class="link-go" href="https://forms.gle/RrkF3aF6N6ZjAbBC9" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://forms.gle/RrkF3aF6N6ZjAbBC9" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1550,7 +1679,7 @@
               <button class="btn-check" onclick="toggleDone('20261224_tongyeong')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261224_tongyeong.html">가이드</a>
-                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSdtQtXfT4QWZrSIOwnGz47eZlPvrHZdhew5u0XGy1ewPqmVxw/viewform" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSdtQtXfT4QWZrSIOwnGz47eZlPvrHZdhew5u0XGy1ewPqmVxw/viewform" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1571,7 +1700,7 @@
               <button class="btn-check" onclick="toggleDone('20261227_komacon')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261227_komacon.html">가이드</a>
-                <a class="link-go" href="https://form.naver.com/response/OpDyFxnDr2" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://form.naver.com/response/OpDyFxnDr2" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1592,7 +1721,7 @@
               <button class="btn-check" onclick="toggleDone('20261228_ulsanquar')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261228_ulsanquar.html">가이드</a>
-                <a class="link-go" href="https://form.naver.com/response/Jtqvi0Kcwsa" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://form.naver.com/response/Jtqvi0Kcwsa" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1613,7 +1742,7 @@
               <button class="btn-check" onclick="toggleDone('20261228_seoulsports')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261228_seoulsports.html">가이드</a>
-                <a class="link-go" href="https://forms.gle/XSigYBiSt4qH7t6a8" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://forms.gle/XSigYBiSt4qH7t6a8" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1634,7 +1763,7 @@
               <button class="btn-check" onclick="toggleDone('20261229_moleg')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261229_moleg.html">가이드</a>
-                <a class="link-go" href="https://forms.gle/pa7EFZL894hpsiGj8" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://forms.gle/pa7EFZL894hpsiGj8" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1655,7 +1784,7 @@
               <button class="btn-check" onclick="toggleDone('20261231_sangmidang')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20261231_sangmidang.html">가이드</a>
-                <a class="link-go" href="https://www.smdnewsroom.co.kr/spc-event-2026-1210/" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://www.smdnewsroom.co.kr/spc-event-2026-1210/" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1676,7 +1805,7 @@
               <button class="btn-check" onclick="toggleDone('20270108_gwangmyeong')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20270108_gwangmyeong.html">가이드</a>
-                <a class="link-go" href="https://form.naver.com/response/j36IRASjSb" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://form.naver.com/response/j36IRASjSb" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1697,7 +1826,7 @@
               <button class="btn-check" onclick="toggleDone('20270108_kna')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20270108_kna.html">가이드</a>
-                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSd3rbBoEpR9TrSgZz-jen6KpsFy11g1o3d9N9kP2i7AgmaAhw/viewform" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://docs.google.com/forms/d/e/1FAIpQLSd3rbBoEpR9TrSgZz-jen6KpsFy11g1o3d9N9kP2i7AgmaAhw/viewform" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1718,7 +1847,7 @@
               <button class="btn-check" onclick="toggleDone('20270226_nibr')">완료 체크</button>
               <div class="row-links">
                 <a class="link-guide" href="posts/20270226_nibr.html">가이드</a>
-                <a class="link-go" href="https://ehistory.cafe24.com/wp/bio202612/" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="https://ehistory.cafe24.com/wp/bio202612/" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
@@ -1733,6 +1862,8 @@
   <footer class="footer">
     <span>© 2026 이벤트모아 · eventmoa.pe.kr</span>
     <div class="footer-links">
+      <a href="guides/">생활 가이드</a>
+      <a href="saju-rx/">사주 처방전</a>
       <a href="about.html">소개</a>
       <a href="privacy.html">개인정보처리방침</a>
       <a href="contact.html">문의</a>
@@ -2338,7 +2469,7 @@
               </button>
               <div class="row-links">
                 <a class="link-guide" href="posts/${ev.id}.html">가이드</a>
-                <a class="link-go" href="${ev.url}" target="_blank" rel="noopener">바로 응모</a>
+                <a class="link-go" href="${ev.url}" target="_blank" rel="nofollow noopener">바로 응모</a>
               </div>
             </div>
           </article>
