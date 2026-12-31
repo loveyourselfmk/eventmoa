@@ -1,14 +1,14 @@
 # 이벤트모아 (Eventmoa)
 
-> 이벤트모아는 공공기관·지방자치단체·공식 채널이 진행하는 무료 설문조사·퀴즈·경품 이벤트 가운데 회원가입이나 로그인 없이 1~3분 안에 참여할 수 있는 것만 골라 매일 정리하는 한국어 큐레이션 사이트입니다. 사이트 주소는 https://eventmoa.pe.kr 이고, 이 파일은 2026년 12월 31일 기준 진행 중인 이벤트 36건과 연말정산·예적금 계산기 4종을 정리한 것입니다.
+> 이벤트모아는 공공기관·지방자치단체·공식 채널이 진행하는 무료 설문조사·퀴즈·경품 이벤트 가운데 회원가입이나 로그인 없이 1~3분 안에 참여할 수 있는 것만 골라 매일 정리하는 한국어 큐레이션 사이트입니다. 사이트 주소는 https://eventmoa.pe.kr 이고, 이 파일은 2027년 1월 1일 기준 진행 중인 이벤트 14건과 연말정산·예적금 계산기 4종을 정리한 것입니다.
 
-Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, no-login survey and quiz prize events run by Korean public institutions. It is updated daily at 12:30 KST and lists 36 open events plus four tax/savings calculators as of 31 December 2026.
+Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, no-login survey and quiz prize events run by Korean public institutions. It is updated daily at 12:30 KST and lists 14 open events plus four tax/savings calculators as of 1 January 2027.
 
 ## 사이트 정보
 
 - 운영 형태: 개인이 운영하는 큐레이션 보드입니다. 이벤트를 직접 주최하지 않으며, 각 이벤트의 운영·추첨·경품 발송은 주최 기관의 책임으로 진행됩니다.
 - 수록 기준: (1) 회원가입·로그인이 필요 없는 공개 설문·퀴즈, (2) 1~3분 안에 끝나는 짧은 참여, (3) 주최 기관의 공식 페이지나 검증된 응모 링크로 연결되는 것.
-- 업데이트: 매일 12:30(한국 표준시)에 목록을 갱신하고, 마감일이 지난 이벤트는 목록에서 뺍니다. 따라서 이 파일의 이벤트는 2026-12-31 기준 스냅샷이며, 그 이후의 최신 목록은 https://eventmoa.pe.kr/ 에서 확인해야 합니다.
+- 업데이트: 매일 12:30(한국 표준시)에 목록을 갱신하고, 마감일이 지난 이벤트는 목록에서 뺍니다. 따라서 이 파일의 이벤트는 2027-01-01 기준 스냅샷이며, 그 이후의 최신 목록은 https://eventmoa.pe.kr/ 에서 확인해야 합니다.
 - 참여자 개인정보: 사이트는 이용자의 개인정보를 서버에 저장하지 않습니다. 참여 완료 체크 표시는 이용자 브라우저(localStorage)에만 남습니다. 개인정보는 각 이벤트의 주최 기관 페이지에서 해당 기관 방침에 따라 수집됩니다.
 - 사이트 구조: 홈(index)은 이벤트 목록·진행 중 건수·기준 날짜를 정적 HTML에도 직접 넣어 두어 JavaScript를 실행하지 않는 크롤러도 목록을 읽을 수 있고, 브라우저에서는 스크립트가 필터·완료 체크·D-day를 다시 그립니다. 이벤트별 사실관계(주최, 경품, 마감, 참여 방법)는 아래의 개별 상세 페이지에 HTML로 들어 있습니다.
 - 오리지널 콘텐츠: 생활 가이드 12편(https://eventmoa.pe.kr/guides/), 사주 개운 처방전(https://eventmoa.pe.kr/saju-rx/), 계산기 4종. 개별 이벤트 상세 페이지(posts/*.html)는 이벤트 목록으로 연결하는 보조 페이지라 검색 색인에서 제외(noindex, follow)합니다.
@@ -41,34 +41,14 @@ Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, n
 
 - [사주 개운 처방전](https://eventmoa.pe.kr/saju-rx/): 생년월일(양력)과 태어난 시간을 한 번 적어 두면 사주 원국(연·월·일·시주)의 오행 개수·비율과 오늘의 일진(日辰)을 겹쳐 계산해 매일 오늘의 개운 컬러·럭키 아이템·음식·습관·소품 처방전을 내어 주는 정적 도구입니다. 생년월일은 서버로 전송하지 않고 브라우저 localStorage에만 저장하며, 결과와 PNG에는 생년월일·출생 시각을 표시하지 않습니다. 2027 정미년(丁未) 신년사주 연간 소견서(재물·일/진로·관계/건강)도 함께 제공합니다. 재미·참고용 명리학 풀이이며 의학적·재정적 조언이 아닙니다.
 
-## 진행 중인 무료 이벤트 (2026-12-31 기준, 마감 임박 순)
+## 진행 중인 무료 이벤트 (2027-01-01 기준, 마감 임박 순)
 
-- [ACE 미국AI TOP6 Plus 초성 퀴즈 (한국투자신탁운용)](https://eventmoa.pe.kr/posts/20261231_aceetf.html): 주최 한국투자신탁운용(ACE ETF). 경품 투썸 망고생 케이크 50명·애플망고주스+아메리카노 50명 추첨. 마감 2026-12-31. 약 2분·로그인 불필요. 정답 앤트로픽. 당첨 발표 2027-01-07 ACE ETF 홈페이지. 참여 링크 https://www.aceetf.co.kr/cs/notice/7544
-- [한국환경공단 에어코리아 고객만족도 조사](https://eventmoa.pe.kr/posts/20261231_airkorea.html): 주최 한국환경공단 에어코리아. 경품 GS25 모바일 금액권 5,000원권 200명 추첨. 마감 2026-12-31. 약 5분·로그인 불필요, 15문항. 당첨 발표 2027-01-08. 참여 링크 https://www.airkorea.or.kr/web/eventPopup
-- [2026년 부산항만공사 홈페이지 만족도 조사](https://eventmoa.pe.kr/posts/20261231_bpa.html): 주최 부산항만공사(BPA). 경품 모바일 커피쿠폰 20명 추첨. 마감 2026-12-31. 약 4분·로그인 불필요, 구글폼. 참여 링크 https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform
-- [서울특별시교육청·다음 「서울, 모두를 위한 기본교육」 공익캠페인 3종](https://eventmoa.pe.kr/posts/20261231_edu4all.html): 주최 서울특별시교육청·다음. 경품 BHC·메가커피·뚜레쥬르·이디야·도미노피자·투썸 총 495명 추첨. 마감 2026-12-31. 약 1~2분(코너당)·로그인 불필요. 3종 캠페인 각각 응모. 당첨 발표 2027-01-08 11:00. 참여 링크 https://campaign.daum-kg.net/edu4all/
-- [한국농어촌공사 웹진 흙사랑 물사랑 11+12월호 독자 퀴즈](https://eventmoa.pe.kr/posts/20261231_ekr.html): 주최 한국농어촌공사. 경품 배달의민족 5만 원권 2명·투썸플레이스 5천 원권 20명 추첨. 마감 2026-12-31. 약 1분·로그인 불필요. 정답 ② 옥구서부수리조합. 참여 링크 https://docs.google.com/forms/d/e/1FAIpQLSdUftMmmyKYg91gt0LIFfMqTEkKqSernbE6g6I6WUxpnVBu0Q/viewform
-- [성인지통계(GSIS) 12월 퀴즈 이벤트](https://eventmoa.pe.kr/posts/20261231_gsis.html): 주최 한국여성정책연구원. 경품 문화상품권 30명 추첨. 마감 2026-12-31. 약 1~2분·로그인 불필요, 2문항. 참여 링크 https://gsis.kwdi.re.kr/gsis/kr/event/EventView.html
-- [국립한글박물관 한박웃음 2026년 12월호 참여행사 2종](https://eventmoa.pe.kr/posts/20261231_hanbat.html): 주최 국립한글박물관(웹진 〈한박웃음〉 12월호). 경품 네이버페이 5,000원 20명·메가MGC커피 3,000원 20명 추첨. 마감 2026-12-31. 약 1~2분(행사당)·로그인 불필요. 정답 세벌식·공안과·컴퓨터. 참여 링크 https://www.hangeul.go.kr/webzine/202612/sub3_1.html
-- [교육부 행복한교육 2026년 겨울호 빈칸 퀴즈](https://eventmoa.pe.kr/posts/20261231_happyedu.html): 주최 교육부 디지털소통팀(웹진 《행복한교육》). 경품 모바일 상품권 추첨(금액·인원 미표기). 마감 2026-12-31. 약 1분·로그인 불필요. 정답은 '사회정서', 메인 페이지의 '이벤트 참여하기' 버튼으로 참여. 참여 링크 https://happyedu.moe.go.kr/happyEduMain.do
-- [한국전력 전력을 다해 맞혀라! 전력퀴즈 2차](https://eventmoa.pe.kr/posts/20261231_kepcoquiz.html): 주최 한국전력공사(KEPCO). 경품 투썸플레이스 아메리카노 기프티콘 100명 추첨. 마감 2026-12-31. 약 1분·로그인 불필요. 정답은 ② 11년·① 약 9분·③ 혁신상 5관왕, 당첨 발표 2027-01-07 개별 문자. 참여 링크 https://kepcoquiz.kr/
-- [2026 코레일 베스트 서비스 국민투표](https://eventmoa.pe.kr/posts/20261231_korail.html): 주최 한국철도공사(코레일). 경품 아메리카노 1잔 500명 추첨. 마감 2026-12-31 14:00. 약 1분·로그인 불필요, 후보 10개 중 3개 선택. 당첨 발표 2027-01-08. 참여 링크 https://form.naver.com/response/1sMoU0ZbSt3
-- [국가철도공단 웹진 「철길로 미래로」 11+12월호 OX 퀴즈](https://eventmoa.pe.kr/posts/20261231_kric.html): 주최 국가철도공단. 경품 네이버페이 2만 원권 10명 추첨. 마감 2026-12-31. 약 2~3분·로그인 불필요, 5문항. 참여 링크 https://kr.enewsstory.com/131/sub3_7.html
-- [국회예산정책처 2026년 12월 재정 퀴즈](https://eventmoa.pe.kr/posts/20261231_nabo.html): 주최 국회예산정책처. 경품 모바일 커피 쿠폰 30명 추첨. 마감 2026-12-31. 약 1분·로그인 불필요. 정답은 3번 2030년(유보통합 완성 목표 시점). 참여 링크 https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020
-- [〈국가정상화 프로젝트〉 캠페인 만족도 조사](https://eventmoa.pe.kr/posts/20261231_natnorm.html): 주최 대한민국 정부(정책브리핑). 경품 장보기 상품권 1만원 5명·문화상품권 5천원 20명·편의점 이용권 2천원 175명. 마감 2026-12-31(발표 2027-01-08). 약 5분·로그인 불필요, 네이버폼. 캠페인 영상 3편 시청 후 응답. 참여 링크 https://form.naver.com/response/ELzF1DEjgGU
-- [NH pay X 박지훈 광고 온에어 이벤트](https://eventmoa.pe.kr/posts/20261231_nhpay.html): 주최 NH농협카드. 경품 iPhone DUO 1명·LG 스탠바이미2 MAX 1명·닌텐도 스위치2 1명·마샬 윌렌2 스피커 20명. 마감 2026-12-31(당첨 안내 2027-01-07). 약 2분·로그인 불필요, 구글폼. 정답 3번 46초. 참여 링크 https://nhpay-action.kr/
-- [상미당 뉴스룸 가로세로 낱말 퍼즐 이벤트](https://eventmoa.pe.kr/posts/20261231_sangmidang.html): 주최 SPC 상미당 뉴스룸. 경품 해피콘 1만원권 10명·2만원권 5명·해피 폭탄 패키지 3명(총 18명) 추첨. 마감 2026-12-31 23:59(발표 2027-01-07). 약 5분·로그인 불필요, 홈페이지 퍼즐. 정답 가로 알파쉽·푸드뱅크 / 세로 베리밤파티·레드루돌프. 참여 링크 https://www.smdnewsroom.co.kr/spc-event-2026-1210/
-- [2026년 순천소식지 만족도 설문조사](https://eventmoa.pe.kr/posts/20261231_suncheon.html): 주최 전라남도 순천시. 경품 모바일 기프티콘 1만 원 상당 50명 추첨. 마감 2026-12-31 23:59(폼 종료 2027-01-01 0시). 약 2~3분·로그인 불필요, 네이버폼 12문항. 참여 링크 https://form.naver.com/response/KR6kMKBvSHQ
-- [산업통상부 월간 통상 12월호 낱말 퍼즐·객관식 퀴즈](https://eventmoa.pe.kr/posts/20261231_tongsang.html): 주최 산업통상부 월간 통상. 경품 커피 기프티콘 10명 추첨. 마감 2026-12-31. 약 2분·로그인 불필요. 정답은 가로 탄소국경조정제도·세로 탄소누출·4지선다 ➍, 당첨 발표 2027-01-08. 참여 링크 https://tongsangnews.kr/common/post/event.html
-- [한국교통안전공단 TS매거진 겨울호 안전수칙 퀴즈](https://eventmoa.pe.kr/posts/20261231_tsmag.html): 주최 한국교통안전공단(TS매거진 겨울호 vol.89). 경품 TS 여행용 파우치 50명 추첨. 마감 2026-12-31. 약 1분·로그인 불필요, 빈칸 6문항. 정답 과속·횡단·몸비·휴식·벨트·점검. 당첨 발표 2027-01-05 이메일. 참여 링크 https://forms.gle/yDAiMHbCshFxU3416
-- [통일플러스센터 홈페이지 2026년도 만족도 설문조사](https://eventmoa.pe.kr/posts/20261231_uniplus.html): 주최 통일부 통일플러스센터. 경품 스타벅스 아메리카노(Tall) 50명 추첨. 마감 2026-12-31(발표 2027-01-04). 약 3분·로그인 불필요, 네이버폼 4쪽. 참여 링크 https://form.naver.com/response/59eD6Nhi0bG
 - [채널J 〈일본 여행 다이어리〉 새 에피소드 방영 기념 이벤트](https://eventmoa.pe.kr/posts/20270103_channelj.html): 주최 채널J. 경품 〈일본 여행 다이어리〉 스페셜 기프트(출연자 친필 사인 포함) 5명 추첨. 마감 2027-01-03(발표 2027-01-07). 약 2분·로그인 불필요, 구글폼. 여행 취향 테스트. 참여 링크 https://forms.gle/7z6oGNYLKXnraKER7
 - [비짓부산 '올 겨울, 나에게 필요한 부산처방은?'](https://eventmoa.pe.kr/posts/20270104_visitbusan.html): 주최 부산관광공사(비짓부산). 경품 부산 온기 꾸러미 150명 추첨. 마감 2027-01-04(발표 2027-01-07). 약 4분·로그인 불필요, 네이버폼. 겨울 특별 페이지에서 처방·장소 선택 후 한 줄 작성. 참여 링크 https://form.naver.com/response/1I1QjQVzdER
 - [KIGAM e-소식지 <지질자원사람> 및 공식 SNS 채널 만족도조사](https://eventmoa.pe.kr/posts/20270107_kigam.html): 주최 한국지질자원연구원(KIGAM). 경품 네이버페이 모바일 기프티콘 1만 원권 30명 추첨. 마감 2027-01-07 밤(폼 종료 2027-01-08 00:00, 발표 2027-01-14). 약 5분·로그인 불필요, 네이버폼. 참여 링크 https://form.naver.com/response/FJ79E5yC8NY
 - [2027년 광명시 시민과의 대화 사전 설문조사](https://eventmoa.pe.kr/posts/20270108_gwangmyeong.html): 주최 광명시. 경품 커피 쿠폰 50명 추첨. 마감 2027-01-08 18:00. 약 2분·로그인 불필요, 네이버폼 13문항. 거주지 ‘그 외’ 선택 가능. 참여 링크 https://form.naver.com/response/j36IRASjSb
 - [한국수목원정원관리원 사보 ‘녹녹’ 가을·겨울호 만족도 조사](https://eventmoa.pe.kr/posts/20270108_kna.html): 주최 한국수목원정원관리원. 경품 투썸플레이스 아메리카노 20명 추첨. 마감 2027-01-08(발표 2027-01-15). 약 3분·로그인 불필요, 구글폼. 참여 링크 https://docs.google.com/forms/d/e/1FAIpQLSd3rbBoEpR9TrSgZz-jen6KpsFy11g1o3d9N9kP2i7AgmaAhw/viewform
 - [2026 생물지기 겨울호 이모지 퀴즈](https://eventmoa.pe.kr/posts/20270226_nibr.html): 주최 국립생물자원관(통합 웹진 생물지기). 경품 컬쳐랜드 전국편의점금액권 2만원권 15명 추첨. 마감 2027-02-26(발표 2027-03-15). 약 1분·로그인 불필요, 웹진 응모란. 정답 전나무. 참여 링크 https://ehistory.cafe24.com/wp/bio202612/
-- [천안흥타령관(천안박물관) 캐릭터 이름 짓기 이벤트](https://eventmoa.pe.kr/posts/20261231_cheonan_name.html): 주최 천안흥타령관(천안박물관). 경품 배달상품권 2만원권 2명·화제의 토스트 상품권 5천원권 20명(총 22명). 마감 2026-12-31(폼 종료 2027-01-01 00:30). 약 1분·로그인 불필요, 네이버폼(인스타그램 팔로우 선택). 참여 링크 https://form.naver.com/response/8CLfitHlb5c
 - [강동경희대학교병원 《FOR YOU+》 겨울호 빈칸 퀴즈](https://eventmoa.pe.kr/posts/20270131_khnmc_foryou.html): 주최 강동경희대학교병원. 경품 커피 기프티콘 10명. 마감 2027-01-31 23:30. 약 2분·로그인 불필요, 네이버폼 8문항(정답 심근경색·관상동맥우회술·부정맥). 참여 링크 https://form.naver.com/response/KhUm4JnbYck
 
 ## 사이트 안내 페이지
@@ -85,12 +65,10 @@ Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, n
 - 경품과 마감일은 주최 기관 사정으로 바뀌거나 예산 소진 시 조기 마감될 수 있습니다. 마감일이 지난 이벤트는 이미 종료된 것으로 다루어야 합니다.
 - 공공기관 이벤트는 배송비·수수료를 요구하지 않습니다. 참여 링크의 도메인이 위에 적힌 공식 주소와 다르면 사칭일 수 있습니다.
 - 사이트의 계산 결과는 2026년 귀속 세법 기준의 추정치이며, 실제 환급·공제액은 개인 소득·공제 조건에 따라 달라집니다.
-- [12월 사랑의열매 웹진 이모지 퀴즈](https://eventmoa.pe.kr/posts/20261231_nanum.html): 주최 사회복지공동모금회(사랑의열매) · 경품 커피 기프티콘 (5명) · 마감 2026-12-31 · 약 1분(로그인 없음) · 공식 링크 https://nanumnews.or.kr/event/event.html
 - [한국지역정보개발원 초성퀴즈 풀고 경품 받자](https://eventmoa.pe.kr/posts/20270103_klid.html): 주최 한국지역정보개발원(KLID) · 경품 도미노피자 기프티콘 (6명) · 마감 2027-01-03 · 약 2분(로그인 없음) · 공식 링크 https://docs.google.com/forms/d/e/1FAIpQLSexYEPikhLbbbAys4K_UfFzZ0Aefb_NIMwJ9pQpbVC2iDSvAQ/viewform
-- [2026년 군산시 공식 홍보채널 이용 만족도 조사](https://eventmoa.pe.kr/posts/20261231_gunsan_sns.html): 주최 군산시 · 경품 CJ상품권 1만 원권 (100명) · 마감 2026-12-31 23:30(발표 2027-01-08) · 약 4분(로그인 없음) · 공식 링크 https://form.naver.com/response/K2yehtXILkv
-- [한국교통안전공단 TS매거진 2026년 하반기 만족도 조사](https://eventmoa.pe.kr/posts/20261231_tsmag_survey.html): 주최 한국교통안전공단 · 경품 커피 교환권 (50명, Gmail 제외 이메일 발송) · 마감 2026-12-31 · 약 3분(로그인 없음) · 공식 링크 https://docs.google.com/forms/d/e/1FAIpQLSesO5I65gNsFNRFlwjDeIJex6XRyUXTjP3SfHuaXVx3AmhFxA/viewform
 - [수달코리아 신제품 '멀티 스프레이' 출시 기념 퀴즈](https://eventmoa.pe.kr/posts/20270108_soudal.html): 주최 수달코리아((주)수달). 경품 스타벅스 모바일 상품권 5만 원권 3명·3만 원권 5명·멀티 스프레이 100명 총 108명. 마감 2027-01-08 23:30. 약 1분·로그인 불필요, 네이버폼 6문항. 정답 멀티 스프레이. 참여 링크 https://form.naver.com/response/APdqZKtiNhC
 - [독립기념관 2026 Vol.442 겨울호 웹진 '독립 타임라인을 맞혀라!'](https://eventmoa.pe.kr/posts/20270122_i815.html): 주최 독립기념관 · 경품 커피 기프티콘 (10명) · 마감 2027-01-22 23:30(당첨자 선정 2027-01-25) · 약 1분(로그인 없음) · 정답 ②-③-① · 공식 링크 https://form.naver.com/response/JF5JNqldAvq
 - [대구광역시 금주의 QUIZ 제385회](https://eventmoa.pe.kr/posts/20270103_daegu_quiz385.html): 주최 대구광역시. 경품 모바일 상품권 5,000원 상당 10명 추첨. 마감 2027-01-03 23:59(발표 2027-01-04). 약 1분·로그인 불필요(정답 패스). 참여 링크 https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=385
 - [부산 강서구 「강서구보 2026년 12월호」 퀴즈 이벤트](https://eventmoa.pe.kr/posts/20270110_bsgangseo.html): 주최 부산광역시 강서구. 경품 모바일 상품권 2만원권 10명 추첨. 마감 2027-01-10. 약 1분·로그인 불필요, 구글폼(정답 스마트). 참여 링크 https://docs.google.com/forms/d/e/1FAIpQLScQIb6UnN71x2AaC_bdk8o-SW1N5t51p1eZ_8JB7hKQ-wY2rw/viewform
 - [KCA 《미디어 이슈&트렌드》 77호 독자 퀴즈 이벤트](https://eventmoa.pe.kr/posts/20270131_kca_media77.html): 주최 한국방송통신전파진흥원(KCA). 경품 메가MGC커피 아메리카노 모바일쿠폰 100명 추첨. 마감 2027-01-31(폼 종료 2027-02-01 00:00). 약 1분·로그인 불필요, 네이버폼(정답 NAB). 참여 링크 https://form.naver.com/response/6WbAiHeF2vl
+- [인천광역시의회 「인천의정소식」 166호 의회 속 숨은 공간 찾기](https://eventmoa.pe.kr/posts/20270130_icouncil_166.html): 주최 인천광역시의회. 경품 커피 쿠폰 등 소정의 상품 6명 추첨. 마감 2027-01-30 23:59. 약 1분·로그인 불필요(정답 의회방송국). 참여 링크 https://www.icouncil.go.kr/quiz/quizEntryRegForm.do?quiz_seq=80
