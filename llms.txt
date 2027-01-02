@@ -41,7 +41,10 @@ Eventmoa (https://eventmoa.pe.kr) is a Korean-language curation board of free, n
 
 - [사주 개운 처방전](https://eventmoa.pe.kr/saju-rx/): 생년월일(양력)과 태어난 시간을 한 번 적어 두면 사주 원국(연·월·일·시주)의 오행 개수·비율과 오늘의 일진(日辰)을 겹쳐 계산해 매일 오늘의 개운 컬러·럭키 아이템·음식·습관·소품 처방전을 내어 주는 정적 도구입니다. 생년월일은 서버로 전송하지 않고 브라우저 localStorage에만 저장하며, 결과와 PNG에는 생년월일·출생 시각을 표시하지 않습니다. 2027 정미년(丁未) 신년사주 연간 소견서(재물·일/진로·관계/건강)도 함께 제공합니다. 재미·참고용 명리학 풀이이며 의학적·재정적 조언이 아닙니다.
 
-## 진행 중인 무료 이벤트 (2027-01-02 기준, 마감 임박 순)
+## 진행 중인 무료 이벤트 (2027-01-03 기준, 마감 임박 순)
+
+- [휴넷 [새해 설문 이벤트] 2027년 직장인 새해 계획은?](https://eventmoa.pe.kr/posts/20270110_hunet_newyear.html): 주최 휴넷. 경품 메가커피 아메리카노 20명 추첨. 마감 2027-01-10(폼 종료 2027-01-11 00:00). 약 1분·로그인 불필요, 네이버폼. 참여 링크 https://form.naver.com/response/2y8v0Phch6a
+- [한전KDN [KD&U] AI 톡톡 Ep. 6 퀴즈 이벤트](https://eventmoa.pe.kr/posts/20270115_kdn_ai_toktok6.html): 주최 한전KDN. 경품 커피 기프티콘 1만 원 상당 10명 추첨. 마감 2027-01-15 23:59(폼 종료 2027-01-16 00:00). 약 2분·로그인 불필요, 네이버폼(정답 켄타우로스형(Centaur)·AI 학습 활용을 비활성화했다면, 별도의 승인 없이 내부자료를 입력한다·참고자료(Source)). 참여 링크 https://form.naver.com/response/1MRbjaNBase
 
 - [인천교통공사 2026 Highlight Report 의견 조사](https://eventmoa.pe.kr/posts/20270103_itc_highlight.html): 주최 인천교통공사. 경품 스타벅스 모바일 교환권 10명 추첨. 마감 2027-01-03 23:30(발표 2027-01-06). 약 2분·로그인 불필요, 네이버폼. 참여 링크 https://form.naver.com/response/3MpgPjaaFIb
 - [대구 북구 《행복나눔》 1월호 부키의 돋보기 퀴즈](https://eventmoa.pe.kr/posts/20270110_bukgu_haengbok.html): 주최 대구광역시 북구. 경품 문화상품권 1만 원 상당 10명 추첨. 마감 2027-01-10 23:59(발표 2027년 2월호). 약 2분·로그인 불필요, 네이버폼(정답 팔달대교 일출·침산정·우리 북구 공공체육시설). 참여 링크 https://form.naver.com/response/CGHggrazAZM
